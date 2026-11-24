@@ -8,7 +8,7 @@ function fakes() {
   const F = window.__fake = { recs: [], speakMs: 250, spoken: [], speaking: false, cur: null, timer: null };
   class FakeSR {
     constructor() { this.aborted = false; this.started = false; F.recs.push(this); }
-    start() { this.started = true; setTimeout(() => { if (!this.aborted && this.onstart) this.onstart(); if (!this.aborted && this.onaudiostart) this.onaudiostart(); }, 30); }
+    start() { this.started = true; setTimeout(() => { if (!this.aborted && this.onstart) this.onstart(); if (!this.aborted && this.onaudiostart) this.onaudiostart(); this.live = !this.aborted; }, 30); }
     stop() { setTimeout(() => { if (!this.aborted && this.onend) this.onend(); }, 20); }
     abort() { this.aborted = true; }
     hear(text, conf) {
@@ -37,8 +37,8 @@ function fakes() {
 async function setup(app, opts) {
   const { page } = app;
   await page.addInitScript(fakes);
-  await page.reload();
-  await page.waitForFunction(() => window.Jarvis && window.Jarvis._convo && window.__fake && document.getElementById('v-health'));
+  await app.reload();
+  await page.waitForFunction(() => window.Jarvis._convo && window.__fake);
   await page.evaluate(o => { Jarvis.settings.speak = true; Object.assign(Jarvis._convo.cfg, { gap: 80, quiet: 1500 }, o || {}); }, opts || {});
 }
 const st = page => page.evaluate(() => Jarvis._convo.state);
@@ -46,6 +46,8 @@ const recCount = page => page.evaluate(() => __fake.recs.length);
 const lastRec = (page, text, conf) => page.evaluate(([t, c]) => __fake.recs[__fake.recs.length - 1].hear(t, c), [text, conf]);
 const msgs = page => page.evaluate(() => [...document.querySelectorAll('#chat .msg')].map(m => (m.classList.contains('me') ? 'me: ' : 'ai: ') + m.textContent.replace('🔈', '').trim()));
 const live = page => page.locator('#live').textContent();
+/** wait until the newest fake mic has really started (its onstart has run), so it can "hear" words */
+const micLive = page => expect.poll(() => page.evaluate(() => { const r = __fake.recs[__fake.recs.length - 1]; return !!(r && r.live); })).toBe(true);
 
 /** tap the Home mic, ask one question, and wait until the follow-up mic is listening */
 async function firstTurn(app, question) {
@@ -54,12 +56,12 @@ async function firstTurn(app, question) {
   await page.locator('#heroMic').click();
   await expect.poll(() => recCount(page)).toBe(base + 1);
   await expect.poll(() => st(page)).toMatchObject({ on: true, followUp: false });
-  await page.waitForTimeout(60);
+  await micLive(page);
   await lastRec(page, question || "what's my name");
   await expect.poll(() => page.evaluate(() => __fake.spoken.length)).toBeGreaterThan(said);
   await expect.poll(() => recCount(page), { timeout: 8000 }).toBe(base + 2);
   await expect.poll(() => st(page)).toMatchObject({ on: true, followUp: true });
-  await page.waitForTimeout(60);   // the fake mic "starts" 30 ms later
+  await micLive(page);
 }
 
 test('conversation mode: setting is on by default and can be turned off', async ({ app }) => {
@@ -75,7 +77,7 @@ test('conversation mode: setting is on by default and can be turned off', async 
   await app.go('home');
   await page.locator('#heroMic').click();
   await expect.poll(() => recCount(page)).toBe(1);
-  await page.waitForTimeout(60);
+  await micLive(page);
   await lastRec(page, "what's my name");
   await expect.poll(() => page.evaluate(() => __fake.spoken.length)).toBeGreaterThan(0);
   await page.waitForTimeout(800);   // voice 250 ms + gap 80 ms, with room to spare
@@ -86,14 +88,16 @@ test('conversation mode: setting is on by default and can be turned off', async 
 
 test('conversation mode: listens again after the answer, then stops quietly after silence', async ({ app }) => {
   const { page } = app;
-  await setup(app, { quiet: 3000 });
+  await setup(app, { quiet: 5000 });
   await firstTurn(app);
-  await expect(page.locator('body')).toHaveClass(/is-listening/);
-  expect(await live(page)).toMatch(/follow-up/i);
+  // read the listening look and the status line in one go, before the quiet window can run out on a slow PC
+  const now = await page.evaluate(() => ({ listening: document.body.classList.contains('is-listening'), live: document.getElementById('live').textContent }));
+  expect(now.listening).toBe(true);
+  expect(now.live).toMatch(/follow-up/i);
   const before = await msgs(page);
   expect(before.some(m => /^me: what's my name/i.test(m))).toBe(true);
-  // nobody talks: after the quiet window (3 s in this test, 8 s on the phone) it stops by itself
-  await expect.poll(() => st(page), { timeout: 10000 }).toMatchObject({ on: false, followUp: false });
+  // nobody talks: after the quiet window (5 s in this test, 8 s on the phone) it stops by itself
+  await expect.poll(() => st(page), { timeout: 15000 }).toMatchObject({ on: false, followUp: false });
   await expect(page.locator('body')).not.toHaveClass(/is-listening/);
   expect(await msgs(page)).toEqual(before);                  // no reply, nothing added
   expect(await live(page)).not.toMatch(/didn.t catch/i);     // no error message
@@ -114,11 +118,11 @@ test('conversation mode: noise, fillers and empty results are ignored, real word
   // "uh" → ignored, the mic listens again inside the same window
   await lastRec(page, 'uh');
   await expect.poll(() => recCount(page), { timeout: 6000 }).toBe(3);
-  await page.waitForTimeout(60);
+  await micLive(page);
   // empty result → ignored too
   await lastRec(page, '');
   await expect.poll(() => recCount(page), { timeout: 6000 }).toBe(4);
-  await page.waitForTimeout(60);
+  await micLive(page);
   expect(await msgs(page)).toEqual(before);                  // nothing answered
   expect(await live(page)).not.toMatch(/didn.t catch/i);
   expect((await st(page)).on).toBe(true);
@@ -182,7 +186,7 @@ test('conversation mode: tapping the mic while Jarvis talks interrupts and liste
   await page.evaluate(() => { __fake.speakMs = 5000; });   // a long answer
   await page.locator('#heroMic').click();
   await expect.poll(() => recCount(page)).toBe(1);
-  await page.waitForTimeout(60);
+  await micLive(page);
   await lastRec(page, "what's my name");
   await expect.poll(() => page.evaluate(() => __fake.speaking)).toBe(true);
   await page.locator('#micBtn').click();                        // tap to interrupt
@@ -190,7 +194,7 @@ test('conversation mode: tapping the mic while Jarvis talks interrupts and liste
   await expect.poll(() => recCount(page)).toBe(2);
   await expect.poll(() => st(page)).toMatchObject({ on: true });
   await expect(page.locator('body')).toHaveClass(/is-listening/);
-  await page.waitForTimeout(60);
+  await micLive(page);
   await page.locator('#micBtn').click();                        // tap while listening = stop
   await expect.poll(() => st(page)).toMatchObject({ on: false });
   await expect(page.locator('body')).not.toHaveClass(/is-listening/);
@@ -215,7 +219,7 @@ test('conversation mode: a "One moment…" answer waits for the real answer befo
   await setup(app, { quiet: 8000 });
   await page.locator('#heroMic').click();
   await expect.poll(() => recCount(page)).toBe(1);
-  await page.waitForTimeout(60);
+  await micLive(page);
   await lastRec(page, 'who is Albert Einstein');
   // the first spoken line is a placeholder; the mic must not open until the late answer has been spoken too
   await expect.poll(() => page.evaluate(() => __fake.spoken.length), { timeout: 8000 }).toBeGreaterThan(1);

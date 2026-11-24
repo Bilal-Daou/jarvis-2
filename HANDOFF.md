@@ -495,9 +495,16 @@ Goal (owner): a buyer never sees the owner's name or can link the app to him (no
 ## 14. AUTOMATIC TESTS (`tests/`, added 22 Nov 2026)
 
 The JavaScript tests are back in the repo (replaces "JS suites are lost" in section 8).
-- **Run:** `cd tests`, then `npm install` (first time only), then `npm test`. Uses the installed Google Chrome, iPhone size 375×812, light + dark. 66 checks, about 2–3 minutes, all passing on v37.
+- **Run:** `cd tests`, then `npm install` (first time only), then `npm test`. Uses the installed Google Chrome, iPhone size 375×812, light + dark. 98 checks on v43, about 2 minutes (2 workers).
 - **Covers:** load with no console errors, all 12 screens, typed brain commands (notes only when asked, expense, income, reminder, food, currency/name/theme), food search + v37 no-barcode sheet (`#fdnbQ`), receipt parser incl. `lebaneseDual()` (tested through `Jarvis._receipt.parse`, since it isn't exported), backup save/restore round trip.
-- **Gotchas:** outside internet is blocked in tests; app files are served from disk by Playwright because `python -m http.server` stalled at random on Windows under parallel load (the Python server still starts). `node_modules/` and test output are gitignored.
+- **Gotchas:** outside internet is blocked in tests; app files are served from disk by Playwright because `python -m http.server` stalled at random on Windows under parallel load (no web server is started any more). `node_modules/` and test output are gitignored.
+- **Reliability fix (25 Nov 2026, branch `claude/test-reliability-40dfcd`):** full runs used to have 1–4 random timeouts and took 4–11 min. Causes found and fixed (only `tests/` changed):
+  1. **Playwright 1.52 was 19 months older than the installed Chrome 158.** Under load, whole test browsers froze (page loads and even closing a page hung for over a minute). Now pinned to `@playwright/test` 1.65.1, which is made for Chrome 158/159. **Chrome updates itself, so bump Playwright every few months** (`npm install -D --save-exact @playwright/test@<latest>`), or use Playwright's own Chromium (`npx playwright install chromium`, then `set PW_CHANNEL=chromium`), which never drifts.
+  2. **Several sessions ran `npm test` at the same time** on this 4-core laptop. Now `tests/run-lock.js` (via `global-setup.js`) lets only one run go at a time; a second run prints "waiting" and starts when the first ends. A lock left behind by a crashed run is taken over. Skip with `PW_NO_LOCK=1`.
+  3. **Too many workers:** 2 is as fast as 3–4 here, so the default is 2 (`PW_WORKERS=n` to change).
+  4. **Test waits:** page loads now wait for the app's scripts (not the browser's `load` event), with a 20 s limit and one retry; `app.reload()` and `app.settle(locator)` helpers; the conversation tests wait for the fake mic to really start instead of a 60 ms sleep; swipe checks poll instead of sleeping. Context uses `reducedMotion: 'reduce'` (no slide-in animations while swiping). No `retries`.
+  - Service workers were never the cause: the app only registers `sw.js` on https, and tests block them anyway.
+  - Result: 3 full runs in a row green, 1.9 min each (was 2.6 min at best, 4–11 min with other runs going). Under a deliberate overload (8 workers, every test twice) failures went from 23 of 196 to 2 with the Playwright upgrade alone.
 - **Add a test** after every fix: copy a test in `tests/specs/`, use `app.say('...')` and `app.db()`. No app code was changed to make the tests pass (no bugs found).
 
 ### v38 (22 Nov 2026): receipts, cloud sync (not switched on yet), automatic tests
