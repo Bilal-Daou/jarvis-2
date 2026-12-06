@@ -182,20 +182,9 @@ All of this is live and passed automated tests plus separate reviewer checks. It
 
 ---
 
-## 6. WHAT'S IN PROGRESS (updated 6 Dec 2026, live = v43)
+## 6. WHAT'S IN PROGRESS (updated 6 Dec 2026, live = v44)
 
-**Two finished jobs are waiting on branches, not yet in `main` or published.** Both are committed. Merge them, run the tests, bump to v44, then publish:
-1. **Meeting notes:** branch `claude/meeting-notes-ac1a29` (commit `9c4914b`).
-   - Adds `features/meetings.js`, which loads before `calendar.js`, and `tests/specs/meetings.spec.js` (14 checks).
-   - **How it works:** More → Meeting notes, or say "start meeting notes". Free on-device transcript plus a rule-based summary (decisions, action items with who/when). With the user's own Gemini key: recorded audio goes to Gemini for transcript + summary. Action items → reminders on tap. Voice: "what did we decide in my last meeting".
-   - **Its own HANDOFF section is on that branch.**
-   - **Not yet tried on a real iPhone or with a real Gemini key.**
-   - It ends conversation mode through `Jarvis._convo.end()` (the test hook).
-2. **Test reliability:** branch `claude/test-reliability-40dfcd` (5 commits). It changes only `tests/` and HANDOFF.
-   - Result: 3 full runs in a row green, ~1.9 min each (it used to be 4–11 min with random timeouts).
-   - **After merging, run `npm install` in `tests/` once.**
-   - Its HANDOFF testing notes are on that branch.
-   - The two branches both touch HANDOFF.md, so expect a small merge conflict there: keep both texts.
+**Nothing is half-built.** v44 (6 Dec 2026) merged meeting notes (`features/meetings.js`, its own HANDOFF section below) and the reliable test suite (all 112 checks green in ~3 min on the first full run). Meeting notes still needs Bilal's real-iPhone test; it has never been tried with a real Gemini key.
 
 **Waiting on Bilal:** he tested v43 conversation mode on his iPhone and it works. He hasn't decided on the native app (App Store), the rebrand/new name, or accounts and payments.
 
@@ -205,7 +194,7 @@ All of this is live and passed automated tests plus separate reviewer checks. It
 
 ## 7. WHAT'S NEXT (in priority order)
 
-1. Merge + publish the two branches above as **v44**, then have Bilal test meeting notes on his iPhone. He sends the Debug report if anything misbehaves (`meeting: ...` lines).
+1. Have Bilal test meeting notes (v44) on his iPhone. He sends the Debug report if anything misbehaves (`meeting: ...` lines).
 2. **Native app (Capacitor, Android first):** alarms that ring while Jarvis is closed, speaking in Silent mode, voice barge-in (interrupt by talking), Health without the Shortcut, App Store. **Bilal is still deciding.**
 3. **Rebrand** (new name/logo, link without his name). This is Bilal's decision.
 4. **Accounts + payments** for selling. Paid services only on his explicit go.
