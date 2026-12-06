@@ -182,30 +182,34 @@ All of this is live and passed automated tests plus separate reviewer checks. It
 
 ---
 
-## 6. WHAT'S IN PROGRESS
+## 6. WHAT'S IN PROGRESS (updated 6 Dec 2026, live = v43)
 
-**Nothing is half-built.** Round 5 plus its deep audit was finished, re-reviewed ("ship") and published on 16 Nov 2026 (commit `870f94d`, service worker `jarvis-v8`). The last message to Bilal said:
+**Two finished jobs are waiting on branches, not yet in `main` or published.** Both are committed. Merge them, run the tests, bump to v44, then publish:
+1. **Meeting notes:** branch `claude/meeting-notes-ac1a29` (commit `9c4914b`).
+   - Adds `features/meetings.js`, which loads before `calendar.js`, and `tests/specs/meetings.spec.js` (14 checks).
+   - **How it works:** More → Meeting notes, or say "start meeting notes". Free on-device transcript plus a rule-based summary (decisions, action items with who/when). With the user's own Gemini key: recorded audio goes to Gemini for transcript + summary. Action items → reminders on tap. Voice: "what did we decide in my last meeting".
+   - **Its own HANDOFF section is on that branch.**
+   - **Not yet tried on a real iPhone or with a real Gemini key.**
+   - It ends conversation mode through `Jarvis._convo.end()` (the test hook).
+2. **Test reliability:** branch `claude/test-reliability-40dfcd` (5 commits). It changes only `tests/` and HANDOFF.
+   - Result: 3 full runs in a row green, ~1.9 min each (it used to be 4–11 min with random timeouts).
+   - **After merging, run `npm install` in `tests/` once.**
+   - Its HANDOFF testing notes are on that branch.
+   - The two branches both touch HANDOFF.md, so expect a small merge conflict there: keep both texts.
 
-> Next step is yours: try it on your iPhone, and set up the iPhone connection in **More → Connect your iPhone** when you have 5 minutes. Tell me anything that feels off.
+**Waiting on Bilal:** he tested v43 conversation mode on his iPhone and it works. He hasn't decided on the native app (App Store), the rebrand/new name, or accounts and payments.
 
-So we stopped **waiting on Bilal** for:
-1. **Real-iPhone testing** of round 5, and his feedback.
-2. **Doing the iPhone setup** (More → Connect your iPhone): editing his Action Button Shortcut so it sends calendar + Health + alarms via `#sync=`, and creating the "Jarvis Alarm" Shortcut. He hadn't done it yet at handoff time.
-3. Confirming the Shortcut action names for **Sleep** and **alarms** actually match what iOS shows. These were never checked on a real device.
-
-The branches `round4-wip`, `round5-wip`, `audit-wip` and `wf-test` on GitHub are **old leftovers**. Everything useful from them is already in `main`. Don't build on them.
+**Working style (Bilal, 6 Dec 2026):** use ONE session from now on. Don't start side sessions unless he asks for one.
 
 ---
 
 ## 7. WHAT'S NEXT (in priority order)
 
-1. **Act on Bilal's real-iPhone feedback** from round 5, and help him through the iPhone setup step by step (plain words, Copy buttons, no typing for him).
-2. **Fix whatever the Shortcut setup reveals**, especially the Sleep and alarms action labels, and whether `#sync=` arrives correctly from the Action Button.
-3. **Put the JavaScript tests back in the repo** (e.g. a `tests/` folder runnable with Node + Playwright) so future rounds don't depend on lost scratch files. This is a minor step and needs no okay.
-4. **Roadmap phase 4: voice / meeting notes** (record a conversation or meeting → transcript → summary and action items). Phases 1-3 (notes/reminders/budget, finance brief + econ calendar, food scanner) are done.
-5. **Paid "AI brain"** (a real LLM for conversation, ~$5-10/month). Bilal wants it **later**. **Do not add until he explicitly says go.** It would need an API key, and since there is no backend, a small serverless proxy (e.g. Cloudflare Worker) to hide the key. That costs money and is his decision.
-6. **Paid natural voice** (ElevenLabs / OpenAI TTS, ~$5/month). Asked him on 15 Nov, no answer yet. Ask before adding.
-7. **Only when he decides to sell:** rename/rebrand (app name, icons, manifest, domain), user accounts (email + password, each person's own private data), a server + cloud database, a privacy policy. The data is already in one `jarvis2` object split by `Jarvis.store()` namespaces so this can be added without a rewrite. Probably also a proper domain instead of `bilal-daou.github.io`.
+1. Merge + publish the two branches above as **v44**, then have Bilal test meeting notes on his iPhone. He sends the Debug report if anything misbehaves (`meeting: ...` lines).
+2. **Native app (Capacitor, Android first):** alarms that ring while Jarvis is closed, speaking in Silent mode, voice barge-in (interrupt by talking), Health without the Shortcut, App Store. **Bilal is still deciding.**
+3. **Rebrand** (new name/logo, link without his name). This is Bilal's decision.
+4. **Accounts + payments** for selling. Paid services only on his explicit go.
+5. **Paid AI brain / natural voice:** only when he says go.
 
 ---
 
