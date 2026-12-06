@@ -34,7 +34,7 @@
   --good-soft:color-mix(in srgb,var(--good) 14%,transparent); --bad-soft:color-mix(in srgb,var(--bad) 13%,transparent); --warn-soft:color-mix(in srgb,var(--warn) 15%,transparent);
   /* one colour per feature: icon squares, small accents (same as the More menu) */
   --c-calendar:#ff3b30; --c-reminders:#0a84ff; --c-notes:#f5b400; --c-habits:#ff8a00; --c-money:#5e5ce6;
-  --c-receipts:#14b8a6; --c-markets:#af52de; --c-food:#34c759; --c-health:#ff2d55; --c-settings:#8e8e93;
+  --c-receipts:#14b8a6; --c-markets:#af52de; --c-food:#34c759; --c-health:#ff2d55; --c-settings:#8e8e93; --c-meetings:#32ade6;
   /* hero cards + primary call-to-action: always follow the chosen accent colour */
   /* --hero-k darkens light accents (set by applyTheme) so white text on a hero always reads well */
   --hero-c:color-mix(in srgb,var(--accent) var(--hero-k,100%),#000);
@@ -1671,7 +1671,8 @@ var IC = {
   phone: svgI('<rect x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M10.5 18.5h3"/>'),
   lock: svgI('<rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>'),
   info: svgI('<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8h.01"/>'),
-  close: svgI('<path d="M6 6l12 12M18 6 6 18"/>', 2.2)
+  close: svgI('<path d="M6 6l12 12M18 6 6 18"/>', 2.2),
+  mic: svgI('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>')
 };
 const ICON = {
   pin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3a1 1 0 0 1 .7 1.7L15 6.4v4.2l2.7 2.7A1 1 0 0 1 17 15h-4v6l-1 1-1-1v-6H7a1 1 0 0 1-.7-1.7L9 10.6V6.4L7.3 4.7A1 1 0 0 1 8 3z"/></svg>',
@@ -2403,6 +2404,7 @@ const MENU = {
   reminders:{g:0, ic:'checklist', c:'#0a84ff', d:'Things to do, with alerts'},
   notes:    {g:0, ic:'notes', c:'#f5b400', d:'Ideas, lists and things to remember'},
   habits:   {g:0, ic:'flame', c:'#ff8a00', d:'Daily habits, streaks and goals', t:'Habits & goals'},
+  meetings: {g:0, ic:'mic', c:'#32ade6', d:'Record a meeting, get notes and action items', t:'Meeting notes'},
   budget:   {g:1, ic:'wallet', c:'#5e5ce6', d:'Spending, income, budget', t:'Money & budget'},
   receipts: {g:1, ic:'receipt', c:'#14b8a6', d:'Snap a receipt to log it'},
   finance:  {g:1, ic:'chart', c:'#af52de', d:'Stocks, crypto and market news'},
@@ -2742,7 +2744,7 @@ document.addEventListener('click', e=>{
   const t = e.target.closest('.hm-card,.hm-lg,.hm-q,.hm-brief,.jv-row,.seg button,.check,.mini,.jv-add,.fs-act,.fd-it,.fd-row,.jv-back');
   if (t && !t.closest('#heroMic,#orb,#micBtn')) haptic(6);
 }, true);
-const SWIPE_ROWS = '.jv-row[data-edit-exp],.jv-row[data-edit-note],.jv-rowwrap,.fd-it[data-entry]';
+const SWIPE_ROWS = '.jv-row[data-edit-exp],.jv-row[data-edit-note],.jv-rowwrap,.fd-it[data-entry],[data-swipe-del]';
 function swipeDelete(row){
   try {
     const ex = row.matches('[data-edit-exp]') && db.expenses.find(x=>x.id===row.dataset.editExp);
@@ -2752,6 +2754,9 @@ function swipeDelete(row){
     const rb = row.querySelector('[data-edit-rem]'), rm = rb && db.reminders.find(x=>x.id===rb.dataset.editRem);
     if (rm){ delReminder(rm); return true; }
     if (row.matches('[data-entry]') && Jarvis.food && Jarvis.food.remove){ Jarvis.food.remove(row.dataset.entry); return true; }
+    // a feature's own rows: data-swipe-del="kind" data-swipe-id="id" → Jarvis.swipeDel[kind](id) (e.g. meetings)
+    const sk = row.dataset.swipeDel, sf = sk && Jarvis.swipeDel && Jarvis.swipeDel[sk];
+    if (sf){ sf(row.dataset.swipeId); return true; }
   } catch(e){ console.error('swipe delete', e); }
   return false;
 }
@@ -2946,6 +2951,7 @@ window.jarvisHandle = handle; window.jarvisDB = ()=>db; window.jarvisNav = ()=>(
 <script src="features/finance.js"></script>
 <script src="features/receipt.js"></script>
 <script src="features/food.js"></script>
+<script src="features/meetings.js"></script>
 <script src="features/calendar.js"></script>
 <script src="features/health.js"></script>
 <script src="features/sync.js"></script>
