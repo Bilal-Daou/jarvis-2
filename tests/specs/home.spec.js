@@ -97,15 +97,17 @@ test('swipe left deletes a payment with Undo; swipe right goes back', async ({ a
   await app.say('spent 12 on coffee');
   await app.go('apps'); await app.go('budget');
   const row = app.page.locator('#txList [data-edit-exp]').first();
-  await app.page.waitForTimeout(500); await row.scrollIntoViewIfNeeded(); await app.page.waitForTimeout(200);
+  const expenses = async () => (await app.db()).expenses.length;
+  const current = () => app.page.evaluate(() => window.Jarvis.current);
+  await app.settle(row);
   const b = await row.boundingBox();
   await swipe(app.page, b.x + b.width - 20, b.y + b.height / 2, b.x + 20, b.y + b.height / 2);
-  expect((await app.db()).expenses.length).toBe(0);
+  await expect.poll(expenses).toBe(0);
   await expect(app.page.locator('#toast')).toContainText('Deleted');
   await app.page.locator('#toastUndo').click();
-  expect((await app.db()).expenses.length).toBe(1);
+  await expect.poll(expenses).toBe(1);
   // a short swipe only shows the Delete button; nothing is deleted until it is tapped
-  await app.page.waitForTimeout(300); await app.page.locator('#txList [data-edit-exp]').first().scrollIntoViewIfNeeded();
+  await app.settle(app.page.locator('#txList [data-edit-exp]').first());
   const b2 = await app.page.locator('#txList [data-edit-exp]').first().boundingBox();
   await swipe(app.page, b2.x + b2.width - 20, b2.y + b2.height / 2, b2.x + b2.width - 100, b2.y + b2.height / 2, 4);
   await expect(app.page.locator('.sw-del')).toBeVisible();
@@ -113,15 +115,17 @@ test('swipe left deletes a payment with Undo; swipe right goes back', async ({ a
   // the next touch elsewhere only closes the open row
   await swipe(app.page, 60, 300, 330, 305);
   await expect(app.page.locator('.sw-del')).toHaveCount(0);
-  expect(await app.page.evaluate(() => window.Jarvis.current)).toBe('budget');
+  expect(await current()).toBe('budget');
   // swipe right goes back to where the page was opened from: More -> Notes, then back to More
   await app.page.locator('.nav [data-go="apps"]').click();
-  await app.go('notes'); await app.page.waitForTimeout(500);
+  await app.go('notes');
+  await expect(app.page.locator('#v-notes')).toHaveClass(/active/); await app.settle(app.page.locator('#v-notes'));
   await swipe(app.page, 60, 300, 330, 305);
-  expect(await app.page.evaluate(() => window.Jarvis.current)).toBe('apps');
+  await expect.poll(current).toBe('apps');
   // More is a main tab: swiping right there does nothing (like iPhone apps)
+  await app.settle(app.page.locator('#v-apps'));
   await swipe(app.page, 60, 300, 330, 305);
-  expect(await app.page.evaluate(() => window.Jarvis.current)).toBe('apps');
+  expect(await current()).toBe('apps');
   expect(app.errors).toEqual([]);
 });
 
@@ -130,19 +134,24 @@ test('swipe left also deletes food entries and reminders, each with Undo', async
   await app.say('remind me to call the bank in 20 minutes');
   const kcal = () => app.page.evaluate(() => window.Jarvis.food.today().kcal);
   expect(await kcal()).toBeGreaterThan(0);
-  for (let i = 0; i < 3 && await app.page.locator('.cal-sheet-wrap.open,#modal.open').count(); i++) { await app.page.keyboard.press('Escape'); await app.page.waitForTimeout(400); }
-  await app.page.locator('.nav [data-go="food"]').click(); await app.page.waitForTimeout(500);
-  const it = app.page.locator('#fdMeals [data-entry]').first(); await it.scrollIntoViewIfNeeded(); await app.page.waitForTimeout(200);
+  // close any sheet the commands opened (each Escape closes the top one)
+  const sheet = app.page.locator('.cal-sheet-wrap.open,#modal.open');
+  for (let i = 0; i < 3 && await sheet.count(); i++) { await app.page.keyboard.press('Escape'); await expect(sheet).toHaveCount(0, { timeout: 2000 }).catch(() => {}); }
+  await expect(sheet).toHaveCount(0);
+  await app.page.locator('.nav [data-go="food"]').click();
+  await expect(app.page.locator('#v-food')).toHaveClass(/active/);
+  const it = app.page.locator('#fdMeals [data-entry]').first(); await app.settle(it);
   let b = await it.boundingBox();
   await swipe(app.page, b.x + b.width - 10, b.y + b.height / 2, b.x + 10, b.y + b.height / 2);
-  expect(await kcal()).toBe(0);
+  await expect.poll(kcal).toBe(0);
   await app.page.locator('#toastUndo').click();
-  expect(await kcal()).toBeGreaterThan(0);
-  await app.go('reminders'); await app.page.waitForTimeout(500);
-  const rw = app.page.locator('#remList .jv-rowwrap').first(); b = await rw.boundingBox();
+  await expect.poll(kcal).toBeGreaterThan(0);
+  await app.go('reminders');
+  const rw = app.page.locator('#remList .jv-rowwrap').first(); await app.settle(rw); b = await rw.boundingBox();
+  const reminders = async () => (await app.db()).reminders.length;
   await swipe(app.page, b.x + b.width - 10, b.y + b.height / 2, b.x + 10, b.y + b.height / 2);
-  expect((await app.db()).reminders.length).toBe(0);
+  await expect.poll(reminders).toBe(0);
   await app.page.locator('#toastUndo').click();
-  expect((await app.db()).reminders.length).toBe(1);
+  await expect.poll(reminders).toBe(1);
   expect(app.errors).toEqual([]);
 });

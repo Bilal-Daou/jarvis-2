@@ -1,5 +1,5 @@
 // Backup save -> erase -> restore gives the same data back.
-const { test, expect } = require('./helpers');
+const { test, expect, appReady } = require('./helpers');
 const fs = require('fs');
 
 test('backup save and restore round trip', async ({ app }) => {
@@ -19,14 +19,15 @@ test('backup save and restore round trip', async ({ app }) => {
 
   // wipe the phone's data, then restore from the file
   await page.evaluate(() => localStorage.setItem('jarvis2', JSON.stringify({ notes: [], reminders: [], expenses: [], settings: window.Jarvis.settings })));
-  await page.reload();
-  await page.waitForFunction(() => window.Jarvis && window.Jarvis.db);
+  await app.reload();
   expect((await app.db()).notes).toHaveLength(0);
 
   await app.go('settings');
   await page.locator('#importFile').setInputFiles({ name: 'jarvis-backup.json', mimeType: 'application/json', buffer: fs.readFileSync(file) });
-  await page.locator('#mSave').click();
-  await page.waitForFunction(() => window.Jarvis && window.Jarvis.db && window.Jarvis.db.notes.length === 1);
+  // Restore saves the data and reloads the page by itself: wait for that new page to be ready
+  await Promise.all([page.waitForEvent('domcontentloaded'), page.locator('#mSave').click()]);
+  await appReady(page);
+  await page.waitForFunction(() => window.Jarvis.db.notes.length === 1);
   const after = await app.db();
   expect(after.notes).toEqual(before.notes);
   expect(after.expenses).toEqual(before.expenses);

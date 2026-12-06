@@ -66,7 +66,6 @@ test('changes currency, name and theme', async ({ app }) => {
 
 test('data survives a reload', async ({ app }) => {
   await app.say('I spent 5 dollars on a sandwich');
-  await app.page.reload();
-  await app.page.waitForFunction(() => window.Jarvis && window.Jarvis.db);
+  await app.reload();
   expect((await app.db()).expenses).toHaveLength(1);
 });
