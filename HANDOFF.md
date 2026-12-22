@@ -182,11 +182,11 @@ All of this is live and passed automated tests plus separate reviewer checks. It
 
 ---
 
-## 6. WHAT'S IN PROGRESS (updated 6 Dec 2026, live = v44)
+## 6. WHAT'S IN PROGRESS (updated 22 Dec 2026, live = v46)
 
 **Nothing is half-built.** v44 (6 Dec 2026) merged meeting notes (`features/meetings.js`, its own HANDOFF section below) and the reliable test suite (all 112 checks green in ~3 min on the first full run). Meeting notes still needs Bilal's real-iPhone test; it has never been tried with a real Gemini key.
 
-**v45 (22 Dec 2026, built, waiting for Bilal's OK to publish): Home is an app launcher.**
+**v45 (22 Dec 2026, published): Home is an app launcher.**
 - The bottom tab bar is gone (`#nav` is kept empty and hidden so old code still finds it; `--tabbar-h` is 0).
 - Home = greeting + mic + a grid of app icons (`#hmApps`, filled by `renderApps()` from `LAUNCH`). Each icon can show one live number (`appInfo()`).
 - Tapping an icon pushes that app over Home, so the top "‹ Home" and swipe right go back.
@@ -204,7 +204,7 @@ All of this is live and passed automated tests plus separate reviewer checks. It
   - maybe remove the Light theme's plain style altogether
 - **Working rule (memory):** at ~30% context, update HANDOFF, hand off to a new session, and the NEW session archives the old one. No manual steps for Bilal.
 
-**DONE + PUBLISHED as v45 (22 Dec 2026): the HUD look, in `features/hud.js`.** It covers items 1–8 below. Test screenshots were taken with Playwright at 390×844, because the in-app preview pane crops after you navigate. All 112 checks pass. It is waiting for Bilal's yes to publish as v45 together with the launcher.
+**DONE + PUBLISHED as v45 (22 Dec 2026): the HUD look, in `features/hud.js`.** It covers items 1–8 below. Test screenshots were taken with Playwright at 390×844, because the in-app preview pane crops after you navigate. All 112 checks pass.
 **Original brief (22 Dec 2026): the "wow" Jarvis look (HUD / futuristic). Bilal saw the v45 launcher and said it's "so basic". He wants high-tech AI visuals and elegant, cinematic movement between screens.**
 Plan agreed in the old session (visual only; don't touch voice/mic/speech/convo code):
 1. **New file `features/hud.js`**, loaded before `brain.js`. Add it to `sw.js` `FILES`. Inject CSS with `Jarvis.css()`.
@@ -234,11 +234,13 @@ Plan agreed in the old session (visual only; don't touch voice/mic/speech/convo 
    - Preview with `.claude/launch.json` "jarvis" at iPhone size, dark and light.
    - Send screenshots with SendUserFile.
    - Motion can't be judged from screenshots. Offer to publish so he can feel it on his iPhone (it's easy to revert).
-**State of git:** commit `3d3ac21` (v45 launcher Home: icon grid, no tab bar, rings moved to Today) is on local `main`, NOT pushed or published. Live site = v44. Release the HUD work together with it as **v45**: bump `jv-ver`, footer "version 45" and `CACHE` 'jarvis-v45'; then pull and `git push origin main main:gh-pages`. Publish only after Bilal says yes.
+**State of git (22 Dec 2026):** everything is committed and published on `main` + `gh-pages`. Live = v46. Next release = v47.
 
 **Waiting on Bilal:** he tested v43 conversation mode on his iPhone and it works. He hasn't decided on the native app (App Store), the rebrand/new name, or accounts and payments.
 
-**Working style (Bilal, 6 Dec 2026):** use ONE session from now on. Don't start side sessions unless he asks for one.
+**Working style (Bilal):** ONE session at a time. Don't start side sessions unless he asks. At ~30% context: update HANDOFF, hand off to a new session, and the new session archives the old one.
+
+**NEXT UP:** ask Bilal how v46 (dark HUD standard) feels on his iPhone, then push the HUD style further (ideas under v46 above).
 
 ---
 
