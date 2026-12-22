@@ -285,7 +285,17 @@ Plan agreed in the old session (visual only; don't touch voice/mic/speech/convo 
 - Porkbun tips: the real DNS editor is the "DNS" button on Domain Management (a drawer); `/account/dns/<domain>` looked like an editor but didn't save. Delete needs a confirm() pop-up the browser pane can't answer, so edit records instead.
 - Bilal's phone: he must sign in to the online backup on the new address (Gmail + the password he set; he says he remembers it), and re-paste the Gemini key. If he can't sign in: a "Change password" button can only be used while signed in, and the old address now redirects, so the fallback is deleting `CNAME` (old address comes back) and adding the button there first.
 
-**NEXT UP:** Bilal signs in on atlasassistant.app and confirms his data is back; update the "Jarvis" Shortcut's Open URLs link to https://atlasassistant.app/ (optional: the redirect works). Then the Atlas rename in the app (12a item 5).
+**Confirmed 22 Dec 2026, 23:28:** Bilal opened atlasassistant.app (PC Chrome screenshot): his data is there, and "all is good".
+
+**NEXT UP = RENAME Jarvis → Atlas EVERYWHERE the user sees or hears it** (Bilal: "change everything that has the word Jarvis to Atlas. Everything."). About 580 hits in 35 files. Plan:
+- Change: `<title>`, `apple-mobile-web-app-title`, manifest `name`/`short_name`/description, footer "Jarvis 2.0 · version N" → "Atlas · version N", every spoken/shown reply and toast, Settings text, the hologram `.who` label "JARVIS" (hud.js CSS `content`), Welcome/setup text, Shortcut guide text (calendar.js, health.js), meetings/receipt/food/finance/sync UI text, README, docs/SYNC-SETUP.md wording, test expectations.
+- Wake word: strip both "Atlas, ..." and "Jarvis, ..." (and "hey atlas") in `think()`/brain.js, so old habits still work.
+- Shortcut names: the app runs "Jarvis Alarm" by name (calendar.js). Rename the default to "Atlas Alarm" AND guide Bilal to rename his Shortcuts ("Jarvis" → "Atlas", "Jarvis Alarm" → "Atlas Alarm") in the same release, or keep a fallback; decide and explain in plain words.
+- KEEP (renaming breaks data or code): localStorage keys `jarvis2` and every `jarvis2-*` key, `window.Jarvis` / `J.*`, `jarvis:*` event names, CSS classes, file names, repo name, the Supabase table names `jarvis_data` / `jarvis_backups`, workflow secrets. Changing `CACHE` to 'atlas-v54' is fine if sw.js deletes caches by "not equal to CACHE" (check).
+- Don't touch mic/voice/speech logic: text only. Run `npm test` (124 now), screenshot Home/Settings/answers, then ask Bilal "publish v54?". Afterwards he tests on iPhone: say "Atlas, what's my budget?".
+- Afterwards, remind him (memory checklist): App Store app, natural voice + smarter brain, meeting notes test, Porkbun 2FA.
+
+**Earlier NEXT UP:** Bilal signs in on atlasassistant.app and confirms his data is back; update the "Jarvis" Shortcut's Open URLs link to https://atlasassistant.app/ (optional: the redirect works). Then the Atlas rename in the app (12a item 5).
 **Earlier NEXT UP:** ask Bilal what he'd like next. Open ideas: native app (alarms that ring when closed, voice on Silent), rebrand, paid natural voice / smarter brain (only on his go), meeting notes real-iPhone test with a Gemini key.
 
 **(old)** Bilal tests v52 on his iPhone: tap an answer while Jarvis talks (does it stop?), and opens Jarvis with the Action Button so the toast says which part couldn't be read; read the `sync:` line in his Debug report and fix that part. Remaining offered idea: online backup setup (12b, free Supabase project, guided taps).
