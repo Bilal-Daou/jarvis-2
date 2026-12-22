@@ -25,10 +25,13 @@ for (const [id, label] of Object.entries(VIEWS)) {
   });
 }
 
-test('bottom menu tabs work', async ({ app }) => {
-  for (const id of ['food', 'budget', 'health', 'apps', 'home']) {
-    await app.page.locator(`.nav [data-go="${id}"]`).first().click();
+test('home app icons open each app, and Back returns Home', async ({ app }) => {
+  for (const id of ['today', 'budget', 'food', 'health', 'notes', 'settings']) {
+    await app.page.locator(`#hmApps [data-go="${id}"]`).click();
     await expect(app.page.locator('#v-' + id)).toHaveClass(/active/);
+    await expect(app.page.locator('#jvBackTxt')).toHaveText('Home');
+    await app.page.locator('#jvBack').click();
+    await expect(app.page.locator('#v-home')).toHaveClass(/active/);
   }
   expect(app.errors).toEqual([]);
 });

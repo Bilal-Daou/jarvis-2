@@ -1,7 +1,8 @@
-// v42: the Home "Today" view, the bottom tab bar and the floating mic.
+// v42 Today rings (on the Today screen since v45), the v45 app launcher Home and the floating mic.
 const { test, expect } = require('./helpers');
 
-test('Home shows today at a glance, with Set up chips when nothing is set up', async ({ app }) => {
+test('Today shows the day at a glance, with Set up chips when nothing is set up', async ({ app }) => {
+  await app.go('today');
   const box = app.page.locator('#hmToday');
   await expect(box.locator('.hm-rings')).toBeVisible();
   await expect(box.locator('.hm-lg')).toHaveCount(3);                       // calories, steps, spent
@@ -20,7 +21,7 @@ test('Home numbers follow the data (spending, calories, steps)', async ({ app })
     const H = window.Jarvis.health.store, d = new Date(), p = n => String(n).padStart(2, '0');
     const day = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
     H.syncedAt = Date.now(); H.steps = { v: 4321, day, at: Date.now() };
-    window.Jarvis.go('home'); window.Jarvis.renderAll();
+    window.Jarvis.go('today'); window.Jarvis.renderAll();
   });
   const box = app.page.locator('#hmToday');
   await expect(box).toContainText('$40');
@@ -30,31 +31,26 @@ test('Home numbers follow the data (spending, calories, steps)', async ({ app })
   expect(app.errors).toEqual([]);
 });
 
-test('tab bar: five tabs, right one lit, mic floats on other screens', async ({ app }) => {
-  const tabs = app.page.locator('.nav .tab');
-  await expect(tabs).toHaveText(['Home', 'Food', 'Money', 'Health', 'More']);
+test('Home is an app launcher: no tab bar, live numbers on icons, mic floats inside apps', async ({ app }) => {
+  await expect(app.page.locator('#nav')).toBeHidden();
+  const apps = app.page.locator('#hmApps .lx-app');
+  await expect(apps.locator('.lx-t')).toHaveText(['Today', 'Money', 'Food', 'Health', 'Calendar', 'Reminders', 'Notes', 'Habits', 'Meetings', 'Receipts', 'Markets', 'Settings']);
   await expect(app.page.locator('#orb')).toBeHidden();                      // Home has the big mic
-  await app.go('receipts');
-  await expect(app.page.locator('.nav .tab.active')).toHaveText('Money');
+  await app.say('spent 40 on groceries');
+  await app.page.evaluate(() => { window.Jarvis.go('home'); window.Jarvis.renderAll(); });
+  await expect(app.page.locator('#hmApps [data-go="budget"] .lx-s')).toHaveText('$40');
+  await app.page.locator('#hmApps [data-go="receipts"]').click();
   await expect(app.page.locator('#orb')).toBeVisible();
-  await app.go('habits');
-  await expect(app.page.locator('.nav .tab.active')).toHaveText('More');
-  await app.go('today');
-  await expect(app.page.locator('.nav .tab.active')).toHaveText('Home');
-  // the bar sits at the very bottom and never covers the last thing on a page
-  const r = await app.page.evaluate(() => {
-    const nav = document.getElementById('nav').getBoundingClientRect();
-    return { bottom: Math.round(nav.bottom), h: innerHeight, pad: parseFloat(getComputedStyle(document.querySelector('.app')).paddingBottom), navH: nav.height };
-  });
-  expect(r.bottom).toBe(r.h);
-  expect(r.pad).toBeGreaterThan(r.navH);
+  // nothing is left at the bottom of the screen that could cover a page
+  const pad = await app.page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.app')).paddingBottom));
+  expect(pad).toBeLessThan(140);
   expect(app.errors).toEqual([]);
 });
 
-test('voice still opens pages through the tab bar screens', async ({ app }) => {
+test('voice still opens apps, and Back returns Home', async ({ app }) => {
   await app.say('open food');
   expect(await app.page.evaluate(() => window.Jarvis.current)).toBe('food');
-  await expect(app.page.locator('.nav .tab.active')).toHaveText('Food');
+  await expect(app.page.locator('#jvBackTxt')).toHaveText('Home');
   expect(app.errors).toEqual([]);
 });
 
@@ -116,16 +112,16 @@ test('swipe left deletes a payment with Undo; swipe right goes back', async ({ a
   await swipe(app.page, 60, 300, 330, 305);
   await expect(app.page.locator('.sw-del')).toHaveCount(0);
   expect(await current()).toBe('budget');
-  // swipe right goes back to where the page was opened from: More -> Notes, then back to More
-  await app.page.locator('.nav [data-go="apps"]').click();
-  await app.go('notes');
+  // swipe right goes back to where the page was opened from: Home -> Notes, then back to Home
+  await app.go('home');
+  await app.page.locator('#hmApps [data-go="notes"]').click();
   await expect(app.page.locator('#v-notes')).toHaveClass(/active/); await app.settle(app.page.locator('#v-notes'));
   await swipe(app.page, 60, 300, 330, 305);
-  await expect.poll(current).toBe('apps');
-  // More is a main tab: swiping right there does nothing (like iPhone apps)
-  await app.settle(app.page.locator('#v-apps'));
+  await expect.poll(current).toBe('home');
+  // Home is the root: swiping right there does nothing (like iPhone apps)
+  await app.settle(app.page.locator('#v-home'));
   await swipe(app.page, 60, 300, 330, 305);
-  expect(await current()).toBe('apps');
+  expect(await current()).toBe('home');
   expect(app.errors).toEqual([]);
 });
 
@@ -138,7 +134,8 @@ test('swipe left also deletes food entries and reminders, each with Undo', async
   const sheet = app.page.locator('.cal-sheet-wrap.open,#modal.open');
   for (let i = 0; i < 3 && await sheet.count(); i++) { await app.page.keyboard.press('Escape'); await expect(sheet).toHaveCount(0, { timeout: 2000 }).catch(() => {}); }
   await expect(sheet).toHaveCount(0);
-  await app.page.locator('.nav [data-go="food"]').click();
+  await app.go('home');
+  await app.page.locator('#hmApps [data-go="food"]').click();
   await expect(app.page.locator('#v-food')).toHaveClass(/active/);
   const it = app.page.locator('#fdMeals [data-entry]').first(); await app.settle(it);
   let b = await it.boundingBox();

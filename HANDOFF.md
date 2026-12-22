@@ -186,6 +186,14 @@ All of this is live and passed automated tests plus separate reviewer checks. It
 
 **Nothing is half-built.** v44 (6 Dec 2026) merged meeting notes (`features/meetings.js`, its own HANDOFF section below) and the reliable test suite (all 112 checks green in ~3 min on the first full run). Meeting notes still needs Bilal's real-iPhone test; it has never been tried with a real Gemini key.
 
+**v45 (22 Dec 2026, built, waiting for Bilal's OK to publish): Home is an app launcher.**
+- The bottom tab bar is gone (`#nav` is kept empty and hidden so old code still finds it; `--tabbar-h` is 0).
+- Home = greeting + mic + a grid of app icons (`#hmApps`, filled by `renderApps()` from `LAUNCH`). Each icon can show one live number (`appInfo()`).
+- Tapping an icon pushes that app over Home, so the top "‹ Home" and swipe right go back.
+- The v42 rings (`#hmToday`) moved to the top of the Today screen.
+- The quick-action row (Type / Expense / Food / Remind) was removed.
+- The More page (`apps`) still exists for voice ("open more") but has no icon.
+
 **Waiting on Bilal:** he tested v43 conversation mode on his iPhone and it works. He hasn't decided on the native app (App Store), the rebrand/new name, or accounts and payments.
 
 **Working style (Bilal, 6 Dec 2026):** use ONE session from now on. Don't start side sessions unless he asks for one.

@@ -762,6 +762,25 @@ body.at-home .app{padding-bottom:calc(var(--tabbar-h) + 24px + var(--safe-b))}
 .toast,body .toast{bottom:calc(var(--tabbar-h) + 86px + var(--safe-b))}
 body.at-home .toast{bottom:calc(var(--tabbar-h) + 14px + var(--safe-b))}
 @media (prefers-reduced-motion:reduce){.nav button.tab.active svg{animation:none}}
+/* ---------- v45: no tab bar; Home is an app launcher (icons like an iPhone home screen) ---------- */
+:root{--tabbar-h:0px}
+.nav[hidden]{display:none!important}
+.lx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-4) var(--sp-2);margin:var(--sp-2) 0 var(--sp-5);padding:var(--sp-4) var(--sp-2);border-radius:var(--r-xl);background:var(--card);border:.5px solid var(--line)}
+.lx-app{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;cursor:pointer;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.lx-ic{position:relative;width:60px;height:60px;border-radius:16px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(155deg,color-mix(in srgb,var(--c) 78%,#fff) 0%,var(--c) 55%,color-mix(in srgb,var(--c) 82%,#000) 100%);
+  box-shadow:0 6px 16px -6px color-mix(in srgb,var(--c) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .3s var(--spring)}
+.lx-ic svg{width:28px;height:28px}
+.lx-app:active .lx-ic{transform:scale(.88)}
+.lx-t{font-size:var(--fs-xs);font-weight:var(--fw-semi);line-height:1.15;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lx-s{font-size:var(--fs-2xs);color:var(--muted);line-height:1.1;margin-top:-3px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lx-badge{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--bad);color:#fff;font-size:11px;font-weight:var(--fw-bold);display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg)}
+@media (max-width:360px){.lx-ic{width:54px;height:54px;border-radius:14px}.lx-ic svg{width:25px;height:25px}}
+@media (min-width:600px){.lx-grid{grid-template-columns:repeat(6,1fr)}}
+#v-home .hm-stage{flex:none;padding:var(--sp-3) 0 var(--sp-3)}
+#v-home .hm-orb{--sz:112px;margin-top:0}
+@media (max-height:700px){#v-home .hm-orb{--sz:92px}}
+#v-today .hm-today{margin-bottom:var(--sp-4)}
 /* ---------- trend charts ---------- */
 .tr-card{padding:var(--sp-4) var(--sp-4) var(--sp-2);overflow:hidden}
 .tr-card+.tr-card{margin-top:var(--sp-3)}
@@ -823,19 +842,12 @@ html,body{overscroll-behavior-x:none}
         <span class="hm-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
       </button>
       <button class="hm-hint" id="heroHint">Tap and talk</button>
-      <!-- one tap to the things he does every day by hand (voice stays the big button above) -->
-      <div class="hm-quick" role="group" aria-label="Quick actions">
-        <button class="hm-q" id="heroType" aria-label="Type to Jarvis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M8 14h8"/></svg><span>Type</span></button>
-        <button class="hm-q" id="heroExp" aria-label="Add an expense"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V5.5A1.5 1.5 0 0 0 17.5 4h-12A2.5 2.5 0 0 0 3 6.5v11A2.5 2.5 0 0 0 5.5 20h13a2.5 2.5 0 0 0 2.5-2.5v-8A2.5 2.5 0 0 0 18.5 7H5.5A2.5 2.5 0 0 1 3 4.5"/><circle cx="16.5" cy="13.5" r="1.3" fill="currentColor" stroke="none"/></svg><span>Expense</span></button>
-        <button class="hm-q" id="heroFood" aria-label="Log food: take a photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.8" r="3.4"/></svg><span>Food</span></button>
-        <button class="hm-q" id="heroRem" aria-label="New reminder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span>Remind</span></button>
-      </div>
     </div>
 
+    <!-- v45: the app launcher. Each icon opens that app full screen; Back (or swipe right) returns here. renderApps() fills it. -->
+    <div class="lx-grid" id="hmApps" role="list" aria-label="Apps"></div>
+
     <button class="hm-brief hm-setup" id="heroSetup" hidden><span class="pb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5 12.9 8l4.6 1.9-4.6 1.9L11 16.3l-1.9-4.5L4.5 9.9 9.1 8z"/><path d="M18.5 14.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg></span><span class="bt"><b>Set up Jarvis · 1 minute</b><small>Your name, currency, city and iPhone</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-    <!-- v42: today at a glance (homeToday() fills it) -->
-    <div class="hm-sec"><h3>Today</h3><button class="link" data-go="today">Full day</button></div>
-    <div class="hm-today" id="hmToday"></div>
     <!-- the brief and the backup nudge sit under today's numbers -->
     <div class="hm-after">
     <button class="hm-brief" id="heroBrief" hidden><span class="pb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg><span class="eq"><i></i><i></i><i></i></span></span><span class="bt"><b id="heroBriefTxt">Play my morning brief</b><small id="heroBriefSub">Weather, plans and money, read aloud</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
@@ -846,6 +858,8 @@ html,body{overscroll-behavior-x:none}
   <!-- ============ TODAY: the full overview (weather, habits, food, money, what's next, markets, notes) ============ -->
   <section class="view" id="v-today">
     <h2>Today</h2><p class="lede" id="todayLede">Your day at a glance.</p>
+    <!-- v42 rings (calories, steps, spending) + next up, sleep, weather; moved here from Home in v45 (homeToday() fills it) -->
+    <div class="hm-today" id="hmToday"></div>
     <div class="card banner" id="noSpeech" style="border-color:var(--warn)">🎙️ Voice isn't available in this browser. Use <b>Safari</b> on iPhone or <b>Chrome</b> on Android. You can still type.</div>
     <!-- one curated flow: feature cards and core blocks are ordered together (see HOME_ORDER) -->
     <div id="homeCards" class="home-flow">
@@ -941,14 +955,8 @@ html,body{overscroll-behavior-x:none}
   </section>
 </div>
 
-<!-- bottom tab bar (v42): Home · Food · Money · Health · More, like a native iPhone app -->
-<nav class="nav on-home" id="nav" aria-label="Main">
-  <button class="tab active" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="fi" d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
-  <button class="tab" data-go="food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2.5v19"/><path d="M4 2.5V8a3 3 0 0 0 6 0V2.5"/><path class="fi" d="M17 21.5v-7.5h-2.5V7.5A5 5 0 0 1 19.5 2.5v19"/></svg>Food</button>
-  <button class="tab" data-go="budget"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="fi" d="M19 7V5.5A1.5 1.5 0 0 0 17.5 4h-12A2.5 2.5 0 0 0 3 6.5v11A2.5 2.5 0 0 0 5.5 20h13a2.5 2.5 0 0 0 2.5-2.5v-8A2.5 2.5 0 0 0 18.5 7H5.5A2.5 2.5 0 0 1 3 4.5"/><circle cx="16.5" cy="13.5" r="1.3" fill="currentColor" stroke="none"/></svg>Money</button>
-  <button class="tab" data-go="health"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="fi" d="M12 20.5s-8.5-4.9-8.5-11A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8.5 2.9c0 6.1-8.5 11-8.5 11z"/></svg>Health</button>
-  <button class="tab" data-go="apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect class="fi" x="3" y="3" width="7" height="7" rx="2"/><rect class="fi" x="14" y="3" width="7" height="7" rx="2"/><rect class="fi" x="3" y="14" width="7" height="7" rx="2"/><rect class="fi" x="14" y="14" width="7" height="7" rx="2"/></svg>More</button>
-</nav>
+<!-- v45: no bottom tab bar. Home is the app launcher; every app has Back (top left) and swipe right to return. Kept empty so old code finds #nav. -->
+<nav class="nav on-home" id="nav" aria-label="Main" hidden></nav>
 <!-- the mic on every screen but Home (Home has the big one) -->
 <button class="orb fab" id="orb" aria-label="Talk to Jarvis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0M12 17.5V21"/></svg></button>
 
@@ -1971,7 +1979,7 @@ function renderHome(){
   const first = String(S.name||'').trim().split(/\s+/)[0];
   $('greet').textContent = first && first.toLowerCase()!=='there' ? `${greeting()}, ${first}` : greeting();
   const canTalk = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
-  $('heroFood').hidden = !plugins.views.some(v=>v.id==='food');
+  renderApps();
   $('heroHint').classList.toggle('reply', !!lastReply);
   $('heroHint').innerHTML = lastReply ? '“'+esc(lastReply)+'”' : canTalk ? 'Tap and talk' : 'Voice needs <b>Safari</b> or <b>Chrome</b>. Tap to type.';
   $('heroHint').setAttribute('aria-label', lastReply ? 'Open the conversation' : 'Talk to Jarvis');
@@ -1988,6 +1996,36 @@ function renderHome(){
   if (bk) $('heroBackupSub').textContent = bk === 'never' ? 'Your data lives only on this phone' : `${bk} days since your last one`;
   const html = homeToday();
   if ($('hmToday').dataset.h !== html){ $('hmToday').innerHTML = html; $('hmToday').dataset.h = html; }
+}
+/* v45 app launcher: one icon per app, like an iPhone home screen. Tapping one opens that app full screen
+   (go() pushes it on top of Home, so the top Back and swipe right come back here). Each icon can show one live number. */
+const LAUNCH = [
+  {id:'today', t:'Today', ic:'sun', c:'#ff9f0a'},
+  {id:'budget', t:'Money'}, {id:'food', t:'Food'}, {id:'health', t:'Health'},
+  {id:'calendar', t:'Calendar'}, {id:'reminders', t:'Reminders'}, {id:'notes', t:'Notes'},
+  {id:'habits', t:'Habits'}, {id:'meetings', t:'Meetings'}, {id:'receipts', t:'Receipts'},
+  {id:'finance', t:'Markets'}, {id:'settings', t:'Settings'}
+];
+function appInfo(id){
+  try {
+    if (id==='budget'){ const s = sum(inMonth(monthKey(Date.now()))); return s ? fmt(Math.round(s)) : ''; }
+    if (id==='food' && Jarvis.food && typeof Jarvis.food.today==='function'){ const f = Jarvis.food.today(); if (f && f.goal > 0){ const l = Math.round(f.goal - (f.kcal||0)); return l >= 0 ? hmN(l)+' left' : hmN(-l)+' over'; } }
+    if (id==='health'){ const H = Jarvis.health && Jarvis.health.store, s = H && H.steps; const d = new Date(), p = n=>String(n).padStart(2,'0');
+      if (s && s.day === `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`) return hmN(s.v)+' steps'; }
+    if (id==='reminders'){ const u = upcoming().length; return u ? u+' coming' : ''; }
+    if (id==='notes') return db.notes.length ? String(db.notes.length) : '';
+  } catch(e){}
+  return '';
+}
+function renderApps(){
+  const el = $('hmApps'); if (!el) return;
+  const known = new Set(['today','budget','notes','reminders','settings', ...plugins.views.map(v=>v.id)]);
+  let od = 0; try { od = overdue().length; } catch(e){}
+  const html = LAUNCH.filter(a=>known.has(a.id)).map(a=>{
+    const m = MENU[a.id] || {}, c = a.c || m.c || '#8e8e93', info = appInfo(a.id), badge = a.id==='reminders' && od ? `<span class="lx-badge" aria-label="${od} overdue">${od}</span>` : '';
+    return `<button class="lx-app" role="listitem" data-go="${a.id}" style="--c:${c}" aria-label="${esc(a.t)}${info?', '+esc(info):''}"><span class="lx-ic">${IC[a.ic||m.ic]||IC.coin}${badge}</span><span class="lx-t">${esc(a.t)}</span><span class="lx-s">${esc(info)||'&nbsp;'}</span></button>`;
+  }).join('');
+  if (el.dataset.h !== html){ el.innerHTML = html; el.dataset.h = html; }
 }
 /* the Today screen: everything that used to crowd Home */
 function renderToday(){
@@ -2517,10 +2555,6 @@ function closeSheet(){ jvLog('X: close chat'); const used = micUsedSinceOpen && 
 $('orb').onclick = ()=>openSheet(true);
 $('heroMic').onclick = ()=>openSheet(!!SR);
 $('heroHint').onclick = ()=>openSheet(!lastReply && !!SR);
-$('heroType').onclick = ()=>{ openSheet(false); try { $('textIn').focus(); } catch(e){} };
-$('heroExp').onclick = ()=>{ haptic(); openExpModal(); };
-$('heroRem').onclick = ()=>{ haptic(); openRemModal(); };
-$('heroFood').onclick = ()=>{ haptic(); try { if (Jarvis.food && typeof Jarvis.food.snap==='function'){ Jarvis.food.snap(); return; } } catch(e){} go('food'); };
 document.addEventListener('click', e=>{
   const t = e.target.closest('[data-tile="wx"]'); if (!t) return;
   // no city yet: open the brief's own location picker (its card lives on the Today screen)
