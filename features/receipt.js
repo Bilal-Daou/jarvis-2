@@ -856,7 +856,7 @@ Copy numbers exactly as printed; do not guess digits you cannot see (leave the f
     J.renderAll();
     const say = `Saved ${spokenMoney(amount, userCur())} at ${merchant} under ${cat}.`;
     if (notSaved){
-      J.toast(`Your phone's storage for Jarvis is full. ${merchant} is logged for now, but may be lost when the app closes. Delete some old receipts to make room.`);
+      J.toast(`Your phone's storage for Atlas is full. ${merchant} is logged for now, but may be lost when the app closes. Delete some old receipts to make room.`);
       J.speak(`Logged ${spokenMoney(amount, userCur())} at ${merchant}, but your phone's storage is full. Please delete some old receipts.`);
       return;
     }

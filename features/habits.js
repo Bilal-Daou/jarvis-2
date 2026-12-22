@@ -1,5 +1,5 @@
 /* =========================================================
-   Jarvis feature: Habits & Goals
+   Atlas feature: Habits & Goals
    - Habits with schedules, targets, streaks, rings, heatmaps
    - Long-term goals with progress entries and pace tracking
    Owns: features/habits.js

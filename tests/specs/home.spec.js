@@ -163,7 +163,7 @@ test('v46: everyone is moved to the dark HUD look once, and can still pick Light
   expect(app.errors).toEqual([]);
 });
 
-test('v48: the old default purple becomes Jarvis blue once; a colour picked afterwards is kept', async ({ app }) => {
+test('v48: the old default purple becomes Atlas blue once; a colour picked afterwards is kept', async ({ app }) => {
   const accent = () => app.page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim());
   await app.page.evaluate(() => { const d = JSON.parse(localStorage.getItem('jarvis2')); d.settings.accent = '#6d5dfc'; delete d.settings.hudBlue; localStorage.setItem('jarvis2', JSON.stringify(d)); });
   await app.reload();
@@ -186,7 +186,7 @@ test('v49: live readouts around the Home core show money, the next reminder and 
   expect(app.errors).toEqual([]);
 });
 
-test('v50: interface sounds are off by default, turn on by voice or switch, follow taps only and stay quiet while Jarvis talks', async ({ app }) => {
+test('v50: interface sounds are off by default, turn on by voice or switch, follow taps only and stay quiet while Atlas talks', async ({ app }) => {
   const count = () => app.page.evaluate(() => window.Jarvis.hud.sfx.count);
   const tapApp = async () => { await app.go('home'); await app.page.locator('#hmApps .lx-app').first().click(); };
   await tapApp();
@@ -202,7 +202,7 @@ test('v50: interface sounds are off by default, turn on by voice or switch, foll
   expect(await count()).toBe(1);                                   // a screen change without a tap: silent
   await app.page.evaluate(() => document.body.classList.add('is-speaking'));
   await tapApp();
-  expect(await count()).toBe(1);                                   // never while Jarvis talks
+  expect(await count()).toBe(1);                                   // never while Atlas talks
   await app.page.evaluate(() => document.body.classList.remove('is-speaking'));
   expect(await app.say('turn off interface sounds')).toMatch(/sounds off/i);
   await tapApp();
@@ -217,4 +217,17 @@ test('v53: the "Save a backup" card hides once the online backup is on (signed i
   await app.page.evaluate(() => { localStorage.setItem('jarvis2-sync', JSON.stringify({ stamps: {}, session: { email: 'sam@example.com', uid: 'u1' } })); window.Jarvis.renderAll(); });
   await expect(app.page.locator('#heroBackup')).toBeHidden();           // online backup on: no nudge
   expect(app.errors.filter(e => !/sync/i.test(e))).toEqual([]);
+});
+
+test('v54: the app is called Atlas, and both "Atlas, ..." and the old "Jarvis, ..." work', async ({ app }) => {
+  expect(await app.page.title()).toBe('Atlas');
+  expect(await app.page.locator('meta[name="apple-mobile-web-app-title"]').getAttribute('content')).toBe('Atlas');
+  await app.say('set my budget to 1000');
+  const a = await app.say('Atlas, what is my budget');
+  const b = await app.say('Jarvis, what is my budget');
+  expect(a).toMatch(/1,?000/); expect(b).toMatch(/1,?000/);
+  const hi = await app.say('hey Atlas');
+  expect(hi).not.toMatch(/jarvis/i);
+  expect(await app.page.locator('body').innerText()).not.toMatch(/jarvis/i);   // no "Jarvis" anywhere on screen
+  expect(app.errors).toEqual([]);
 });

@@ -1,6 +1,6 @@
 {
-  "name": "Jarvis 2.0",
-  "short_name": "Jarvis",
+  "name": "Atlas",
+  "short_name": "Atlas",
   "description": "Your voice-first personal assistant: notes, reminders, money, markets, food, habits and your day.",
   "start_url": "./",
   "scope": "./",

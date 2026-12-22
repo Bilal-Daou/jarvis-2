@@ -1,4 +1,4 @@
-// Conversation mode (v43): after Jarvis SPEAKS an answer, the mic opens again by itself.
+// Conversation mode (v43): after Atlas SPEAKS an answer, the mic opens again by itself.
 // A real mic and voice can't run in tests, so both are faked before the app loads:
 //  - window.__fake.recs: every recognizer the app created; rec.hear('words', confidence) = the user says something
 //  - the fake voice "speaks" for __fake.speakMs, then fires onend like a real one; cancel() interrupts it
@@ -162,25 +162,25 @@ test('conversation mode: saying "stop" ends it with no answer', async ({ app }) 
   expect(await recCount(page)).toBe(2);
   expect(await live(page)).toMatch(/okay/i);
   await expect(page.locator('body')).not.toHaveClass(/is-listening/);
-  const w = await page.evaluate(() => ['stop', "That's all.", 'okay Jarvis that’s all', 'thanks Jarvis', 'no thank you', 'stop the timer', "what's next"].map(Jarvis._convo.endWord));
+  const w = await page.evaluate(() => ['stop', "That's all.", 'okay Atlas that’s all', 'thanks Atlas', 'no thank you', 'stop the timer', "what's next"].map(Jarvis._convo.endWord));
   expect(w).toEqual(['quiet', 'quiet', 'quiet', 'reply', 'reply', '', '']);
   expect(app.errors).toEqual([]);
 });
 
-test('conversation mode: "thanks Jarvis" gets a short answer, then the mic stays off', async ({ app }) => {
+test('conversation mode: "thanks Atlas" gets a short answer, then the mic stays off', async ({ app }) => {
   const { page } = app;
   await setup(app, { quiet: 8000 });
   await firstTurn(app);
   const n = (await msgs(page)).length;
-  await lastRec(page, 'Thanks Jarvis.');
-  await expect.poll(async () => (await msgs(page)).length).toBe(n + 2);   // their words + Jarvis's short reply
+  await lastRec(page, 'Thanks Atlas.');
+  await expect.poll(async () => (await msgs(page)).length).toBe(n + 2);   // their words + Atlas's short reply
   expect((await st(page)).on).toBe(false);
   await page.waitForTimeout(800);   // the reply is spoken (250 ms) and the gap passes: no new mic
   expect(await recCount(page)).toBe(2);
   expect(app.errors).toEqual([]);
 });
 
-test('conversation mode: tapping the mic while Jarvis talks interrupts and listens; tapping while listening ends it', async ({ app }) => {
+test('conversation mode: tapping the mic while Atlas talks interrupts and listens; tapping while listening ends it', async ({ app }) => {
   const { page } = app;
   await setup(app, { quiet: 8000 });
   await page.evaluate(() => { __fake.speakMs = 5000; });   // a long answer
@@ -232,7 +232,7 @@ test('conversation mode: a "One moment…" answer waits for the real answer befo
   expect(app.errors).toEqual([]);
 });
 
-test('v52: tapping an answer while Jarvis talks stops the voice and ends conversation mode', async ({ app }) => {
+test('v52: tapping an answer while Atlas talks stops the voice and ends conversation mode', async ({ app }) => {
   const { page } = app;
   await setup(app, { quiet: 8000 });
   await page.evaluate(() => { __fake.speakMs = 5000; });   // a long answer

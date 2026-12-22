@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Jarvis Markets data job.
+Atlas Markets data job.
 
 Runs on GitHub Actions (free, scheduled) and writes data/finance.json, which the
 app reads from its own site, so the phone never hits CORS walls or needs API keys.
@@ -981,7 +981,7 @@ def make_sample():
         quotes[sym] = q
     # placeholder headlines: link to the real news sites, clearly not real stories
     news = [
-        {"title": "Live market headlines appear here after the first data update", "source": "Jarvis", "link": "https://www.cnbc.com/markets/", "time": "2026-11-15T09:00:00Z"},
+        {"title": "Live market headlines appear here after the first data update", "source": "Atlas", "link": "https://www.cnbc.com/markets/", "time": "2026-11-15T09:00:00Z"},
         {"title": "Sample: CNBC top market stories", "source": "CNBC", "link": "https://www.cnbc.com/markets/", "time": "2026-11-15T08:30:00Z"},
         {"title": "Sample: Yahoo Finance latest news", "source": "Yahoo Finance", "link": "https://finance.yahoo.com/news/", "time": "2026-11-15T08:00:00Z"},
         {"title": "Sample: MarketWatch top stories", "source": "MarketWatch", "link": "https://www.marketwatch.com/", "time": "2026-11-15T07:30:00Z"},

@@ -1,7 +1,7 @@
 {
   "name": "jarvis-tests",
   "private": true,
-  "description": "Automatic browser tests for Jarvis 2.0",
+  "description": "Automatic browser tests for Atlas",
   "scripts": {
     "test": "playwright test",
     "setup": "npm install && npx playwright install chromium"

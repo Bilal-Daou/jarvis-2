@@ -1,4 +1,4 @@
-// Runs once before all tests: wait until no other Jarvis test run is going on this PC (see run-lock.js).
+// Runs once before all tests: wait until no other Atlas test run is going on this PC (see run-lock.js).
 const { acquire, release } = require('./run-lock');
 module.exports = async () => {
   await acquire();

@@ -394,7 +394,7 @@ try {
     return {word:'well over', short:'Well over avg', pct:r0((ratio-1)*100), dir:1};
   }
 
-  /* ---------------- what Jarvis says ---------------- */
+  /* ---------------- what Atlas says ---------------- */
   function weatherLines(wx, place, opts){
     const v = now(wx); if (!v) return null; opts = opts || {};
     const out = []; const h = hourOf(v.n);
@@ -541,11 +541,11 @@ try {
     playing = true; sayNow(text); watchSpeech(); paint();
     maybeRefresh();
   }
-  // a reply that arrives after a network call: shown in the chat like a normal Jarvis reply
+  // a reply that arrives after a network call: shown in the chat like a normal Atlas reply
   function lateReply(text){
     const chat = document.getElementById('chat');
     if (J.addLateReply){ try { J.addLateReply(text); } catch(e){} }
-    else if (chat){ const el = document.createElement('div'); el.className = 'msg ai'; el.innerHTML = `<div class="who">Jarvis</div>${J.esc(text)}`; chat.appendChild(el); chat.scrollTop = chat.scrollHeight; }
+    else if (chat){ const el = document.createElement('div'); el.className = 'msg ai'; el.innerHTML = `<div class="who">Atlas</div>${J.esc(text)}`; chat.appendChild(el); chat.scrollTop = chat.scrollHeight; }
     let tries = 0;
     (function waitTurn(){ let busy = false; try { busy = speechSynthesis.speaking; } catch(e){} if (busy && ++tries < 32) return setTimeout(waitTurn, 250); J.speak(text); })();
   }
@@ -692,7 +692,7 @@ try {
   }
   function openLocation(message, after){
     const hasGeo = 'geolocation' in navigator;
-    J.modal(`<div class="bf-m"><h4>Where are you?</h4><p>Jarvis uses this only to get your local weather.</p>
+    J.modal(`<div class="bf-m"><h4>Where are you?</h4><p>Atlas uses this only to get your local weather.</p>
       <div class="bf-msg" id="bfMsg" style="display:${message?'block':'none'}">${message ? J.esc(message) : ''}</div>
       ${hasGeo ? `<button class="btn bf-gps" id="bfGps">${UI.gps}Use my location</button><div class="bf-or">or search a city</div>` : ''}
       <div class="bf-q">${UI.search}<input id="bfQ" placeholder="City name, e.g. Beirut" autocomplete="off" enterkeyhint="search"></div>

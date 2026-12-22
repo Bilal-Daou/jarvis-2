@@ -1,4 +1,4 @@
-# Jarvis automatic tests
+# Atlas automatic tests
 
 These tests open the app in a real Chrome window (hidden) at iPhone size (375×812), once in light mode
 and once in dark mode, and check that it works. No manual testing needed.

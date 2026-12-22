@@ -887,9 +887,9 @@
       busy:`<div class="fd-spin"></div><p>${esc(msg||'Starting the camera…')}</p>`,
       tap:`<div class="big">📷</div><h4>Ready to scan</h4><p>Tap below to turn on the camera, then point it at the barcode on the package.</p><button class="fd-start" data-a="start">${I.cam} Start camera</button><br><label for="fdPhCam" class="lnk" data-a="food" role="button" tabindex="0" style="display:inline-block">No barcode? Snap the food instead</label>`,
       denied:`<div class="big">🔒</div><h4>Camera is blocked</h4><p>${/iphone|ipad/i.test(navigator.userAgent) ? 'On iPhone: open <b>Settings → Safari → Camera</b> and choose <b>Allow</b>, or tap <b>aA</b> in the address bar → Website Settings → Camera.' : 'Tap the lock icon next to the web address → <b>Permissions</b> → allow <b>Camera</b>, then try again.'}</p><button class="fd-start" data-a="start">${I.cam} Try again</button><br>${photoBtn}`,
-      nocam:`<div class="big">📵</div><h4>No camera found</h4><p>${window.isSecureContext===false ? 'The camera only works on the secure (https) link of Jarvis.' : "This device doesn't have a camera Jarvis can use."} You can still use a photo or type the number.</p>${photoBtn}`,
+      nocam:`<div class="big">📵</div><h4>No camera found</h4><p>${window.isSecureContext===false ? 'The camera only works on the secure (https) link of Atlas.' : "This device doesn't have a camera Atlas can use."} You can still use a photo or type the number.</p>${photoBtn}`,
       inuse:`<div class="big">📸</div><h4>Camera is busy</h4><p>Another app is using the camera. Close it and try again.</p><button class="fd-start" data-a="start">${I.cam} Try again</button>`,
-      libfail:`<div class="big">📡</div><h4>Scanner needs internet once</h4><p>Connect to the internet so Jarvis can load the scanner, or type the number instead.</p><button class="fd-start" data-a="start">${I.cam} Try again</button>`,
+      libfail:`<div class="big">📡</div><h4>Scanner needs internet once</h4><p>Connect to the internet so Atlas can load the scanner, or type the number instead.</p><button class="fd-start" data-a="start">${I.cam} Try again</button>`,
       nophoto:`<div class="big">🤔</div><h4>Couldn't read that photo</h4><p>Try a closer, sharper photo with the whole barcode in view and good light — or type the number.</p><button class="fd-start" data-a="photo">${I.photo} Choose another photo</button><br><button class="lnk" data-a="aiphoto">No barcode? Count its calories with AI</button><br><button class="lnk" data-a="start" style="margin-top:2px">Use the live camera</button>`,
       error:`<div class="big">⚠️</div><h4>Camera didn't start</h4><p>${esc(msg||'Something went wrong with the camera.')}</p><button class="fd-start" data-a="start">${I.cam} Try again</button><br>${photoBtn}`
     };
@@ -1041,7 +1041,7 @@
   /* =========================================================
      AI (shared helper) — Google Gemini API, free tier.
      The key lives only on this phone (its own localStorage entry,
-     kept out of Jarvis backups). Other features can reuse
+     kept out of Atlas backups). Other features can reuse
      Jarvis.ai.gemini(parts, opts), e.g. for receipts later.
      ========================================================= */
   const AI_LS = 'jarvis2-ai';
@@ -1175,7 +1175,7 @@
       timeout:['That took too long', 'Google took too long to answer. Please try again.'],
       server:["Google's AI is busy", 'It did not answer properly. Try again in a moment.'],
       safety:["I can't analyze that photo", "Google's AI declined this photo. Try a photo that shows just the food."],
-      model:['The AI model changed', 'Google changed its free models. Try again later, or update Jarvis.'],
+      model:['The AI model changed', 'Google changed its free models. Try again later, or update Atlas.'],
       parse:["I couldn't read the answer", 'The AI sent back something unexpected. Please try again.'],
       empty:['No answer from the AI', 'Please try again, maybe with a clearer photo.'],
       request:['Something went wrong', 'Google could not handle that request. Please try again.']
@@ -1517,8 +1517,8 @@ Keep names short (at most 4 words) in plain English. portion is a short everyday
     stopPhotoWork(); ensurePhotoInputs();
     const has = J.ai.hasKey();
     const intro = o.reason==='plate'
-      ? `I didn't find a barcode in that photo. To count calories on a plate, Jarvis uses Google's free AI. Set it up once, about 2 minutes, no credit card.`
-      : `Jarvis uses Google's free Gemini AI to count calories from a photo. You just need a free key: about 2 minutes, no credit card.`;
+      ? `I didn't find a barcode in that photo. To count calories on a plate, Atlas uses Google's free AI. Set it up once, about 2 minutes, no credit card.`
+      : `Atlas uses Google's free Gemini AI to count calories from a photo. You just need a free key: about 2 minutes, no credit card.`;
     const body = openSheet(`
       <div class="fdp-hd" style="margin-right:44px"><h4>Turn on AI food photos <span class="tag fdp-free">FREE</span></h4></div>
       ${o.reason==='plate' && ph.pending ? `<div class="fdp-pend"><img src="${ph.pending.dataUrl}" alt=""><span>Your photo is saved. I'll analyze it as soon as AI is on.</span></div>` : ''}
@@ -1527,7 +1527,7 @@ Keep names short (at most 4 words) in plain English. portion is a short everyday
         <li><i>1</i><div><b>Open Google AI Studio</b><small>Tap the button below and sign in with your Google (Gmail) account.</small></div></li>
         <li><i>2</i><div><b>Tap “Create API key”</b><small>If it asks for a project, pick any one or create one. Any name is fine.</small></div></li>
         <li><i>3</i><div><b>Copy the key</b><small>Tap the copy icon next to your new key. It looks like a long jumble of letters (often starting with “AQ.”).</small></div></li>
-        <li><i>4</i><div><b>Come back and tap “Paste key”</b><small>If your iPhone asks, tap Paste. Jarvis checks the key for you.</small></div></li>
+        <li><i>4</i><div><b>Come back and tap “Paste key”</b><small>If your iPhone asks, tap Paste. Atlas checks the key for you.</small></div></li>
       </ol>
       <a class="fd-ghost fdp-wide" href="${AI_STUDIO}" target="_blank" rel="noopener noreferrer" id="fdpStudio">↗︎ Open Google AI Studio</a>
       <button class="fd-cta fdp-wide" id="fdpPaste" style="margin-top:10px">📋 Paste key</button>

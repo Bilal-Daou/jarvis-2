@@ -1,5 +1,5 @@
 /* =========================================================
-   Jarvis 2.0 · HUD look (v45): the futuristic "AI interface" layer. LOOK ONLY.
+   Atlas · HUD look (v45): the futuristic "AI interface" layer. LOOK ONLY.
    - Dark theme: a live background (drifting particles linked by faint lines + a faint grid),
      the Home mic becomes a reactor core with rotating HUD rings, holographic app icons,
      and (v47) every inner page as a HUD: navy glass panels with cyan hairlines and corner brackets,
@@ -10,7 +10,7 @@
      plays once per launch.
    - It never touches voice, mic, speech or conversation-mode code. It only READS the existing
      body.is-listening / body.is-speaking classes (CSS) to speed up and brighten the rings.
-   - The startup overlay never takes taps (pointer-events:none) and is skipped when Jarvis is opened
+   - The startup overlay never takes taps (pointer-events:none) and is skipped when Atlas is opened
      by a link with a #... part (Action Button / Shortcut sync), in automated tests, or with Reduce Motion.
    - Reduce Motion: no animations at all, a still background.
    index.html calls Jarvis.hud.onGo(name, dir, changed) at the end of the screen switch.
@@ -164,7 +164,7 @@ html[data-theme="dark"] .btn.ghost{box-shadow:inset 0 0 0 1px var(--line)}
 html[data-theme="dark"] input:not([type=range]):not([type=checkbox]):not([type=radio]):focus,html[data-theme="dark"] textarea:focus,html[data-theme="dark"] select:focus{border-color:rgba(94,231,255,.6)!important;box-shadow:0 0 0 3px rgba(94,231,255,.14),0 0 18px -4px rgba(94,231,255,.5)!important}
 html[data-theme="dark"] .empty{border-color:rgba(94,231,255,.2);background:rgba(94,231,255,.025)}
 html[data-theme="dark"] .empty .e-ic{background:rgba(94,231,255,.1);color:#8beeff;box-shadow:0 0 18px -4px rgba(94,231,255,.6)}
-/* ---------- Jarvis's answers as holograms (v48, dark only) ----------
+/* ---------- Atlas's answers as holograms (v48, dark only) ----------
    A see-through cyan panel with faint scan lines and corner brackets that "prints" in from top to
    bottom behind a bright scan line, with a short flicker. CSS only: the text is all there from the start. */
 :root[data-theme="dark"] .msg.ai{position:relative;color:#e4faff;text-shadow:0 0 12px rgba(94,231,255,.22);border:1px solid rgba(94,231,255,.3);
@@ -181,7 +181,7 @@ html[data-theme="dark"] .empty .e-ic{background:rgba(94,231,255,.1);color:#8beef
 @keyframes holoIn{0%{opacity:.3;clip-path:inset(0 0 100% 0)}65%{opacity:.9;clip-path:inset(0 0 0 0)}72%{opacity:.55}80%{opacity:1}86%{opacity:.8}100%{opacity:1;clip-path:inset(0 0 0 0)}}
 @keyframes holoScan{0%{top:0;opacity:1}65%{top:calc(100% - 2px);opacity:1}100%{top:calc(100% - 2px);opacity:0}}
 html[data-theme="dark"] .msg.me{box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 60%,${HUD}),0 6px 20px -8px var(--accent)}
-/* the chat sheet's title becomes a HUD header with a small core that pulses while Jarvis talks or listens */
+/* the chat sheet's title becomes a HUD header with a small core that pulses while Atlas talks or listens */
 html[data-theme="dark"] .sheet-head b{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.32em;text-transform:uppercase;color:#e4faff;text-shadow:0 0 12px rgba(94,231,255,.6)}
 html[data-theme="dark"] .sheet-head b::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#e8fdff 0 22%,${HUD} 40%,rgba(94,231,255,.15) 72%);box-shadow:0 0 0 1.5px rgba(94,231,255,.5),0 0 12px ${HUD}}
 html[data-theme="dark"] body.is-speaking .sheet-head b::before{animation:holoCore .5s ease-in-out infinite alternate}
@@ -359,9 +359,9 @@ setTimeout(()=>{ const g = document.getElementById('hmApps'); try { if (g) new M
 /* ---------- soft sci-fi interface sounds (v50) ----------
    Off unless the user turns them on (Settings → Look → Interface sounds, or "turn on interface sounds").
    Tiny synthesized chirps (Web Audio, no files): opening an app, going back to Home, moving between pages.
-   Safety, so they can never get in the way of the mic or Jarvis's voice:
+   Safety, so they can never get in the way of the mic or Atlas's voice:
    - they only follow a real finger tap (voice-driven screen changes stay silent)
-   - never while Jarvis listens or talks, while a meeting is being recorded, or when the app is hidden
+   - never while Atlas listens or talks, while a meeting is being recorded, or when the app is hidden
    - v51: no sound engine of its own. It borrows the one calendar.js already runs for the in-app alarm,
      and only when that one is already running. It never wakes it and never puts it to sleep: on iPhone,
      suspending an AudioContext made the mic stop hearing (HANDOFF, v17 and v22 reports)
@@ -461,7 +461,7 @@ function boot(){
   if (seen || launchHash || navigator.webdriver || still()){ playIcons(); return; }
   const o = document.createElement('div'); o.id = 'hudBoot'; o.setAttribute('aria-hidden', 'true');
   o.innerHTML = `<div class="bt"><svg viewBox="0 0 200 200"><circle class="g1" cx="100" cy="100" r="90"/><circle class="g2" cx="100" cy="100" r="74"/><circle class="g3" cx="100" cy="100" r="58"/><circle class="g4" cx="100" cy="100" r="16"/></svg>
-    <div class="nm">JARVIS</div><div class="sub">Systems online</div></div>`;
+    <div class="nm">ATLAS</div><div class="sub">Systems online</div></div>`;
   document.body.appendChild(o);
   let done = false;
   const end = ()=>{ if (done) return; done = true; o.classList.add('out'); playIcons(); setTimeout(()=>o.remove(), 650); };

@@ -1,4 +1,4 @@
-// One Jarvis test run at a time on this PC.
+// One Atlas test run at a time on this PC.
 // Several work sessions (and their copies of the repo) may start `npm test` at the same moment. Two runs
 // side by side fight over the processor and made checks time out at random, so a run that starts while
 // another is going waits for it first. The lock is a small file in the system temp folder that holds the
@@ -29,7 +29,7 @@ async function acquire() {
     try { other = JSON.parse(fs.readFileSync(LOCK, 'utf8')); } catch (e) {}
     if (!other || !other.pid || !alive(other.pid)) { try { fs.unlinkSync(LOCK); } catch (e) {} continue; }   // left behind: take over
     if (Date.now() - start > MAX_WAIT_MS) { console.warn('[tests] still waiting after 20 minutes; running anyway'); return; }
-    if (!told) { console.log(`[tests] another Jarvis test run is going (${other.dir}); waiting for it to finish...`); told = true; }
+    if (!told) { console.log(`[tests] another Atlas test run is going (${other.dir}); waiting for it to finish...`); told = true; }
     await sleep(2000);
   }
 }

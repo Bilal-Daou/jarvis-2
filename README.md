@@ -1,4 +1,4 @@
-# Jarvis 2.0
+# Atlas
 
 A voice-first personal assistant that runs in your phone's browser and installs like an app (Share → Add to Home Screen).
 It works from whatever address it is hosted at: nothing in the code is tied to one account or domain.

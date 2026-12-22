@@ -1,5 +1,5 @@
-// Lets Jarvis open even without internet, and shows reminder alerts.
-const CACHE = 'jarvis-v53';
+// Lets Atlas open even without internet, and shows reminder alerts.
+const CACHE = 'atlas-v54';
 const FILES = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './icon-180.png', './features/hud.js', './features/brief.js', './features/habits.js', './features/finance.js', './features/receipt.js', './features/food.js', './features/meetings.js', './features/calendar.js', './features/health.js', './features/sync.js', './features/brain.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
@@ -22,7 +22,7 @@ self.addEventListener('fetch', e => {
       const b = url.searchParams.get('d').replace(/-/g, '+').replace(/_/g, '/');
       const bin = atob(b + '==='.slice((b.length + 3) % 4));
       const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
-      const name = url.pathname.split('/').pop().replace(/[^A-Za-z0-9._-]/g, '') || 'jarvis.ics';
+      const name = url.pathname.split('/').pop().replace(/[^A-Za-z0-9._-]/g, '') || 'atlas.ics';
       e.respondWith(new Response(bytes, {headers: {'Content-Type': 'text/calendar; charset=utf-8', 'Content-Disposition': 'inline; filename="' + name + '"', 'Cache-Control': 'no-store'}}));
     } catch (err) { e.respondWith(new Response('This calendar link is damaged.', {status: 400, headers: {'Content-Type': 'text/plain'}})); }
     return;

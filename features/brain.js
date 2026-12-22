@@ -1,11 +1,11 @@
-/* Jarvis brain: understands more of what the user says, so Jarvis almost never answers "I can't do that".
+/* Atlas brain: understands more of what the user says, so Atlas almost never answers "I can't do that".
    Loaded last. index.html's think() calls:
      Jarvis.brain.early(said, t)  before the feature intents: fixing entries by voice ("that was actually 40"),
                                   maths, unit and currency conversion, time abroad, days until, coin flips, spelling
      Jarvis.brain.late(said, t)   when nothing understood it: follow-ups ("what about tomorrow?"), rewordings mapped to
                                   commands the app knows, two requests in one breath, Wikipedia and dictionary answers,
                                   and, when a free Google AI key is saved (Food > AI photos), the Gemini AI
-     Jarvis.brain.suggest(t)      the closest thing Jarvis can do, for the last-resort reply
+     Jarvis.brain.suggest(t)      the closest thing Atlas can do, for the last-resort reply
    Free, keyless services only: open.er-api.com (exchange rates), en.wikipedia.org (summaries), api.dictionaryapi.dev
    (definitions), geocoding-api.open-meteo.com (time zone of a city). Nothing is sent anywhere else. */
 (function(){
@@ -1308,7 +1308,7 @@ const COMMANDS = [
 ];
 function aiSystem(){
   const w = J.weather && J.weather.location, loc = w && w.name ? w.name + (w.region ? ', ' + w.region : '') : '';
-  return `You are Jarvis, a warm, concise voice assistant inside a personal phone app for ${S().name}${loc ? `, who lives in ${loc}` : ' (no home city set yet; if a question depends on location, ask which city)'}. Today is ${new Date().toLocaleString([], {weekday:'long', year:'numeric', month:'long', day:'numeric', hour:'numeric', minute:'2-digit'})}. Money is shown in ${S().currency}.
+  return `You are Atlas, a warm, concise voice assistant inside a personal phone app for ${S().name}${loc ? `, who lives in ${loc}` : ' (no home city set yet; if a question depends on location, ask which city)'}. Today is ${new Date().toLocaleString([], {weekday:'long', year:'numeric', month:'long', day:'numeric', hour:'numeric', minute:'2-digit'})}. Money is shown in ${S().currency}.
 The app understands these commands (angle brackets are slots to fill):
 ${COMMANDS.map(c=>'- '+c).join('\n')}
 Decide what the user wants.
@@ -1320,7 +1320,7 @@ Return only JSON.`;
 }
 const AI_SCHEMA = {type:'OBJECT', properties:{command:{type:'STRING', nullable:true}, answer:{type:'STRING', nullable:true}}};
 function aiHistory(){
-  return mem.slice(-6).map(x=>`User: ${x.said}\nJarvis: ${String(x.reply||'').slice(0, 300)}`).join('\n');
+  return mem.slice(-6).map(x=>`User: ${x.said}\nAtlas: ${String(x.reply||'').slice(0, 300)}`).join('\n');
 }
 async function askAI(said){
   const ai = AI(); if (!ai) throw Object.assign(new Error('nokey'), {kind:'nokey'});
@@ -1433,7 +1433,7 @@ function recap(){
 }
 
 /* =========================================================
-   7. The closest thing Jarvis can do (for the last-resort reply)
+   7. The closest thing Atlas can do (for the last-resort reply)
    ========================================================= */
 const NEAR = [
   [/\b(car|tyres?|tires?|engine|noise|broken|broke|fix|repair|leak|leaking|mechanic|plumber|electrician|ac|fridge)\b/, ['Want a reminder to get it looked at? Say: remind me to call the mechanic tomorrow at 9.', 'I can remind you to sort it out. Say: remind me to fix it on Saturday.']],
@@ -1463,7 +1463,7 @@ const DOES_NOT = [
   [/\b(?:score|scores|who won|won the game|the game|the match|playing tonight|kick ?off|fixtures?)\b/, "I don't get live sports scores yet.", null],
   [/\b(?:flights?|hotels?|airbnb|plane tickets?|book a flight)\b/, "Flight and hotel search isn't something I do yet.", 'I can remind you to book it. Say: remind me to book flights tonight at 8.'],
   [/\b(?:restaurants?|cafes?|near me|nearby|closest|nearest)\b/, 'Finding places works best in Google Maps or Apple Maps.', null],
-  [/\b(?:volume|brightness|wi-?fi|bluetooth|airplane mode|flashlight|torch|do not disturb|ringer|silent mode)\b/, 'Phone settings like that are in your iPhone, not in Jarvis.', 'In Jarvis Settings I can change my voice and how fast I talk.']
+  [/\b(?:volume|brightness|wi-?fi|bluetooth|airplane mode|flashlight|torch|do not disturb|ringer|silent mode)\b/, 'Phone settings like that are in your iPhone, not in Atlas.', 'In Atlas Settings I can change my voice and how fast I talk.']
 ];
 let fbLast = [], tipShown = false;
 function fallbackText(t, quiet){

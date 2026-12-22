@@ -1,4 +1,4 @@
-/* Markets: a daily finance brief for Jarvis.
+/* Markets: a daily finance brief for Atlas.
    Data comes from data/finance.json, refreshed by a free GitHub Actions job
    (scripts/fetch_finance.py), so the phone never needs API keys. */
 (function(){
@@ -600,7 +600,7 @@ function detailHTML(sym){
   const close = `<button class="icon-btn" data-fin-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
   const btns = `<div class="fin-btns">${q?`<button class="btn ghost" data-fin-say>${(J.icons && J.icons.play) || ''}Hear it</button>`:''}<button class="btn ${inList?'danger':''}" data-fin-toggle>${inList?'Remove':'＋ Add to watchlist'}</button></div>`;
   if (!q) return `<div class="fin-mbox"><div class="fin-dt-top"><div><h4>${J.esc(tickerLabel(sym))}</h4><small>${J.esc(NAMES[sym]||'Added by you')}</small></div>${close}</div>
-    <div class="fin-note" style="margin-top:14px"><span>⏳</span><span><b>No price yet.</b> ${J.esc(tickerLabel(sym))} isn't in Jarvis's market feed. It covers about 90 of the most-traded US stocks, ETFs and crypto. To add more, put the ticker in the feed list on GitHub and it shows up after the next update.</span></div>
+    <div class="fin-note" style="margin-top:14px"><span>⏳</span><span><b>No price yet.</b> ${J.esc(tickerLabel(sym))} isn't in Atlas's market feed. It covers about 90 of the most-traded US stocks, ETFs and crypto. To add more, put the ticker in the feed list on GitHub and it shows up after the next update.</span></div>
     ${repoEditLink() ? `<a class="btn ghost" style="display:block;text-align:center;text-decoration:none" href="${repoEditLink()}" target="_blank" rel="noopener noreferrer">Open the feed list on GitHub</a>` : ''}${btns}</div>`;
   const ser = series(q, detailRange);
   const five = detailRange==='5d' && ser.length > 1 ? {chg:q.price-ser[0], pct:(q.price-ser[0])/ser[0]*100, kind:q.kind} : null;

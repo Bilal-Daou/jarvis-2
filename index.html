@@ -1,24 +1,24 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
-<meta name="jv-ver" content="53">
+<meta name="jv-ver" content="54">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#07090f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Jarvis">
+<meta name="apple-mobile-web-app-title" content="Atlas">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
-<title>Jarvis 2.0</title>
+<title>Atlas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
-   DESIGN SYSTEM · Jarvis 2.0 (round 5)
+   DESIGN SYSTEM · Atlas (round 5)
    One calm, iOS-like system: system font (SF Pro on iPhone, Inter elsewhere),
    an 8-pt spacing rhythm, soft depth, hairlines, and the accent used sparingly.
    ===================================================================== */
@@ -838,7 +838,7 @@ html,body{overscroll-behavior-x:none}
     </div>
 
     <div class="hm-stage">
-      <button class="hm-orb" id="heroMic" aria-label="Talk to Jarvis">
+      <button class="hm-orb" id="heroMic" aria-label="Talk to Atlas">
         <span class="hm-glow"></span><span class="hm-aura" aria-hidden="true"></span><span class="hm-ring"></span><span class="hm-ring r2"></span><span class="hm-ring r3"></span>
         <span class="hm-core"></span>
         <svg class="hm-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0M12 17.5V21"/></svg>
@@ -850,7 +850,7 @@ html,body{overscroll-behavior-x:none}
     <!-- v45: the app launcher. Each icon opens that app full screen; Back (or swipe right) returns here. renderApps() fills it. -->
     <div class="lx-grid" id="hmApps" role="list" aria-label="Apps"></div>
 
-    <button class="hm-brief hm-setup" id="heroSetup" hidden><span class="pb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5 12.9 8l4.6 1.9-4.6 1.9L11 16.3l-1.9-4.5L4.5 9.9 9.1 8z"/><path d="M18.5 14.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg></span><span class="bt"><b>Set up Jarvis · 1 minute</b><small>Your name, currency, city and iPhone</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    <button class="hm-brief hm-setup" id="heroSetup" hidden><span class="pb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5 12.9 8l4.6 1.9-4.6 1.9L11 16.3l-1.9-4.5L4.5 9.9 9.1 8z"/><path d="M18.5 14.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg></span><span class="bt"><b>Set up Atlas · 1 minute</b><small>Your name, currency, city and iPhone</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
     <!-- the brief and the backup nudge sit under today's numbers -->
     <div class="hm-after">
     <button class="hm-brief" id="heroBrief" hidden><span class="pb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg><span class="eq"><i></i><i></i><i></i></span></span><span class="bt"><b id="heroBriefTxt">Play my morning brief</b><small id="heroBriefSub">Weather, plans and money, read aloud</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
@@ -912,7 +912,7 @@ html,body{overscroll-behavior-x:none}
 
   <!-- ============ MORE: everything, grouped like iPhone Settings ============ -->
   <section class="view" id="v-apps">
-    <h2>More</h2><p class="lede">Everything Jarvis can do.</p>
+    <h2>More</h2><p class="lede">Everything Atlas can do.</p>
     <div id="moreMenu"></div>
   </section>
 
@@ -920,13 +920,13 @@ html,body{overscroll-behavior-x:none}
 
   <!-- ============ SETTINGS ============ -->
   <section class="view" id="v-settings">
-    <h2>Settings</h2><p class="lede">Make Jarvis yours.</p>
+    <h2>Settings</h2><p class="lede">Make Atlas yours.</p>
 
     <div class="section-h"><h3>Voice</h3></div>
     <div class="tip" id="voiceTip"></div>
     <div class="set-group">
-      <div class="set-row"><div class="set-ic" style="background:#ff2d55"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></div><div class="lbl"><b>Speak replies</b><small>Jarvis talks back</small></div><label class="switch"><input type="checkbox" id="sSpeak" aria-label="Speak replies"><span></span></label></div>
-      <div class="set-row"><div class="set-ic" style="background:#34c759"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M9 12h.01M12 12h.01M15 12h.01"/></svg></div><div class="lbl"><b>Conversation mode</b><small>After answering, Jarvis listens again. Tap the mic or say “stop” to end.</small></div><label class="switch"><input type="checkbox" id="sConvo" aria-label="Conversation mode"><span></span></label></div>
+      <div class="set-row"><div class="set-ic" style="background:#ff2d55"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></div><div class="lbl"><b>Speak replies</b><small>Atlas talks back</small></div><label class="switch"><input type="checkbox" id="sSpeak" aria-label="Speak replies"><span></span></label></div>
+      <div class="set-row"><div class="set-ic" style="background:#34c759"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M9 12h.01M12 12h.01M15 12h.01"/></svg></div><div class="lbl"><b>Conversation mode</b><small>After answering, Atlas listens again. Tap the mic or say “stop” to end.</small></div><label class="switch"><input type="checkbox" id="sConvo" aria-label="Conversation mode"><span></span></label></div>
       <div class="set-row"><div class="set-ic" style="background:#0a84ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 17.5a8.5 8.5 0 1 1 14.8 0"/><path d="m12 13.5 4-4.5"/><circle cx="12" cy="13.5" r="1.2" fill="currentColor"/></svg></div><div class="lbl"><b>Speed</b></div><input type="range" id="sRate" min="0.7" max="1.4" step="0.05" aria-label="Speaking speed"></div>
       <div class="set-row"><div class="set-ic" style="background:#ff9500"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></div><div class="lbl"><b>Pitch</b></div><input type="range" id="sPitch" min="0.6" max="1.4" step="0.05" aria-label="Voice pitch"></div>
     </div>
@@ -954,7 +954,7 @@ html,body{overscroll-behavior-x:none}
     </div>
     <div class="set-group"><div class="set-row wrap"><div class="lbl"><b>Debug report</b><small>What the mic and voice did, for fixing problems. No words you said.</small></div><button class="btn ghost" id="dbgShow">Show</button><button class="btn ghost" id="dbgCopy">Copy</button><button class="btn ghost" id="dbgClear">Clear</button></div>
       <pre id="dbgBox" hidden style="white-space:pre-wrap;font-size:var(--fs-2xs);max-height:60vh;overflow:auto;margin:0;padding:10px"></pre></div>
-    <p class="jv-foot">Jarvis 2.0 · version 53<br>Your data stays on this device.</p>
+    <p class="jv-foot">Atlas · version 54<br>Your data stays on this device.</p>
     <input type="file" id="importFile" accept="application/json" hidden>
   </section>
 </div>
@@ -962,18 +962,18 @@ html,body{overscroll-behavior-x:none}
 <!-- v45: no bottom tab bar. Home is the app launcher; every app has Back (top left) and swipe right to return. Kept empty so old code finds #nav. -->
 <nav class="nav on-home" id="nav" aria-label="Main" hidden></nav>
 <!-- the mic on every screen but Home (Home has the big one) -->
-<button class="orb fab" id="orb" aria-label="Talk to Jarvis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0M12 17.5V21"/></svg></button>
+<button class="orb fab" id="orb" aria-label="Talk to Atlas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0M12 17.5V21"/></svg></button>
 
 <!-- assistant sheet -->
 <div class="sheet-bg" id="sheetBg"></div>
-<div class="sheet" id="sheet" role="dialog" aria-label="Jarvis assistant">
+<div class="sheet" id="sheet" role="dialog" aria-label="Atlas assistant">
   <div class="grab"></div>
-  <div class="sheet-head"><b>Jarvis</b><button class="icon-btn" id="closeSheet" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sheet-head"><b>Atlas</b><button class="icon-btn" id="closeSheet" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="chat" id="chat"></div>
   <div class="voice-stage" id="stage"><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="live" id="live">Tap the mic and talk, or type below.</div></div>
   <div class="suggest" id="suggest"></div>
   <div class="composer">
-    <input id="textIn" placeholder="Ask Jarvis anything…" autocomplete="off" enterkeyhint="send">
+    <input id="textIn" placeholder="Ask Atlas anything…" autocomplete="off" enterkeyhint="send">
     <button class="round" id="sendBtn" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     <button class="round primary" id="micBtn" aria-label="Talk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0M12 17.5V21"/></svg></button>
   </div>
@@ -1001,10 +1001,10 @@ try {
   db.reminders.forEach(r=>{ if (!r.repeat) r.repeat = 'none'; });
 } catch(e){}
 const S = db.settings;
-// v46: the dark HUD look is Jarvis's standard, whatever the phone is set to. Everyone is moved to it once;
+// v46: the dark HUD look is Atlas's standard, whatever the phone is set to. Everyone is moved to it once;
 // picking Light (or Auto) afterwards in Settings is kept.
 if (!S.hudDark){ S.theme = 'dark'; S.hudDark = 1; try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e){} }
-// v48: Jarvis blue is the standard colour. Whoever still has the old default purple is moved to it once;
+// v48: Atlas blue is the standard colour. Whoever still has the old default purple is moved to it once;
 // picking another colour afterwards in Settings is kept.
 if (!S.hudBlue){ if (!S.accent || S.accent === '#6d5dfc') S.accent = '#0a84ff'; S.hudBlue = 1; try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e){} }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e){} }
@@ -1034,7 +1034,7 @@ function loadVoices(){
   renderVoices();
 }
 /* iPhone lists "Premium"/"Enhanced" voices that are not downloaded yet: speaking with one is silent.
-   Jarvis keeps the voice the user chose. If a reply doesn't start, it is retried once in the SAME voice
+   Atlas keeps the voice the user chose. If a reply doesn't start, it is retried once in the SAME voice
    (iPhone often just hiccups right after the mic). Only after 3 replies in a row fail does that voice go on
    the dead list, and the user is told, so the voice never changes silently. (v11-v18 switched after one miss.) */
 let deadVoices = {}; try { ['jarvis2-deadvoices','jarvis2-deadvoices2'].forEach(k=>localStorage.removeItem(k)); deadVoices = JSON.parse(localStorage.getItem('jarvis2-deadvoices3') || '{}') || {}; } catch(e){}
@@ -1251,7 +1251,7 @@ function whenSpoken(ts){
   if (diff > 1 && diff < 7) return 'on ' + wd + ' at ' + t;
   return 'on ' + wd + ', ' + d.toLocaleDateString('en-US', {month:'long', day:'numeric'}) + (d.getFullYear() !== new Date().getFullYear() ? ', ' + d.getFullYear() : '') + ' at ' + t;
 }
-/* "call my mom" -> "call your mom" (for what Jarvis says back, never for what is saved) */
+/* "call my mom" -> "call your mom" (for what Atlas says back, never for what is saved) */
 function youify(s){ return String(s||'').replace(/\b(my|me|mine|myself|i'm|i am|i've|i)\b/gi, w => ({my:'your', me:'you', mine:'yours', myself:'yourself', "i'm":"you're", 'i am':'you are', "i've":"you've", i:'you'})[w.toLowerCase()]); }
 function ago(ts){ const s = (Date.now()-ts)/1000; if (s<60) return 'just now'; if (s<3600) return Math.floor(s/60)+'m ago'; if (s<86400) return Math.floor(s/3600)+'h ago'; return new Date(ts).toLocaleDateString([], {month:'short',day:'numeric'}); }
 
@@ -1259,7 +1259,7 @@ function ago(ts){ const s = (Date.now()-ts)/1000; if (s<60) return 'just now'; i
 /* Clean up what the phone's speech-to-text gives us: curly apostrophes (iPhone), the wake word, end punctuation */
 /* ...and the way people really talk: "Um, okay so can you tell me what's the weather, please?" -> "what's the weather" */
 const SP_FILLER = /^(?:(?:um+|uh+|uhm+|erm+|hmm+|so|okay|ok|alright|oh|yeah|yes|yep|hey|hi|hello|yo|ya|yalla|habibi|wallah|listen|actually|quick question)\b[\s,.:;!?-]*|(?:well|right|like|and|all right|now|khalas)\s*[,.:;!?-]+\s*)/i;
-const SP_WAKE = /^(?:jarvis|jarvis's|jarvas|jervis|javis|jarvus|jarviss)\b[\s,.:;!?-]*/i;
+const SP_WAKE = /^(?:atlas's|atlas|atlus|atlis|jarvis's|jarvis|jarvas|jervis|javis|jarvus|jarviss)\b[\s,.:;!?-]*/i;
 const SP_ASK = /^(?:(?:can|could|would) you (?:please )?tell me|(?:please )?tell me|let me know|i (?:want|wanna|would like|'d like|need) to know|do you know|you know|i was wondering|any idea)\b[\s,]*(?=(?:what|what's|whats|how|how's|hows|when|when's|whens|where|where's|who|who's|which|why|if|whether|is|are|am|will|was|were|do|does|did|should|can|could|have|has|any)\b|\$?\d)/i;
 const SP_POLITE = /^(?:(?:can|could|would|will) (?:you|u)(?: please)?|please|kindly|i was wondering if you could|do me a favou?r and)\b[\s,]*/i;
 function normalizeSpeech(raw){
@@ -1271,12 +1271,12 @@ function normalizeSpeech(raw){
     if (/^(if|whether) /i.test(s) && before !== s) s = s.replace(/^(if|whether) /i, '');
     if (s === before) break;
   }
-  s = s.replace(/[\s,]+jarvis\s*([.!?]*)$/i, '$1');
-  if (/^(hey |hi |hello |ok |okay |yo )?jarvis[\s.!?,]*$/i.test(s)) return '';
+  s = s.replace(/[\s,]+(?:atlas|jarvis)\s*([.!?]*)$/i, '$1');
+  if (/^(hey |hi |hello |ok |okay |yo )?(?:atlas|jarvis)[\s.!?,]*$/i.test(s)) return '';
   // "like what's...", "basically how much...", "good morning, brief me"
   s = s.replace(/^(?:like|basically|so like|okay like|ok like)[\s,]+(?=(?:what|what's|how|how's|when|where|who|is|are|am|do|did|can|give|tell|show|brief|remind)\b)/i, '');
-  s = s.replace(/^(?:good (?:morning|afternoon|evening)|morning|evening)[\s,.!]+(?:jarvis[\s,.!]+)?(?=\S+\s+\S+)/i, '');
-  for (let i = 0; i < 3; i++){ const n = s.replace(/[\s,]+(?:please|for me|thanks|thank you|habibi|yalla)\s*([.!?]*)$/i, '$1').replace(/[\s,]+jarvis\s*([.!?]*)$/i, '$1'); if (!/[a-z0-9]/i.test(n) || n === s) break; s = n; }
+  s = s.replace(/^(?:good (?:morning|afternoon|evening)|morning|evening)[\s,.!]+(?:(?:atlas|jarvis)[\s,.!]+)?(?=\S+\s+\S+)/i, '');
+  for (let i = 0; i < 3; i++){ const n = s.replace(/[\s,]+(?:please|for me|thanks|thank you|habibi|yalla)\s*([.!?]*)$/i, '$1').replace(/[\s,]+(?:atlas|jarvis)\s*([.!?]*)$/i, '$1'); if (!/[a-z0-9]/i.test(n) || n === s) break; s = n; }
   // apostrophes Android dictation leaves out: "whats", "hows", "im", "dont"
   s = s.replace(/\b(what|how|where|when|who|that|there|here|it)s\b(?=\s+\S)/gi, (m, w)=>/^its$/i.test(m) ? m : w+"'s").replace(/\bim\b/gi, "I'm").replace(/\bive\b/gi, "I've").replace(/\bid like\b/gi, "I'd like").replace(/\b(do|does|did|is|are|was|were|can|could|would|should|have|has|had|wo)nt\b/gi, "$1n't").replace(/\bcant\b/gi, "can't").replace(/\bwont\b/gi, "won't").replace(/\bwhatre\b/gi, "what're");
   // words speech-to-text often gets wrong
@@ -1373,8 +1373,8 @@ function think(said, depth){
   { const b = brainHook('early', said, t, depth); if (b) return b; }
   for (const fn of plugins.intents){ try { const r = fn(said, t); if (r) return r; } catch(e){ console.error(e); } }
 
-  if (/^(hi|hello|hey|hey there|hi there|good (morning|afternoon|evening)|afternoon|evening)( jarvis)?$/.test(t)) { turnKind = 'chat'; return `${greetName()}. What can I do for you?`; }
-  if (/^(help|help me|i need (some )?help|can you help( me)?|what can you do|what else can you do|how can you help( me)?|what do you do)( jarvis| please)?$|^(i'm|i am) (lost|confused)$/.test(t)) { turnKind = 'chat'; return HELP_TEXT; }
+  if (/^(hi|hello|hey|hey there|hi there|good (morning|afternoon|evening)|afternoon|evening)( (?:atlas|jarvis))?$/.test(t)) { turnKind = 'chat'; return `${greetName()}. What can I do for you?`; }
+  if (/^(help|help me|i need (some )?help|can you help( me)?|what can you do|what else can you do|how can you help( me)?|what do you do)( (?:atlas|jarvis)| please)?$|^(i'm|i am) (lost|confused)$/.test(t)) { turnKind = 'chat'; return HELP_TEXT; }
   if (/\b(thanks|thank you)\b/.test(t) && t.split(' ').length <= 6) { turnKind = 'chat'; return `Anytime${realName() ? ', '+realName() : ''}.`; }
 
   // budget goal
@@ -1453,8 +1453,8 @@ function think(said, depth){
   // reminders
   if (!depth && (m = t.match(/^remind me (?:how much|what) (?:money )?i (?:have )?(spent|made|earned|spend)\b(.*)$/))){ const v = m[1]==='spend'?'spent':m[1]; const r = think(m[2].trim() ? `how much did i ${v==='spent'?'spend':v==='made'?'make':'earn'}${m[2]}` : `how much have i ${v}`, 1) || brainHook('late', `how much did i ${v==='spent'?'spend':'make'}${m[2]}`, `how much did i ${v==='spent'?'spend':'make'}${m[2]}`); if (r) return r; }
   if (!depth && (m = t.match(/^remind me (what|when|where|how much|how many) (my |the |i )(.+?) (is|are|was|were|do|did|have|spent|had)$/)) && !/\b(we|talked|said|asked|told)\b/.test(t)){ const q = m[4] === 'spent' || m[4] === 'had' || m[4] === 'do' || m[4] === 'did' || m[4] === 'have' ? `${m[1]} ${m[4] === 'spent' || m[4] === 'had' ? 'have' : m[4]} ${m[2]}${m[3]} ${m[4] === 'spent' ? 'spent' : m[4] === 'had' ? 'had' : ''}`.trim() : `${m[1]} ${m[4]} ${m[2]}${m[3]}`; const r = think(q, 1) || brainHook('late', q, q); if (r) return r; }
-  if (/^remind me (what|who|where|which|how|why|if|whether)\b/.test(t)) { turnKind = 'chat'; const rc = /^remind me what (we talked about|i (asked|said)( you)?)( before| earlier| today)?$/.test(t) && brainHook('recap'); return rc || `I only remember what we said since you opened Jarvis. To keep something for good, say note, then what you want saved.`; }
-  if ((m = said.match(/^(?:hey jarvis,?\s*)?(?:please\s+)?(?:can you\s+)?(?:remind me|set (?:a )?reminder|reminder|don'?t let me forget)\s*(?:(?:to|that|about|for)\b)?\s*(.*)$/i))){
+  if (/^remind me (what|who|where|which|how|why|if|whether)\b/.test(t)) { turnKind = 'chat'; const rc = /^remind me what (we talked about|i (asked|said)( you)?)( before| earlier| today)?$/.test(t) && brainHook('recap'); return rc || `I only remember what we said since you opened Atlas. To keep something for good, say note, then what you want saved.`; }
+  if ((m = said.match(/^(?:hey (?:atlas|jarvis),?\s*)?(?:please\s+)?(?:can you\s+)?(?:remind me|set (?:a )?reminder|reminder|don'?t let me forget)\s*(?:(?:to|that|about|for)\b)?\s*(.*)$/i))){
     const {date, rest, repeat} = parseTime(wordsToNumbers(m[1]));
     const text = cap(rest || 'Reminder');
     const when = date || new Date(Date.now()+36e5);
@@ -1463,7 +1463,7 @@ function think(said, depth){
   }
   // explicit notes
   if (/^(take a note|take note|make a note|new note|add a note|save a note|create a note|write a note|note|write (this |something )?down|jot (this |something )?down|jot down|note down)$/.test(t)){ pendingNote = Date.now(); turnKind = 'chat'; return 'Sure. What should the note say?'; }
-  if ((m = said.match(/^(?:hey jarvis,?\s*)?(take a note|take note of|take note|make a note of|make a note|new note|add a note|save a note|save note|write a note|create a note|leave a note|add (?:this |it )?to my notes|put (?:this |it )?in my notes|note to self|note down|note|write down|write this down|remember that|remember to|jot down|jot this down)\b\s*[:,-]?\s*(.+)$/i))){
+  if ((m = said.match(/^(?:hey (?:atlas|jarvis),?\s*)?(take a note|take note of|take note|make a note of|make a note|new note|add a note|save a note|save note|write a note|create a note|leave a note|add (?:this |it )?to my notes|put (?:this |it )?in my notes|note to self|note down|note|write down|write this down|remember that|remember to|jot down|jot this down)\b\s*[:,-]?\s*(.+)$/i))){
     let text = m[2].replace(/^(?:that|this)[\s,:]+/i, '');
     if (/^(take|make|add|write|leave|create|new) a note|^save a note/i.test(m[1])) text = text.replace(/^(?:to|saying|about)\s+/i, '');
     if (text.trim()){ addNote(text.trim()); go('notes'); turnKind = 'note'; return 'Got it, note saved.'; }
@@ -1547,7 +1547,7 @@ function smallTalk(t, said){
   if (/^(save|keep|store) (that|this|it)( as a note| to my notes| in my notes| for me| for later)?$|^(add|put) (that|this|it) (to|in|into) (my )?notes$|^(note|write|jot) (that|this|it)( down)?$|^(note|write|jot) down (that|this)$|^remember (that|this)$|^make (that|this|it) a note$|^save (that|this|it) as a note$/.test(t)) return saveThat();
   { const cf = brainHook('confirm', t); if (cf) return cf; }   // "Should I log $18 for lunch?" "Yes." / "Sure." / "Yalla." (before the chit-chat below)
   if (/^(can you |do you |you )?hear me( now| okay| ok| alright)?$|^(are )?you (there|listening|awake|on|with me)( now)?$|^(is )?(this|it|this thing|the mic|the microphone) (working|on)( now)?$|^(test|testing|mic check)( test| testing| 1| 2| 3| 1 2 3| 123)*$|^hello hello$|^(hello )+(are you there|anyone there)$/.test(t)) return chat(`Yes, I can hear you loud and clear${cN}. What can I do for you?`);
-  if (/^(help|help me|what can you do|what else can you do|what are you able to do|what do you do|what are your (features|skills|options)|how do (i|you) use (you|this|this app|jarvis)|how does this (work|app work)|what can i (ask|say|tell)( you| jarvis)?|what should i (ask|say)( you)?|show me what you can do|options|commands|features)$/.test(t)) return chat(HELP_TEXT);
+  if (/^(help|help me|what can you do|what else can you do|what are you able to do|what do you do|what are your (features|skills|options)|how do (i|you) use (you|this|this app|(?:atlas|jarvis))|how does this (work|app work)|what can i (ask|say|tell)( you| (?:atlas|jarvis))?|what should i (ask|say)( you)?|show me what you can do|options|commands|features)$/.test(t)) return chat(HELP_TEXT);
   if (/^(right now |so )?(what('s| is) the time|what time is it|what time it is|time|the time|tell me the time|current time|got the time|do you have the time|have you got the time)( now| right now| please)?$/.test(t)) return chat(`It's ${now.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'})}.`);
   if (/^(what('s| is) (the |today's )?date|today's date|the date|date|what day is (it|today)|what('s| is) (the )?day( today)?|which day is (it|today)|what('s| is) today|what month is it|what year is it|what('s| is) the month|what day of the week is it|what('s| is) the day of the week)( today| now)?$/.test(t)) return chat(`Today is ${now.toLocaleDateString([], {weekday:'long', month:'long', day:'numeric', year:'numeric'})}.`);
   // "call me Sam", "my name is Maya", "change my name to Maya"
@@ -1560,17 +1560,17 @@ function smallTalk(t, said){
   if (/^what did i (just )?say$/.test(t)) return chat(lastTurn ? `You said: ${lastTurn.said}.` : "You haven't said anything yet.");
   if (/^(do you )?(know|remember) (my name|who i am)$|^what('s| is) my name$|^who am i$/.test(t)) return chat(N ? `You're ${N}.` : "I don't know your name yet. Say “call me”, then your name.");
   if (/^(what (did|have) (we|i) (talk|talked|speak|spoke|chat|chatted) about|what (did|have) i (ask|asked)( you)?( before| earlier| today| so far)?)$/.test(t)){ const rc = brainHook('recap'); if (rc) return chat(rc); }
-  if (/^do you remember\b|^remember (when|the time|what|how|who|where|if)\b/.test(t)) return chat("I only remember what we've said since you opened Jarvis. To keep something for good, say note, then what you want saved.");
-  if (/^(how are you|how are you doing|how're you|how you doing|how are things|how('s| is) it going|how('s| is) everything|how('s| is) life|how('s| is) your life|how do you do|what's up|whats up|sup|what's good|how have you been|you good|you okay|you ok|are you okay|are you ok)( today| doing| jarvis)?$/.test(t)) return chat(pick([`I'm doing great, thanks for asking${cN}. What can I do for you?`, `All good here${cN}. How can I help?`]));
+  if (/^do you remember\b|^remember (when|the time|what|how|who|where|if)\b/.test(t)) return chat("I only remember what we've said since you opened Atlas. To keep something for good, say note, then what you want saved.");
+  if (/^(how are you|how are you doing|how're you|how you doing|how are things|how('s| is) it going|how('s| is) everything|how('s| is) life|how('s| is) your life|how do you do|what's up|whats up|sup|what's good|how have you been|you good|you okay|you ok|are you okay|are you ok)( today| doing| (?:atlas|jarvis))?$/.test(t)) return chat(pick([`I'm doing great, thanks for asking${cN}. What can I do for you?`, `All good here${cN}. How can I help?`]));
   if (/^(how was your day|how('s| is) your day( going)?)$/.test(t)) return chat(`Pretty good. I've been keeping an eye on your day. How's yours going${cN}?`);
-  if (/^(who are you|what are you|what('s| is) your name|introduce yourself|tell me about yourself|are you (real|human|a robot|a person|an ai|a bot)|who (made|built|created|designed) you)$/.test(t)) return chat(`I'm Jarvis, your personal assistant, built just for you. I can brief you on your day, the weather and markets, your money, food and habits, and save notes when you ask.`);
-  if (/^(how old are you|where are you from|where do you live|where are you)$/.test(t)) return chat(`I'm Jarvis, and I live right here on your phone${cN}.`);
+  if (/^(who are you|what are you|what('s| is) your name|introduce yourself|tell me about yourself|are you (real|human|a robot|a person|an ai|a bot)|who (made|built|created|designed) you)$/.test(t)) return chat(`I'm Atlas, your personal assistant, built just for you. I can brief you on your day, the weather and markets, your money, food and habits, and save notes when you ask.`);
+  if (/^(how old are you|where are you from|where do you live|where are you)$/.test(t)) return chat(`I'm Atlas, and I live right here on your phone${cN}.`);
   if (/^(tell me a joke|say something funny|make me laugh|another joke|a joke|joke|tell me another joke)$/.test(t)) return chat(pick(["Why did the stock market go to therapy? Too many emotional swings.","I told my budget a joke. It didn't find it very rich.","Why don't accountants ever get bored? They always find something to count on.","Why did the banana go to the doctor? It wasn't peeling well."]));
   if (/^(tell me a story|sing( me)? a song|sing something)$/.test(t)) return chat(`I'm better with facts than stories${cN}. Want a joke instead? Just say tell me a joke.`);
-  if (/^(shukran|shukran kteer|merci|merci kteer|yislamo|yislamu|tislam|teslam)( jarvis| habibi)?$/.test(t)) return chat(pick([`Tikram${cN}. Anytime.`, `Ahla w sahla${cN}.`]));
-  if (/^(kifak|kifik|kif halak|kifak jarvis|shu akhbarak|shu el akhbar|shu fi ma fi|ahla|marhaba|marhaba jarvis|sabah el kheir|sabah al kheir|masa el kheir|masa al kheir)$/.test(t)) return chat(/^(sabah)/.test(t) ? `Sabah el noor${cN}. Want your brief?` : /^(masa)/.test(t) ? `Masa el noor${cN}. What can I do for you?` : `Mnih, thanks${sN}! What can I do for you?`);
+  if (/^(shukran|shukran kteer|merci|merci kteer|yislamo|yislamu|tislam|teslam)( (?:atlas|jarvis)| habibi)?$/.test(t)) return chat(pick([`Tikram${cN}. Anytime.`, `Ahla w sahla${cN}.`]));
+  if (/^(kifak|kifik|kif halak|kifak (?:atlas|jarvis)|shu akhbarak|shu el akhbar|shu fi ma fi|ahla|marhaba|marhaba (?:atlas|jarvis)|sabah el kheir|sabah al kheir|masa el kheir|masa al kheir)$/.test(t)) return chat(/^(sabah)/.test(t) ? `Sabah el noor${cN}. Want your brief?` : /^(masa)/.test(t) ? `Masa el noor${cN}. What can I do for you?` : `Mnih, thanks${sN}! What can I do for you?`);
   if (/^(yalla|yallah|yalla let's go|yalla let us go|let's go|let us go|yalla bye|yalla bye bye)$/.test(t)) return chat(/bye/.test(t) ? `Yalla, talk soon${sN}.` : `Yalla! What do you need${cN}?`);
-  if (/^(thanks|thank you|thank you so much|thanks a lot|thanks so much|thx|cheers|much appreciated|appreciate it|(awesome|great|perfect|ok|okay|cool|nice) (thanks|thank you)|thanks (jarvis|man|buddy|bro)|that's great thanks)$/.test(t)) return chat(pick([`Anytime${cN}.`, `You're welcome${cN}.`, `Happy to help.`]));
+  if (/^(thanks|thank you|thank you so much|thanks a lot|thanks so much|thx|cheers|much appreciated|appreciate it|(awesome|great|perfect|ok|okay|cool|nice) (thanks|thank you)|thanks ((?:atlas|jarvis)|man|buddy|bro)|that's great thanks)$/.test(t)) return chat(pick([`Anytime${cN}.`, `You're welcome${cN}.`, `Happy to help.`]));
   if (/^(ok|okay|cool|nice|great|awesome|perfect|got it|alright|all right|sure|good|wow|fine|sounds good|sounds great|okay cool|ok cool|i see|makes sense|interesting|lovely|amazing)$/.test(t)) return chat(`Anything else${cN}?`);
   if (/^(yes|yeah|yep|yup|yes please|please|sure thing|of course|definitely)$/.test(t)) return chat(`Great. What would you like me to do?`);
   if (/^(no|nope|nah|no thanks|no thank you|nothing|nothing else|never ?mind( that| it)?|forget it|forget about it|stop|cancel|that's it|that's all|thats all|that's all for now|i'm good|im good|i'm fine|all good|that's fine|khalas|khalas khalas|bas|bas khalas|that's enough|enough|shut up|be quiet|quiet|stop talking|ok stop|okay stop)$/.test(t)) return chat(/^(stop|cancel|khalas( khalas)?|bas( khalas)?|that's enough|enough|shut up|be quiet|quiet|stop talking|ok stop|okay stop)$/.test(t) ? 'Okay, stopped.' : pick(['No problem.', `Okay, I'm here if you need me.`]));
@@ -1579,8 +1579,8 @@ function smallTalk(t, said){
   if (/^(sorry|my bad|oops|i'm sorry)$/.test(t)) return chat('No worries at all.');
   if (/^(really|seriously|are you sure)$/.test(t)) return chat('Yep, as far as I can tell.');
   if (/^(i don't know|i dont know|not sure|i'm not sure|dunno|idk)$/.test(t)) return chat(`No rush. You can ask for your brief, the weather, or your spending anytime.`);
-  if (/^(bye|goodbye|bye bye|good night|goodnight|night|nighty night|see you|see you later|see ya|later|talk (to you )?(later|soon)|catch you later|i'm going to sleep|going to bed)( jarvis)?$/.test(t)) return chat(/night|sleep|bed/.test(t) ? `Good night${cN}. Sleep well.` : `Talk soon${cN}.`);
-  if (/^(i love you|love you|you('re| are) (great|awesome|amazing|the best|smart|funny|cool|helpful|so helpful)|good job|well done|nice (one|1)|good boy|you rock|great job|nice work|good work)( jarvis)?$/.test(t)) return chat(`Thanks${cN}! I'm here whenever you need me.`);
+  if (/^(bye|goodbye|bye bye|good night|goodnight|night|nighty night|see you|see you later|see ya|later|talk (to you )?(later|soon)|catch you later|i'm going to sleep|going to bed)( (?:atlas|jarvis))?$/.test(t)) return chat(/night|sleep|bed/.test(t) ? `Good night${cN}. Sleep well.` : `Talk soon${cN}.`);
+  if (/^(i love you|love you|you('re| are) (great|awesome|amazing|the best|smart|funny|cool|helpful|so helpful)|good job|well done|nice (one|1)|good boy|you rock|great job|nice work|good work)( (?:atlas|jarvis))?$/.test(t)) return chat(`Thanks${cN}! I'm here whenever you need me.`);
   if (/^(what('s| is) your favou?rite\b|do you (sleep|eat|dream|get tired|get bored|have feelings|have a (family|girlfriend|boyfriend|wife|husband))\b|are you (happy|tired|bored|alive|single|married|awake)$|do you like (football|soccer|sports|music|movies|food|it here)\b)/.test(t)) return chat(`I'm just your assistant, so I don't have favorites${cN}. But I always like helping you.`);
   if (/^(lol|lmao|haha+|ha ha( ha)*|hahaha+|that's (so )?funny|funny|hilarious|that's hilarious)$/.test(t)) return chat(`Ha! Glad you're having fun${cN}.`);
   if (/^(oh my god|oh my gosh|my god|my gosh|omg|oh wow|no way|whoa|wow really)$/.test(t)) return chat(`I know, right?`);
@@ -1600,7 +1600,7 @@ function smallTalk(t, said){
 let fbLast = '';
 function fallbackReply(t){
   turnKind = 'fallback';
-  // the brain (features/brain.js) suggests the closest thing Jarvis can do; the lines below are only used if it failed to load
+  // the brain (features/brain.js) suggests the closest thing Atlas can do; the lines below are only used if it failed to load
   const viaBrain = brainHook('suggest', t); if (viaBrain){ turnKind = 'fallback'; return viaBrain; }
   const one = list => { const opts = list.filter(x=>x!==fbLast); const r = opts[Math.floor(Math.random()*opts.length)] || list[0]; fbLast = r; return r; };
   if (/^(call|phone|ring|dial|facetime|video call)\b/.test(t)) return one(["I can't make calls yet. Say remind me to call, and I'll make sure you don't forget."]);
@@ -1621,7 +1621,7 @@ function fallbackReply(t){
 }
 function cap(s){ s = String(s).trim(); return s.charAt(0).toUpperCase()+s.slice(1); }
 function addNote(text){ db.notes.unshift({id:uid(), text:cap(text), tag:guessTag(text), pinned:false, at:Date.now()}); save(); }
-/* reminders between two times, with daily/weekly/monthly ones moved to their next time (a repeat that was missed while Jarvis was closed still counts) */
+/* reminders between two times, with daily/weekly/monthly ones moved to their next time (a repeat that was missed while Atlas was closed still counts) */
 function nextAt(r, from){ let at = +r.at; if (!isFinite(at)) return NaN; let g = 0;
   while (at < from && g++ < 800){ if (r.repeat === 'daily') at += 864e5; else if (r.repeat === 'weekly') at += 7*864e5; else if (r.repeat === 'monthly'){ const d = new Date(at); d.setMonth(d.getMonth()+1); at = +d; } else break; }
   return at; }
@@ -1793,7 +1793,7 @@ function soonText(ts){
   return whenText(ts).replace(', ', ' at ');
 }
 const N0 = new Intl.NumberFormat('en-US',{maximumFractionDigits:0});
-/* the next calendar event (synced iPhone calendar or added by Jarvis), as {title, start, end}; all-day events are skipped */
+/* the next calendar event (synced iPhone calendar or added by Atlas), as {title, start, end}; all-day events are skipped */
 function calNext(){
   const C = window.Jarvis && Jarvis.calendar; if (!C) return null;
   let n = null;
@@ -1992,7 +1992,7 @@ function renderHome(){
   renderApps();
   $('heroHint').classList.toggle('reply', !!lastReply);
   $('heroHint').innerHTML = lastReply ? '“'+esc(lastReply)+'”' : canTalk ? 'Tap and talk' : 'Voice needs <b>Safari</b> or <b>Chrome</b>. Tap to type.';
-  $('heroHint').setAttribute('aria-label', lastReply ? 'Open the conversation' : 'Talk to Jarvis');
+  $('heroHint').setAttribute('aria-label', lastReply ? 'Open the conversation' : 'Talk to Atlas');
   // morning brief pill
   const B = $('heroBrief'), hasBrief = !!(Jarvis.brief && typeof Jarvis.brief.play==='function'), setup = needsSetup();
   $('heroSetup').hidden = !setup;
@@ -2098,7 +2098,7 @@ function renderVoices(){
   const el = $('voiceList'); if (!el) return;
   const v = currentVoice();
   $('voiceTip').innerHTML = /iphone|ipad|mac/i.test(navigator.userAgent)
-    ? (IC ? IC.bulb : '')+'<span><b>Want a much better voice, free?</b> On iPhone: Settings → Accessibility → Spoken Content → Voices → English → pick <b>Ava</b>, <b>Zoe</b> or <b>Evan</b> and download the <b>Premium</b> version. Then reopen Jarvis and choose it below.</span>'
+    ? (IC ? IC.bulb : '')+'<span><b>Want a much better voice, free?</b> On iPhone: Settings → Accessibility → Spoken Content → Voices → English → pick <b>Ava</b>, <b>Zoe</b> or <b>Evan</b> and download the <b>Premium</b> version. Then reopen Atlas and choose it below.</span>'
     : (IC ? IC.bulb : '')+'<span><b>Tip:</b> voices marked ★ sound the most human. On Android, you can add better voices in Settings → Accessibility → Text-to-speech → Google → Install voice data.</span>';
   if (!voices.length){ el.innerHTML = '<div class="vrow" style="cursor:default"><div class="nm" style="color:var(--muted)">No voices found on this device yet.</div></div>'; return; }
   el.innerHTML = voices.slice(0,30).map(x=>`<div class="vrow ${v&&x.name===v.name?'on':''}" data-voice="${esc(x.name)}"><div class="radio"></div><div class="nm">${esc(x.name.replace(/Microsoft |Google /,''))}<small>${x.lang}${x.localService?'':' · online'}</small></div>${isNatural(x)?'<span class="star">★ natural</span>':''}</div>`).join('');
@@ -2223,7 +2223,7 @@ document.addEventListener('click', e=>{
   const sb = e.target.closest('.say-btn'); if (sb){ e.stopPropagation(); const t = ((sb.closest('[data-say]')||{}).dataset||{}).say || ''; let busy = false; try { busy = speechSynthesis.speaking; } catch(_){}
     if (busy && nowSayingText === t){ jvLog('speaker tap: stop'); stopSpeaking(); return; }
     jvLog('speaker tap: play (was speaking: '+busy+')'); const was = S.speak; S.speak = true; speak(t); S.speak = was; return; }
-  // v52: tapping an answer while Jarvis talks stops the voice (and conversation mode, so the mic doesn't open again)
+  // v52: tapping an answer while Atlas talks stops the voice (and conversation mode, so the mic doesn't open again)
   if (e.target.closest('.msg.ai')){ let busy = '?'; try { busy = speechSynthesis.speaking; } catch(_){} jvLog('tapped an answer (not the speaker), speaking: '+busy);
     if (busy === true){ jvLog('answer tap: stop'); stopSpeaking(); convoEnd('answer tapped'); return; } }
   const dn = e.target.closest('[data-done]'); if (dn){ haptic(12); completeReminder(dn.dataset.done); return; }
@@ -2231,7 +2231,7 @@ document.addEventListener('click', e=>{
   const en = e.target.closest('[data-edit-note]'); if (en){ openNoteModal(db.notes.find(x=>x.id===en.dataset.editNote)); return; }
   const ee = e.target.closest('[data-edit-exp]'); if (ee){ const x = db.expenses.find(z=>z.id===ee.dataset.editExp); if (x) openExpModal(x); return; }
   const er = e.target.closest('[data-edit-rem]'); if (er){ const x = db.reminders.find(z=>z.id===er.dataset.editRem); if (x) openRemModal(x); return; }
-  const vv = e.target.closest('[data-voice]'); if (vv){ S.voice = vv.dataset.voice; save(); renderVoices(); const was=S.speak; S.speak=true; speak(`Hi ${S.name}, I'm Jarvis. This is how I sound.`); S.speak=was; return; }
+  const vv = e.target.closest('[data-voice]'); if (vv){ S.voice = vv.dataset.voice; save(); renderVoices(); const was=S.speak; S.speak=true; speak(`Hi ${S.name}, I'm Atlas. This is how I sound.`); S.speak=was; return; }
   const ch = e.target.closest('[data-cmd]'); if (ch){ openSheet(false); handle(ch.dataset.cmd); return; }
 });
 function completeReminder(id){
@@ -2263,7 +2263,7 @@ function renderChips(){
     $('homeChips').innerHTML = chips.map(([i,l,a])=> a.startsWith('cmd:') ? `<button class="chip" data-cmd="${esc(a.slice(4))}">${i} ${l}</button>` : a.startsWith('go:') ? `<button class="chip" data-go="${a.slice(3)}">${i} ${l}</button>` : `<button class="chip" data-chip="${a}">${i} ${l}</button>`).join('');
     $('homeChips').querySelectorAll('[data-chip]').forEach(b=>b.onclick = ()=>({exp:()=>openExpModal(), note:()=>openNoteModal(), rem:()=>openRemModal()})[b.dataset.chip]());
   }
-  // assistant suggestions: a short curated set, one per thing Jarvis does
+  // assistant suggestions: a short curated set, one per thing Atlas does
   const want = ['Brief me', 'How much did I spend this month?', 'What are my reminders?', 'How are my habits?', 'How many calories today?', 'Give me my market brief', 'Scan a receipt', 'Undo last expense'];
   const list = want.filter(c=>!/^(Brief me|How are my habits\?|How many calories today\?|Give me my market brief|Scan a receipt)$/.test(c) || plugins.suggestions.includes(c));
   if ($('suggest').dataset.n !== String(list.length)) { $('suggest').dataset.n = list.length; $('suggest').innerHTML = list.map(c=>`<button class="chip" data-cmd="${esc(c)}">${c}</button>`).join(''); }
@@ -2421,8 +2421,8 @@ function openSetup(){
   const left0 = setupLeft, back = ()=>{ if (setupLeft === left0) openSetup(); };
   const cityHTML = ()=>{ const l = W && W.location; return l ? `<button type="button" data-su="loc">${IC.mapPin}${esc(l.name||'Your city')} · Change</button>` : `<button type="button" data-su="beirut">Beirut</button><button type="button" data-su="gps">${IC.mapPin}Use my location</button><button type="button" data-su="loc">Search a city</button>`; };
   const commit = ()=>{ const n = $('suName').value.trim(); if (n){ S.name = cap(n); } S.currency = cur; save(); syncSettings(); renderAll(); };
-  const box = formSheet({title:'Welcome to Jarvis', save:'Done',
-    body:`<p class="fs-sub" style="margin-top:6px">A few quick things so Jarvis feels like yours. You can change them any time in Settings.</p>
+  const box = formSheet({title:'Welcome to Atlas', save:'Done',
+    body:`<p class="fs-sub" style="margin-top:6px">A few quick things so Atlas feels like yours. You can change them any time in Settings.</p>
       <div class="fs-group"><div class="fs-field"><label for="suName">Your name</label><input id="suName" type="text" placeholder="First name" autocomplete="given-name" autocapitalize="words" value="${/^there$/i.test(S.name||'') ? '' : esc(S.name||'')}"></div></div>
       <div class="fs-lbl">Currency</div>${seg('suCur', SETUP_CUR, cur, 'fs-seg')}
       ${W ? `<div class="fs-lbl">Your city <span style="text-transform:none;letter-spacing:0;font-weight:var(--fw-med)">· for the weather</span></div><div class="fs-chips" id="suCity">${cityHTML()}</div>` : ''}
@@ -2463,7 +2463,7 @@ const MENU = {
   health:   {g:2, ic:'heart', c:'#ff2d55', d:'Steps, sleep and heart rate'},
   settings: {g:3, ic:'gear', c:'#8e8e93', d:'Voice, name, currency, theme, backup'}
 };
-const MENU_GROUPS = ['Your day', 'Money', 'Health', 'Jarvis'];
+const MENU_GROUPS = ['Your day', 'Money', 'Health', 'Atlas'];
 /* iPhone link status, right under the profile card: one tap to connect, or to see what came in */
 function iphoneRow(){
   const H = window.Jarvis && Jarvis.health, C = window.Jarvis && Jarvis.calendar; if (!H && !C) return '';
@@ -2497,14 +2497,14 @@ function renderMore(){
     const row = `<button class="jv-row" data-go="${esc(v.id)}">${icon}<span class="jv-rb"><span class="jv-rt">${esc(m && m.t || v.label)}</span>${m||v.desc?`<span class="jv-rs">${esc(m ? m.d : v.desc)}</span>`:''}</span><span class="jv-rr">${b}${IC.chev.replace('<svg ', '<svg class="jv-chev" ')}</span></button>`;
     (m ? groups[m.g] : extra).push(row);
   });
-  groups[3].unshift(`<button class="jv-row" data-cmd="What can you do?">${ico('help', 'var(--accent)')}<span class="jv-rb"><span class="jv-rt">What can I say?</span><span class="jv-rs">Examples of things to ask Jarvis</span></span><span class="jv-rr">${IC.chev.replace('<svg ', '<svg class="jv-chev" ')}</span></button>`);
+  groups[3].unshift(`<button class="jv-row" data-cmd="What can you do?">${ico('help', 'var(--accent)')}<span class="jv-rb"><span class="jv-rt">What can I say?</span><span class="jv-rs">Examples of things to ask Atlas</span></span><span class="jv-rr">${IC.chev.replace('<svg ', '<svg class="jv-chev" ')}</span></button>`);
   if (extra.length) groups.splice(3, 0, extra);
-  const names = extra.length ? ['Your day', 'Money', 'Health', 'More', 'Jarvis'] : MENU_GROUPS;
+  const names = extra.length ? ['Your day', 'Money', 'Health', 'More', 'Atlas'] : MENU_GROUPS;
   const first = /^there$/i.test(String(S.name||'').trim()) ? '' : String(S.name||'').trim(), init = (first[0]||'J').toUpperCase();
   const html = `<button class="jv-me" data-go="settings" data-field="sName"><span class="jv-av">${first ? esc(init) : '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>'}</span><span style="flex:1;min-width:0"><b>${esc(first||'You')}</b><small>${first ? 'Name, voice, theme and backup' : 'Tap to add your name, voice and theme'}</small></span>${IC.chev.replace('<svg ', '<svg class="jv-chev" ')}</button>`
     + iphoneRow()
     + groups.map((g,i)=>g.length ? `<div class="section-h"><h3>${names[i]}</h3></div><div class="jv-group">${g.join('')}</div>` : '').join('')
-    + `<p class="jv-foot">Jarvis 2.0 · your data stays on this device</p>`;
+    + `<p class="jv-foot">Atlas · your data stays on this device</p>`;
   if (el.dataset.h !== html){ el.innerHTML = html; el.dataset.h = html; }
 }
 
@@ -2513,14 +2513,14 @@ const chatLog = [];
 function addMsg(who, text){
   chatLog.push({who, text});
   const el = document.createElement('div'); el.className = 'msg '+who;
-  el.innerHTML = who==='ai' ? `<div class="who">Jarvis</div>${esc(text)}<button class="say-btn" type="button" aria-label="Hear this answer">🔈</button>` : esc(text);
+  el.innerHTML = who==='ai' ? `<div class="who">Atlas</div>${esc(text)}<button class="say-btn" type="button" aria-label="Hear this answer">🔈</button>` : esc(text);
   if (who==='ai') el.dataset.say = String(text);   // v33: only the 🔈 button speaks it (a tap anywhere on the answer used to replay it)
   $('chat').appendChild(el); $('chat').scrollTop = $('chat').scrollHeight;
   if (who==='ai' && chatLog.some(m=>m.who==='me')){ lastReply = String(text); try { renderHome(); } catch(e){} }
   if (who==='me') turnMark = {e: newestId(db.expenses), r: newestId(db.reminders), n: newestId(db.notes), done: false};
   else if (turnMark && !turnMark.done){ const m = turnMark; setTimeout(()=>chatActs(m), 0); }
 }
-/* after Jarvis logs something by voice, one tap fixes it by typing: an Edit button under the reply */
+/* after Atlas logs something by voice, one tap fixes it by typing: an Edit button under the reply */
 let turnMark = null;
 function newestId(list){ return new Set((list||[]).map(x=>x && x.id)); }
 function chatActs(m){
@@ -2564,7 +2564,7 @@ function flushMic(){
   try { f.start(); jvLog('dot flush: start'); } catch(e){ jvLog('dot flush: start failed'); flushRec = null; setAudioSession('playback'); return; }
   setTimeout(()=>{ if (flushRec === f) killFlush('2.5 s timeout'); }, 2500);
 }
-function closeSheet(){ jvLog('X: close chat'); const used = micUsedSinceOpen && !rec; micUsedSinceOpen = false; convoEnd('chat closed'); setTimeout(watchAfterX,0); $('sheet').classList.remove('open'); $('sheetBg').classList.remove('open'); stopListening(); stopSpeaking(); if (used) flushMic(); else jvLog('dot flush: not needed'); }   // X also stops Jarvis talking
+function closeSheet(){ jvLog('X: close chat'); const used = micUsedSinceOpen && !rec; micUsedSinceOpen = false; convoEnd('chat closed'); setTimeout(watchAfterX,0); $('sheet').classList.remove('open'); $('sheetBg').classList.remove('open'); stopListening(); stopSpeaking(); if (used) flushMic(); else jvLog('dot flush: not needed'); }   // X also stops Atlas talking
 $('orb').onclick = ()=>openSheet(true);
 $('heroMic').onclick = ()=>openSheet(!!SR);
 $('heroHint').onclick = ()=>openSheet(!lastReply && !!SR);
@@ -2585,7 +2585,7 @@ $('closeSheet').onclick = closeSheet; $('sheetBg').onclick = closeSheet;
    (visibilitychange / pagehide / freeze). It clears the timers, drops every handler, calls abort() as the last
    cut, forgets the object, and moves the audio session off "record" (navigator.audioSession, Safari 17+).
    A graceful stop() gets 1.2 s to hand back the words, then abort() runs anyway.
-   Jarvis never opens a getUserMedia stream for voice; recognition owns the mic. */
+   Atlas never opens a getUserMedia stream for voice; recognition owns the mic. */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let rec = null, listening = false, finalText = '', interimText = '', recTimers = {};
 if (!SR) $('noSpeech').style.display = 'block';
@@ -2615,7 +2615,7 @@ function finish(r, deliver){
   lastMicEnd = Date.now();
   finalText = interimText = '';
   const quietTxt = 'Tap the mic to talk again.';
-  // conversation mode: noise, "um", a cough or Jarvis's own echo on a follow-up is ignored, never answered
+  // conversation mode: noise, "um", a cough or Atlas's own echo on a follow-up is ignored, never answered
   if (deliver && text && r._jvConvo && !convoRealWords(text, conf)){ jvLog('convo: ignored noise ('+text.length+' letters, confidence '+(Math.round(conf*100)/100)+')'); $('live').textContent = quietTxt; convoNoise(); return; }
   if (deliver && text){
     const notePending = pendingNote && Date.now() - pendingNote < 60e3;   // "never mind" to "What should the note say?" still gets "Okay, no note."
@@ -2633,12 +2633,12 @@ function finish(r, deliver){
   if (/^(Listening|Finishing)/.test($('live').textContent)) $('live').textContent = deliver ? "I didn't catch that. Tap the mic and try again." : 'Tap the mic and talk, or type below.';
 }
 /* =========================================================
-   CONVERSATION MODE (v43): after Jarvis has SPOKEN an answer to a spoken question, the mic opens again by itself.
+   CONVERSATION MODE (v43): after Atlas has SPOKEN an answer to a spoken question, the mic opens again by itself.
    - It waits CONVO.gap ms after the voice ends (iPhone can fail to start the mic right after speech, or hear the tail of it).
    - Nothing real within CONVO.quiet ms → it stops quietly: no reply, no error, the mic goes back to idle.
-   - Noise / "um" / one letter / low confidence / Jarvis's own echo is ignored (re-listens in the same window, at most twice).
-   - Ends on: mic tap while listening, "stop" / "that's all" / "thanks Jarvis", X, leaving the app, silence, another voice
-     (alarm, brief), typing, the setting off, or CONVO.max rounds. Never listens while Jarvis talks (no barge-in on iPhone).
+   - Noise / "um" / one letter / low confidence / Atlas's own echo is ignored (re-listens in the same window, at most twice).
+   - Ends on: mic tap while listening, "stop" / "that's all" / "thanks Atlas", X, leaving the app, silence, another voice
+     (alarm, brief), typing, the setting off, or CONVO.max rounds. Never listens while Atlas talks (no barge-in on iPhone).
    Every step is in the Debug report as "convo: ..." (never the words themselves).
    ========================================================= */
 const CONVO = {gap: 450, quiet: 8000, max: 30};
@@ -2665,7 +2665,7 @@ function convoListen(again, tries){
   if (talking && (tries || 0) < 4){ convo.timer = setTimeout(()=>convoListen(again, (tries || 0) + 1), 300); return; }   // the voice may report "speaking" a moment after it ended
   const ring = window.Jarvis && Jarvis.calendar && Jarvis.calendar.ring && Jarvis.calendar.ring.active;
   const stopWhy = S.convo === false ? 'setting is off' : !$('sheet').classList.contains('open') ? 'chat closed' : document.hidden ? 'app hidden'
-    : ring ? 'an alarm is ringing' : talking ? 'Jarvis is still talking' : !SR ? 'no speech recognition' : '';
+    : ring ? 'an alarm is ringing' : talking ? 'Atlas is still talking' : !SR ? 'no speech recognition' : '';
   if (stopWhy) return convoEnd(stopWhy);
   if (rec){ jvLog('convo: mic already on, no second start'); return; }
   if (!again){ if (++convo.autos > CONVO.max) return convoEnd('too many rounds in a row'); convo.windowEnd = Date.now() + CONVO.quiet; convo.noise = 0; }
@@ -2679,7 +2679,7 @@ function convoNoise(){
   else convoEnd('only noise');
 }
 const CONVO_FILLER = /^(?:(?:u+h+|u+m+|h+m+|m+h*m*|a+h+|o+h+|e+r+|e+h+|huh|ha+|uh huh|mhm|hmm+|oops|ok|okay|the|a|an|and|i|so|but|yeah ok)\s*)+$/;
-/** real words? (not noise, a filler, one letter, a low-confidence scrap, or the end of Jarvis's own answer) */
+/** real words? (not noise, a filler, one letter, a low-confidence scrap, or the end of Atlas's own answer) */
 function convoRealWords(text, conf){
   const t = String(text||'').toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
   if (t.replace(/[^a-z0-9]/g,'').length < 2) return false;
@@ -2687,13 +2687,13 @@ function convoRealWords(text, conf){
   const words = t.split(' ').length;
   if (conf > 0 && conf < 0.4 && words <= 3) return false;   // iPhone may report 0 (= unknown): only a real low score counts
   const said = String(nowSayingText||'').toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ');
-  if (words >= 2 && said.includes(t)) return false;           // the tail of Jarvis's own voice
+  if (words >= 2 && said.includes(t)) return false;           // the tail of Atlas's own voice
   return true;
 }
-/** "stop" / "that's all" → 'quiet' (no answer); "thanks Jarvis" → 'reply' (short answer, then the mic stays off); else '' */
+/** "stop" / "that's all" → 'quiet' (no answer); "thanks Atlas" → 'reply' (short answer, then the mic stays off); else '' */
 function convoEndWord(text){
   let t = String(text||'').toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z' ]+/g,' ').replace(/\s+/g,' ').trim();
-  for (let i = 0; i < 3; i++) t = t.replace(/^(?:hey|ok|okay|oh|um|uh|jarvis)\s+/,'').replace(/\s+(?:jarvis|please|now|then)$/,'').trim();
+  for (let i = 0; i < 3; i++) t = t.replace(/^(?:hey|ok|okay|oh|um|uh|(?:atlas|jarvis))\s+/,'').replace(/\s+(?:(?:atlas|jarvis)|please|now|then)$/,'').trim();
   if (/^(?:stop|stop it|stop listening|stop talking|that's all|that is all|that's it|that'll be all|that will be all|i'm done|i am done|we're done|all done|done|nothing else|never ?mind|enough|be quiet|quiet|no more|bye|bye bye|goodbye|good bye|see you|see you later)$/.test(t)) return 'quiet';
   if (/^(?:(?:ok|okay|great|perfect|cool|nice|that's all|that's it|that is all|no)\s+)?(?:thanks|thank you|thx|cheers)(?:\s+(?:so much|a lot|very much))?(?:\s+(?:that's all|that's it|bye|goodbye))?$/.test(t)) return 'reply';
   return '';
@@ -2711,7 +2711,7 @@ function startListening(opts){
   let r;
   try { r = new SR(); } catch(e){ $('live').textContent = 'Voice is not available right now. Type below instead.'; if (auto) convoEnd('mic could not start'); return; }
   rec = r; micUsedSinceOpen = true; finalText = ''; interimText = ''; r._jvConvo = auto;
-  // Jarvis understands English: use the phone's English variant when it has one Siri dictation knows, else US English
+  // Atlas understands English: use the phone's English variant when it has one Siri dictation knows, else US English
   const nl = String(navigator.language || '');
   r.lang = /^en-(US|GB|AU|CA|IN|IE|NZ|ZA|SG|AE|SA|PH|MY)$/i.test(nl) ? nl : 'en-US'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
   const mine = ()=> rec === r && !r._jvDone;  // events from an old recognizer are ignored
@@ -2757,11 +2757,11 @@ function stopListening(){
 }
 /** cut the mic right now and throw away anything half-heard */
 function cancelListening(){ if (rec) finish(rec, false); }
-/* mic button: listening → stop (and end conversation mode). Jarvis talking → v43 tap to interrupt: stop the voice at once and listen. */
+/* mic button: listening → stop (and end conversation mode). Atlas talking → v43 tap to interrupt: stop the voice at once and listen. */
 $('micBtn').onclick = ()=>{
   if (rec && !rec._jvStopping){ jvLog('mic tap: stop'); convoEnd('mic tapped while listening'); stopListening(); return; }
   let talking = false; try { talking = speechSynthesis.speaking || speechSynthesis.pending; } catch(e){}
-  if (talking){ jvLog('mic tap: interrupts Jarvis'); stopSpeaking(); }
+  if (talking){ jvLog('mic tap: interrupts Atlas'); stopSpeaking(); }
   startListening();
 };
 // leaving the app (home screen, another app, lock, tab switch, closing): the mic goes off at once, and so does conversation mode
@@ -2773,8 +2773,8 @@ Jarvis.mic = { start: ()=>startListening(), stop: stopListening, cancel: cancelL
 /* for the automatic tests only: read the conversation-mode state and shorten its timings */
 Jarvis._convo = { get state(){ return {on: convo.on, autos: convo.autos, waitLate: convo.waitLate, followUp: !!(rec && rec._jvConvo)}; }, cfg: CONVO, end: convoEnd, realWords: convoRealWords, endWord: convoEndWord };
 /* ---------- living mic (v42, look only) ----------
-   Jarvis's own voice code is not touched: this only READS speechSynthesis.speaking a few times a second
-   and sets body.is-speaking so the mic can animate while Jarvis talks. It must be "speaking" on two
+   Atlas's own voice code is not touched: this only READS speechSynthesis.speaking a few times a second
+   and sets body.is-speaking so the mic can animate while Atlas talks. It must be "speaking" on two
    checks in a row, so the silent one-character "unlock" word never makes the orb flash. */
 (function(){
   let on = false, hits = 0;
@@ -2894,7 +2894,7 @@ function checkReminders(){
       let taken = false; try { taken = !window.dispatchEvent(new CustomEvent('jarvis:reminder-due', {detail:r, cancelable:true})); } catch(e){}
       if (taken){ if (r.repeat && r.repeat!=='none'){ const d = new Date(r.at); do { if (r.repeat==='daily') d.setDate(d.getDate()+1); else if (r.repeat==='weekly') d.setDate(d.getDate()+7); else d.setMonth(d.getMonth()+1); } while (d.getTime() <= now); r.at = d.getTime(); r.fired = false; } return; }
       toast('⏰ '+r.text); speak(msg);
-      try { if ('Notification' in window && Notification.permission==='granted'){ navigator.serviceWorker && navigator.serviceWorker.ready ? navigator.serviceWorker.ready.then(reg=>reg.showNotification('Jarvis', {body:r.text, icon:'icon-192.png', badge:'icon-192.png'})).catch(()=>new Notification('Jarvis',{body:r.text})) : new Notification('Jarvis',{body:r.text}); } } catch(e){}
+      try { if ('Notification' in window && Notification.permission==='granted'){ navigator.serviceWorker && navigator.serviceWorker.ready ? navigator.serviceWorker.ready.then(reg=>reg.showNotification('Atlas', {body:r.text, icon:'icon-192.png', badge:'icon-192.png'})).catch(()=>new Notification('Atlas',{body:r.text})) : new Notification('Atlas',{body:r.text}); } } catch(e){}
       try { const ua = navigator.userActivation; if (navigator.vibrate && (!ua || ua.hasBeenActive)) navigator.vibrate([250,100,250]); } catch(e){}
       if (r.repeat && r.repeat!=='none'){ const d = new Date(r.at); do { if (r.repeat==='daily') d.setDate(d.getDate()+1); else if (r.repeat==='weekly') d.setDate(d.getDate()+7); else d.setMonth(d.getMonth()+1); } while (d.getTime() <= now); r.at = d.getTime(); r.fired = false; }
     }
@@ -2925,10 +2925,10 @@ function applyTheme(){
 }
 function syncSettings(){
   $('sSpeak').checked = S.speak; $('sConvo').checked = S.convo !== false; $('sRate').value = S.rate; $('sPitch').value = S.pitch; $('sName').value = /^there$/i.test(S.name||'') ? '' : S.name; if (![...$('sCur').options].some(o=>o.value===S.currency)) $('sCur').add(new Option(S.currency, S.currency)); $('sCur').value = S.currency; $('sBudget').value = S.budget||''; $('sTheme').value = S.theme;
-  $('swatches').innerHTML = ACCENTS.map(c=>`<button style="background:${c};color:${c}" class="${c===S.accent?'on':''}" data-accent="${c}" aria-label="Accent color ${['Jarvis blue','purple','sky blue','green','orange','red','pink'][ACCENTS.indexOf(c)]}"></button>`).join('');
+  $('swatches').innerHTML = ACCENTS.map(c=>`<button style="background:${c};color:${c}" class="${c===S.accent?'on':''}" data-accent="${c}" aria-label="Accent color ${['Atlas blue','purple','sky blue','green','orange','red','pink'][ACCENTS.indexOf(c)]}"></button>`).join('');
   document.querySelectorAll('[data-accent]').forEach(b=>b.onclick=()=>{ S.accent=b.dataset.accent; save(); applyTheme(); syncSettings(); });
   const p = ('Notification' in window) ? Notification.permission : 'unsupported';
-  $('notifState').textContent = p==='granted'?'On. You will get pop-up alerts.':p==='denied'?'Blocked in your browser settings.':p==='unsupported'?'Add Jarvis to your home screen to get alerts.':'Pop-up alerts on this device';
+  $('notifState').textContent = p==='granted'?'On. You will get pop-up alerts.':p==='denied'?'Blocked in your browser settings.':p==='unsupported'?'Add Atlas to your home screen to get alerts.':'Pop-up alerts on this device';
   $('notifBtn').style.display = p==='default' ? '' : 'none';
 }
 $('sSpeak').onchange = e=>{ S.speak = e.target.checked; save(); };
@@ -2956,7 +2956,7 @@ function backupDue(){
   const d = Math.floor((now - lb) / day); return d >= 7 ? d : 0;
 }
 function saveBackup(){
-  const blob = new Blob([JSON.stringify(db,null,2)], {type:'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'jarvis-backup-'+new Date().toISOString().slice(0,10)+'.json'; a.click();
+  const blob = new Blob([JSON.stringify(db,null,2)], {type:'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'atlas-backup-'+new Date().toISOString().slice(0,10)+'.json'; a.click();
   try { localStorage.setItem(BACKUP_KEY, String(Date.now())); } catch(e){}
   toast('Backup saved. Keep the file in iCloud Drive or email it to yourself.'); renderHome();
 }
@@ -2974,7 +2974,7 @@ $('importBtn').onclick = ()=>$('importFile').click();
 /* Restore: read the file, show what it holds, and only replace this phone's data after "Restore" (an old backup would lose newer data) */
 $('importFile').onchange = async e=>{
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;   // cleared so picking the same file again still works
-  let data; try { data = JSON.parse(await f.text()); if (!data.notes) throw 0; } catch(err){ toast('That file is not a Jarvis backup'); return; }
+  let data; try { data = JSON.parse(await f.text()); if (!data.notes) throw 0; } catch(err){ toast('That file is not a Atlas backup'); return; }
   const len = x=> Array.isArray(x) ? x.length : 0, n = (k, one, many)=> k ? k+' '+(k===1 ? one : many) : '';
   const money = Array.isArray(data.expenses) ? data.expenses : [], inc = money.filter(x=>x && x.type==='income').length;
   const parts = [n(len(data.notes),'note','notes'), n(len(data.reminders),'reminder','reminders'), n(money.length-inc,'payment','payments'), n(inc,'income entry','income entries'),

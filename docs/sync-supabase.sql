@@ -1,4 +1,4 @@
--- Jarvis cloud sync: run this ONCE in Supabase -> SQL Editor -> New query -> paste -> Run.
+-- Atlas cloud sync: run this ONCE in Supabase -> SQL Editor -> New query -> paste -> Run.
 -- Creates two tables and locks them so each signed-in person can only see and change their OWN rows.
 
 -- 1) Live data: one row per person per part of the app (notes, expenses, food, habits...)

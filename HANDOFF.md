@@ -182,7 +182,7 @@ All of this is live and passed automated tests plus separate reviewer checks. It
 
 ---
 
-## 6. WHAT'S IN PROGRESS (updated 22 Dec 2026, live = v53)
+## 6. WHAT'S IN PROGRESS (updated 22 Dec 2026, live = v54)
 
 **Nothing is half-built.** v44 (6 Dec 2026) merged meeting notes (`features/meetings.js`, its own HANDOFF section below) and the reliable test suite (all 112 checks green in ~3 min on the first full run). Meeting notes still needs Bilal's real-iPhone test; it has never been tried with a real Gemini key.
 
@@ -267,7 +267,7 @@ Plan agreed in the old session (visual only; don't touch voice/mic/speech/convo 
    - Preview with `.claude/launch.json` "jarvis" at iPhone size, dark and light.
    - Send screenshots with SendUserFile.
    - Motion can't be judged from screenshots. Offer to publish so he can feel it on his iPhone (it's easy to revert).
-**State of git (22 Dec 2026):** everything is committed and published on `main` + `gh-pages`. Live = v53. Next release = v54.
+**State of git (22 Dec 2026):** everything is committed and published on `main` + `gh-pages`. Live = v54. Next release = v55.
 
 **Waiting on Bilal:** he tested v43 conversation mode on his iPhone and it works. He hasn't decided on the native app (App Store), the rebrand/new name, or accounts and payments.
 
@@ -287,7 +287,12 @@ Plan agreed in the old session (visual only; don't touch voice/mic/speech/convo 
 
 **Confirmed 22 Dec 2026, 23:28:** Bilal opened atlasassistant.app (PC Chrome screenshot): his data is there, and "all is good".
 
-**NEXT UP = RENAME Jarvis → Atlas EVERYWHERE the user sees or hears it** (Bilal: "change everything that has the word Jarvis to Atlas. Everything."). About 580 hits in 35 files. Plan:
+**v54 (22 Dec 2026, published): RENAMED Jarvis → Atlas** everywhere the user sees or hears it (title, manifest, apple title, footer "Atlas · version N", replies, toasts, Settings/Welcome, hologram/boot label ATLAS, Shortcut guide, backup/.ics file names atlas-*, README/docs, bot name atlas-bot). Script-based: capital `Jarvis` replaced unless it is code (`window.Jarvis`, `Jarvis.x`, `const Jarvis =`, `Object.assign(Jarvis,`). Wake/voice regexes: lowercase `jarvis` → `(?:atlas|jarvis)`, and SP_WAKE (index.html) lists atlas/atlas's/atlus/atlis plus the old jarvis spellings, so both names work. KEPT: storage keys `jarvis2*`, `window.Jarvis`/`J.*`, `jarvis:*` events, `#jarvis=` back-link hash, `@jarvis` .ics UIDs, notification tag `jarvis-<id>`, `jarvisDB/Handle/Nav`, Supabase tables, repo/file names. Shortcut names: defaults are now "Atlas"/"Atlas Alarm" for NEW users; existing users keep their stored `syncName`/`alarmName` ("Jarvis"/"Jarvis Alarm"), so Bilal needs no Shortcut change. CACHE = 'atlas-v54' (sw.js deletes every cache !== CACHE). New test in home.spec.js (title, both wake words, no "Jarvis" on screen). 126 checks. Developer notes (HANDOFF, CLAUDE.md, folder name) still say Jarvis on purpose.
+- The archive of session local_a70424fd was blocked by auto mode; Bilal was asked to archive it from the sidebar.
+
+**NEXT UP:** Bilal tests v54 on iPhone ("Atlas, what's my budget?", name under the home-screen icon only changes if he re-adds the icon). Then remind him of his saved list: App Store app, natural voice + smarter brain, meeting notes test, Porkbun 2FA.
+
+**(done) RENAME Jarvis → Atlas EVERYWHERE the user sees or hears it** (Bilal: "change everything that has the word Jarvis to Atlas. Everything."). About 580 hits in 35 files. Plan:
 - Change: `<title>`, `apple-mobile-web-app-title`, manifest `name`/`short_name`/description, footer "Jarvis 2.0 · version N" → "Atlas · version N", every spoken/shown reply and toast, Settings text, the hologram `.who` label "JARVIS" (hud.js CSS `content`), Welcome/setup text, Shortcut guide text (calendar.js, health.js), meetings/receipt/food/finance/sync UI text, README, docs/SYNC-SETUP.md wording, test expectations.
 - Wake word: strip both "Atlas, ..." and "Jarvis, ..." (and "hey atlas") in `think()`/brain.js, so old habits still work.
 - Shortcut names: the app runs "Jarvis Alarm" by name (calendar.js). Rename the default to "Atlas Alarm" AND guide Bilal to rename his Shortcuts ("Jarvis" → "Atlas", "Jarvis Alarm" → "Atlas Alarm") in the same release, or keep a fallback; decide and explain in plain words.

@@ -284,7 +284,7 @@ test('meetings: gaps are marked, it waits while the normal mic is used, leaving 
     Object.defineProperty(document, 'hidden', { get: () => false, configurable: true });
     document.dispatchEvent(new Event('visibilitychange'));
   });
-  await expect(page.locator('#toast')).toContainText('Recording stopped when you left Jarvis');
+  await expect(page.locator('#toast')).toContainText('Recording stopped when you left Atlas');
   await expect(page.locator('#v-meetings .mt-tr')).toContainText('not heard');
   expect(await debugLog(page)).toMatch(/meeting: waiting: the normal mic/);
   expect(app.errors).toEqual([]);

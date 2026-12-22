@@ -1,5 +1,5 @@
 /* =========================================================
-   Jarvis 2.0 · Meeting notes
+   Atlas · Meeting notes
    Record a meeting → a written transcript + a short summary (key points, decisions, action items
    with owners and dates when they were said).
    - Free by default: the phone's own speech recognition (webkitSpeechRecognition) turns speech into
@@ -10,11 +10,11 @@
      10-minute parts and Google writes the transcript and the summary. Switch: Meetings → Advanced.
    - With no key the summary is made on the phone with simple rules (sentences with "will", "need to",
      "by Friday", "decided"...).
-   - iPhone limit: a web app can't record in the background. Leaving Jarvis or locking the screen stops
+   - iPhone limit: a web app can't record in the background. Leaving Atlas or locking the screen stops
      the recording; what was captured so far is saved. The screen is kept awake while recording.
-   - This is its OWN recognizer / recorder. The normal mic, conversation mode and Jarvis's voice code in
+   - This is its OWN recognizer / recorder. The normal mic, conversation mode and Atlas's voice code in
      index.html are not touched: before starting, the normal mic is cancelled (Jarvis.mic.cancel) and
-     conversation mode is ended through its hook; while the normal mic is in use or Jarvis talks, the
+     conversation mode is ended through its hook; while the normal mic is in use or Atlas talks, the
      meeting recognizer waits and resumes after.
    - A meeting is saved because the user pressed record. Action items become reminders only when the
      user taps "Turn into reminders".
@@ -113,7 +113,7 @@ function start(from){
        gapFrom: 0, pieces: [], stopping: false};
   log('start asked (' + (eng === 'ai' ? 'Google AI recorder' : 'on-phone recognizer') + ', from ' + from + ')');
   document.body.classList.add('mt-recording'); paintPill(); refresh();
-  // a spoken start waits until Jarvis has said its reply (so the reply isn't in the transcript)
+  // a spoken start waits until Atlas has said its reply (so the reply isn't in the transcript)
   const r0 = R; let calm = 0;
   (function wait(){
     if (R !== r0 || R.stopping) return;
@@ -142,7 +142,7 @@ function onTick(){
 /* ---------- 2a. on-phone recognizer, restarted in parts ---------- */
 function srStart(){
   if (!R || R.stopping || R.engine !== 'phone') return;
-  if (busyElsewhere()){ if (!R.waiting){ R.waiting = true; R.gapFrom = R.gapFrom || Date.now(); log('waiting: the normal mic or Jarvis voice is in use'); } clearTimeout(R.retry); R.retry = setTimeout(srStart, 600); return; }
+  if (busyElsewhere()){ if (!R.waiting){ R.waiting = true; R.gapFrom = R.gapFrom || Date.now(); log('waiting: the normal mic or Atlas voice is in use'); } clearTimeout(R.retry); R.retry = setTimeout(srStart, 600); return; }
   if (R.waiting){ R.waiting = false; log('normal mic free again: resuming'); }
   const SR = SRC(); let r;
   try { r = new SR(); } catch(e){ log('recognizer could not be created'); return partFailed(null, 'create'); }
@@ -167,7 +167,7 @@ function srStart(){
     const life = Date.now() - me.began;
     log('part ' + part + ' ended (' + me.words + ' words, ' + Math.round(life / 1000) + ' s' + (me.err ? ', ' + me.err : '') + ')');
     if (R.stopping) return finalize();
-    if (R.denied){ R.stopMsg = R.from === 'voice' ? "iPhone didn't let the recording start by voice. Tap Start recording on the Meetings page." : 'Please allow the microphone for Jarvis, then start again.'; return stop('mic not allowed'); }
+    if (R.denied){ R.stopMsg = R.from === 'voice' ? "iPhone didn't let the recording start by voice. Tap Start recording on the Meetings page." : 'Please allow the microphone for Atlas, then start again.'; return stop('mic not allowed'); }
     if (me.words || life > 5000) R.fails = 0; else R.fails++;
     partFailed(r, me.err); };
   try { r.start(); } catch(e){ log('part ' + part + ' could not start'); R.sr = null; partFailed(r, 'start'); }
@@ -197,7 +197,7 @@ async function recStart(){
     log('recorder: mic refused (' + (e && e.name || 'error') + ')');
     if (R !== r0) return;
     if (SRC()){ log('switching to the on-phone recognizer'); R.engine = 'phone'; R.switched = true; refresh(); return srStart(); }
-    R.stopMsg = 'Please allow the microphone for Jarvis, then start again.'; return stop('mic not allowed');
+    R.stopMsg = 'Please allow the microphone for Atlas, then start again.'; return stop('mic not allowed');
   }
   if (R !== r0 || R.stopping){ try { r0.stream.getTracks().forEach(t => t.stop()); } catch(e){} return; }
   const tr = r0.stream.getAudioTracks()[0];
@@ -258,7 +258,7 @@ function finalize(){
   const left = r0.reason === 'left the app';
   if (r0.engine === 'phone' && !r0.heard){
     log('nothing was heard: no meeting saved');
-    msgAfter(r0.stopMsg || (left ? 'Recording stopped when you left Jarvis. Nothing was heard, so no meeting was saved.' : 'Nothing was heard, so no meeting was saved.'));
+    msgAfter(r0.stopMsg || (left ? 'Recording stopped when you left Atlas. Nothing was heard, so no meeting was saved.' : 'Nothing was heard, so no meeting was saved.'));
     return;
   }
   if (r0.engine === 'ai' && !r0.pieces.length){ log('no audio was recorded: no meeting saved'); msgAfter(r0.stopMsg || 'No audio was recorded, so no meeting was saved.'); return; }
@@ -269,7 +269,7 @@ function finalize(){
   st.list.unshift(m); J.save();
   log('saved (' + Math.round(dur / 1000) + ' s, ' + (r0.engine === 'ai' ? r0.pieces.length + ' audio parts' : m.words + ' words, ' + m.lines.filter(l => l.gap).length + ' gaps') + ')');
   openId = m.id; try { J.renderAll(); } catch(e){}
-  msgAfter(r0.stopMsg || (left ? 'Recording stopped when you left Jarvis. What was heard so far is saved.' : 'Meeting saved.'));
+  msgAfter(r0.stopMsg || (left ? 'Recording stopped when you left Atlas. What was heard so far is saved.' : 'Meeting saved.'));
   if (r0.engine === 'ai'){ busy[m.id] = true; audioPut(m.id, r0.pieces).then(() => { busy[m.id] = false; if (!document.hidden) processAI(m); }); }   // busy: runPending must not start a second copy meanwhile
   else if (useAI() && m.words) improveSummary(m);
 }
@@ -610,7 +610,7 @@ J.css(`
 `);
 const WARN_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.5h.01"/></svg>';
 const I = n => (J.icons && J.icons[n]) || '';
-const WARN_TEXT = 'Keep Jarvis open with the screen on. iPhone stops the recording if you leave the app or lock the screen; what was heard so far is saved.';
+const WARN_TEXT = 'Keep Atlas open with the screen on. iPhone stops the recording if you leave the app or lock the screen; what was heard so far is saved.';
 function engLine(){
   const e = engineFor();
   if (e === 'ai') return 'Google AI writes the transcript and summary with your own key, after you stop.';
@@ -626,7 +626,7 @@ function recorderHTML(){
       <div class="mt-warn">${WARN_IC}<span>${WARN_TEXT}</span></div></div>`;
   return `<div class="mt-card mt-start">
       <div class="big">${mic()}</div><h3>Record a meeting</h3>
-      <p>Jarvis writes a transcript, a short summary, the decisions and the action items.</p>
+      <p>Atlas writes a transcript, a short summary, the decisions and the action items.</p>
       <button class="mt-btn" data-mt="start" ${engineFor() ? '' : 'disabled'}>${mic()}Start recording</button>
       <div class="mt-warn">${WARN_IC}<span>${WARN_TEXT}</span></div>
       <div class="mt-eng">${esc(engLine())}</div></div>`;
@@ -658,7 +658,7 @@ function detailHTML(m){
   const s = m.summary, acts = (s && s.actions) || [], done = new Set((m.rem || []).map(x => x.a));
   let h = `<h2 class="mt-title">${esc(m.title)}</h2><p class="lede">${esc(dayShort(m.at))}, ${esc(timeShort(m.at))} · ${esc(durWords(m.dur))} · ${m.engine === 'ai' ? 'Google AI' : 'On this phone'}</p>`;
   h += `<div class="mt-acts"><button data-mt="rename">${I('pen')}Rename</button><button data-mt="copy">${I('notes')}Copy</button>${navigator.share ? `<button data-mt="share">${I('repeat')}Share</button>` : ''}<button class="danger" data-mt="delete">${I('trash')}Delete</button></div>`;
-  if (m.status === 'processing' || busy[m.id] && !m.improving) h += `<div class="mt-card mt-status"><span class="sp"></span><span><b>Writing the transcript…</b><small>Google is listening to the recording. Keep Jarvis open; this can take a minute or two.</small></span></div>`;
+  if (m.status === 'processing' || busy[m.id] && !m.improving) h += `<div class="mt-card mt-status"><span class="sp"></span><span><b>Writing the transcript…</b><small>Google is listening to the recording. Keep Atlas open; this can take a minute or two.</small></span></div>`;
   else if (m.status === 'audio') h += `<div class="mt-card"><div class="mt-status" style="margin:0 0 12px"><span><b>Recorded, not written yet</b><small>${esc(m.err || 'The recording is saved on this phone, waiting for Google AI.')}</small></span></div><button class="mt-btn" data-mt="retry">Write it now</button></div>`;
   else if (m.status === 'failed') h += `<div class="mt-card mt-status"><span><b>This meeting couldn't be written</b><small>${esc(m.err || '')}</small></span></div>`;
   if (s){
@@ -817,7 +817,7 @@ J.addIntent((said, t) => {
     log('voice: start');
     const why = start('voice'); if (why) return why;
     J.go('meetings'); openId = null;
-    return engineFor() === 'ai' || (R && R.engine === 'ai') ? "Okay, I'm recording the meeting. Keep Jarvis open with the screen on, and say “stop recording” or tap Stop when it's over." : "Okay, I'm taking meeting notes. Keep Jarvis open with the screen on, and say “stop recording” or tap Stop when it's over.";
+    return engineFor() === 'ai' || (R && R.engine === 'ai') ? "Okay, I'm recording the meeting. Keep Atlas open with the screen on, and say “stop recording” or tap Stop when it's over." : "Okay, I'm taking meeting notes. Keep Atlas open with the screen on, and say “stop recording” or tap Stop when it's over.";
   }
   if (RE_STOP.test(s)){
     log('voice: stop');
@@ -834,7 +834,7 @@ J.addIntent((said, t) => {
 });
 
 /* clean up: meetings left "being written" when the app was closed, and audio that no meeting uses */
-st.list.forEach(m => { m.improving = false; if (m.status === 'processing'){ m.status = 'audio'; m.tried = true; m.err = 'Jarvis was closed before it finished. Tap “Write it now” to try again.'; } });
+st.list.forEach(m => { m.improving = false; if (m.status === 'processing'){ m.status = 'audio'; m.tried = true; m.err = 'Atlas was closed before it finished. Tap “Write it now” to try again.'; } });
 setTimeout(async () => { try { const ids = new Set(st.list.map(m => m.id)); (await audioKeys()).forEach(k => { if (!ids.has(k)) audioDel(k); }); } catch(e){} runPending(); }, 4000);
 window.addEventListener('online', runPending);
 

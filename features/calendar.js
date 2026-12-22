@@ -1,9 +1,9 @@
 /* =========================================================
-   Jarvis 2.0 · Calendar & Alarms
-   - Makes reminders ring on the iPhone even when Jarvis is closed:
+   Atlas · Calendar & Alarms
+   - Makes reminders ring on the iPhone even when Atlas is closed:
        1) Calendar alert (.ics with an alert, zero setup)
-       2) Real Clock alarm through a one-time Shortcut ("Jarvis Alarm")
-   - Loud in-app alarm when Jarvis is open (WebAudio), snooze, nightstand mode
+       2) Real Clock alarm through a one-time Shortcut ("Atlas Alarm")
+   - Loud in-app alarm when Atlas is open (WebAudio), snooze, nightstand mode
    - Reads the iPhone calendar through the Action Button Shortcut (#cal=… link)
    - Agenda screen, Home card, morning-brief line, voice questions
    Everything stays on this device. No server, no keys.
@@ -16,14 +16,14 @@ const S = J.settings;
 const appURL = () => location.origin + location.pathname.replace(/index\.html$/, '');
 const st = J.store('calendar', {
   events: [], local: [], syncedAt: 0, syncCount: 0,
-  syncName: 'Jarvis', alarmName: 'Jarvis Alarm', alarmReady: false,
+  syncName: 'Atlas', alarmName: 'Atlas Alarm', alarmReady: false,
   pref: 'calendar', sheetAfter: true, ringInApp: true,
   added: {}, alarmed: {}, snoozes: [], tab: 'agenda', homeTip: true
 });
 ['events','local','snoozes'].forEach(k=>{ if (!Array.isArray(st[k])) st[k] = []; });
 ['added','alarmed'].forEach(k=>{ if (!st[k] || typeof st[k] !== 'object') st[k] = {}; });
-if (!st.syncName) st.syncName = 'Jarvis';
-if (!st.alarmName) st.alarmName = 'Jarvis Alarm';
+if (!st.syncName) st.syncName = 'Atlas';
+if (!st.alarmName) st.alarmName = 'Atlas Alarm';
 
 const esc = J.esc, cap = J.cap;
 const MIN = 6e4, HOUR = 36e5, DAY = 864e5;
@@ -88,7 +88,7 @@ const floating = ms => { const d = new Date(ms); return `${d.getFullYear()}${p2(
 const RRULE = {daily:'FREQ=DAILY', weekly:'FREQ=WEEKLY', monthly:'FREQ=MONTHLY'};
 /** items: [{uid, title, start, end, repeat, alert (minutes before, 0 = at start), desc, loc}] */
 function buildICS(items){
-  const L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Jarvis 2.0//Calendar & Alarms//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+  const L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Atlas//Calendar & Alarms//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
   const stamp = utc(Date.now());
   items.forEach(it=>{
     const start = Math.round(it.start/1000)*1000, end = Math.max(start + 5*MIN, it.end || start + 10*MIN);
@@ -108,14 +108,14 @@ function buildICS(items){
 }
 function reminderItem(r){
   return {uid:r.id, title:(r.kind==='alarm'?'⏰ ':'🔔 ')+r.text, start:r.at, end:r.at+10*MIN, repeat:r.repeat, alert:0,
-    desc:'Reminder from Jarvis'};
+    desc:'Reminder from Atlas'};
 }
-function eventItem(e){ return {uid:e.id, title:e.title, start:e.start, end:e.end, alert:e.alert==null?15:e.alert, desc:'Added by Jarvis', loc:e.loc, busy:true}; }
+function eventItem(e){ return {uid:e.id, title:e.title, start:e.start, end:e.end, alert:e.alert==null?15:e.alert, desc:'Added by Atlas', loc:e.loc, busy:true}; }
 const dataURL = ics => 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
 function b64u(s){ const b = enc.encode(s); let bin = ''; for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
 /* iPhone: Safari blocks opening data: links ("Not allowed to navigate top frame to data URL") and a Home Screen app
    can't open blob: links, so neither shows the "Add to Calendar" screen. What does work is a normal https link on
-   this site that answers as text/calendar. GitHub Pages can't make files, so Jarvis's service worker (sw.js) answers
+   this site that answers as text/calendar. GitHub Pages can't make files, so Atlas's service worker (sw.js) answers
    ics/<name>.ics?d=<the file, base64url> on the phone itself. We check that it does before using it. */
 const icsRoute = {ok:false, checked:false};
 function probeRoute(){
@@ -127,11 +127,11 @@ function probeRoute(){
   } catch(e){}
 }
 try { probeRoute(); navigator.serviceWorker && navigator.serviceWorker.addEventListener('controllerchange', probeRoute); } catch(e){}
-const routeURL = (ics, name) => 'ics/' + (name || 'jarvis-reminder.ics') + '?d=' + b64u(ics);
+const routeURL = (ics, name) => 'ics/' + (name || 'atlas-reminder.ics') + '?d=' + b64u(ics);
 let blobURLs = [];
 /** how the Add to Calendar button opens the file: {href, dl} for a link, or {share:true} for the share menu */
 function icsHref(ics, name){
-  name = name || 'jarvis-reminder.ics';
+  name = name || 'atlas-reminder.ics';
   if (isIOS){
     if (icsRoute.ok) return {href:routeURL(ics, name), dl:'', how:'route'};
     if (navigator.canShare){ try { if (navigator.canShare({files:[new File([ics], name, {type:'text/calendar'})]})) return {share:true, how:'share'}; } catch(e){} }
@@ -144,8 +144,8 @@ function freeBlobs(){ const old = blobURLs; blobURLs = []; setTimeout(()=>old.fo
 /** fallback: the share sheet (Save to Files / Mail / Calendar when offered) */
 async function shareICS(ics, name){
   try {
-    const file = new File([ics], name || 'jarvis-reminder.ics', {type:'text/calendar'});
-    if (navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:'Jarvis reminder'}); return true; }
+    const file = new File([ics], name || 'atlas-reminder.ics', {type:'text/calendar'});
+    if (navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:'Atlas reminder'}); return true; }
   } catch(e){ if (e && e.name === 'AbortError') return false; } // closed the menu without choosing: not added
   // last resort: open the file directly
   try {
@@ -165,12 +165,12 @@ async function shareICS(ics, name){
 function alarmText(ms){ const d = new Date(ms); return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}:00`; }
 function backURL(extra){ return appURL() + '#jarvis=' + extra; }
 function alarmLink(r){
-  const name = encodeURIComponent(st.alarmName || 'Jarvis Alarm'), text = encodeURIComponent(alarmText(r.at));
-  // In Safari we can come back to Jarvis when the Shortcut finishes. A home-screen app would be sent to Safari instead, so skip it there.
+  const name = encodeURIComponent(st.alarmName || 'Atlas Alarm'), text = encodeURIComponent(alarmText(r.at));
+  // In Safari we can come back to Atlas when the Shortcut finishes. A home-screen app would be sent to Safari instead, so skip it there.
   if (!standalone) return `shortcuts://x-callback-url/run-shortcut?name=${name}&input=text&text=${text}&x-success=${encodeURIComponent(backURL('alarm-ok&r='+r.id))}`;
   return `shortcuts://run-shortcut?name=${name}&input=text&text=${text}`;
 }
-const syncLink = () => `shortcuts://run-shortcut?name=${encodeURIComponent(st.syncName || 'Jarvis')}`;
+const syncLink = () => `shortcuts://run-shortcut?name=${encodeURIComponent(st.syncName || 'Atlas')}`;
 const alarmOK = r => r && r.at > Date.now() - MIN && r.at - Date.now() < 24*HOUR; // Clock alarms are a time of day: only within the next 24 hours
 
 /* =========================================================
@@ -272,7 +272,7 @@ let syncMsg = '';
 function applySync(payload){
   const res = parseCalPayload(payload);
   st.events = res.events; st.syncedAt = Date.now(); st.syncCount = (st.syncCount||0) + 1;
-  // events Jarvis added that now show up in the real calendar are no longer needed locally
+  // events Atlas added that now show up in the real calendar are no longer needed locally
   st.local = st.local.filter(l => l.end > Date.now() - DAY && !res.events.some(e => Math.abs(e.start - l.start) < MIN && e.title.toLowerCase().includes(l.title.toLowerCase().slice(0,20))));
   J.save();
   const n = upcomingEvents().length;
@@ -294,13 +294,13 @@ readHash(false);
 window.addEventListener('hashchange', ()=>readHash(true));
 
 /* =========================================================
-   Events helpers (synced + added by Jarvis)
+   Events helpers (synced + added by Atlas)
    ========================================================= */
 function allEvents(){ return st.events.concat(st.local.map(l=>Object.assign({mine:true}, l))).sort((a,b)=>a.start-b.start || (b.allDay - a.allDay)); }
 function eventsBetween(from, to){ return allEvents().filter(e => e.start < to && e.end > from); }
 function upcomingEvents(){ const now = Date.now(); return allEvents().filter(e => e.end > now); }
 function nextTimed(){ const now = Date.now(); return allEvents().find(e => !e.allDay && e.end > now) || null; }
-/** reminders in [from, to): a daily, weekly or monthly one also counts on the days it repeats (even if Jarvis was closed when it last rang) */
+/** reminders in [from, to): a daily, weekly or monthly one also counts on the days it repeats (even if Atlas was closed when it last rang) */
 function remindersBetween(from, to){
   const out = [];
   (J.db.reminders||[]).forEach(r => {
@@ -423,12 +423,12 @@ function showAlarm(r){
   startSound(ring.active.kind);
   paintOverlay();
   clearInterval(ring.clock); ring.clock = setInterval(()=>{ const t = ovEl && ovEl.querySelector('.cal-al-time'); if (t && ring.active) t.textContent = tfmt(Date.now()); }, 5000);
-  // pop-up too, for when the screen is on another app (Android) or the phone is locked with Jarvis open
+  // pop-up too, for when the screen is on another app (Android) or the phone is locked with Atlas open
   try {
     if (document.hidden && 'Notification' in window && Notification.permission === 'granted'){
       const body = r.text;
-      if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.ready.then(reg=>reg.showNotification('Jarvis', {body, icon:'icon-192.png', tag:'jarvis-'+r.id, requireInteraction:true})).catch(()=>{});
-      else new Notification('Jarvis', {body});
+      if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.ready.then(reg=>reg.showNotification('Atlas', {body, icon:'icon-192.png', tag:'jarvis-'+r.id, requireInteraction:true})).catch(()=>{});
+      else new Notification('Atlas', {body});
     }
   } catch(e){}
 }
@@ -467,13 +467,13 @@ document.addEventListener('visibilitychange', ()=>{ if (!document.hidden){ check
 window.addEventListener('jarvis:reminder-due', e=>{
   try {
     const r = e.detail; if (!r || !st.ringInApp) return;
-    if (Date.now() - r.at > 15*MIN) return; // missed while Jarvis was closed: the normal quiet notice is enough
+    if (Date.now() - r.at > 15*MIN) return; // missed while Atlas was closed: the normal quiet notice is enough
     e.preventDefault(); // we take over: full-screen alarm with sound
     showAlarm(r);
   } catch(err){ console.error('calendar alarm', err); }
 });
 
-/* Nightstand mode: keeps the screen on so Jarvis itself can ring */
+/* Nightstand mode: keeps the screen on so Atlas itself can ring */
 const night = {on:false, lock:null, timer:null, keep:null, lockFailed:false};
 /* Screen Wake Lock: Safari 16.4+, and in Home Screen apps only from iOS 18.4. If it fails we say so (turn off Auto-Lock). */
 async function keepAwake(){
@@ -505,7 +505,7 @@ function nightstand(on){
       <div class="cal-ns-time">${esc(d.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}).replace(/\s?[AP]M/i,''))}<small>${d.getHours()<12?'AM':'PM'}</small></div>
       <div class="cal-ns-date">${esc(d.toLocaleDateString([], {weekday:'long', month:'long', day:'numeric'}))}</div>
       <div class="cal-ns-next">${nx ? `${nx.kind==='alarm'?'⏰':'🔔'} ${esc(nx.text)} · ${esc(J.whenText(nx.at))}` : 'No alarms set'}</div>
-      <p>Jarvis will ring here. Keep the phone plugged in, the volume up, and this screen open. Don't lock the phone: when the screen turns off, Jarvis can't ring.${night.lock ? '' : ' Turn off Auto-Lock first: <b>Settings → Display &amp; Brightness → Auto-Lock → Never</b>.'}</p>
+      <p>Atlas will ring here. Keep the phone plugged in, the volume up, and this screen open. Don't lock the phone: when the screen turns off, Atlas can't ring.${night.lock ? '' : ' Turn off Auto-Lock first: <b>Settings → Display &amp; Brightness → Auto-Lock → Never</b>.'}</p>
       <button class="cal-ns-exit" data-cal-night-exit>Exit nightstand</button></div>`;
   };
   paint(); night.timer = setInterval(paint, 15000);
@@ -516,7 +516,7 @@ function testSound(){
   unlock();
   const ok = startSound('alarm');
   setTimeout(stopSound, 2600);
-  J.toast(ok || (actx && actx.state === 'running') ? '🔊 That is the Jarvis alarm' : '🔇 Sound is blocked. Tap once more.');
+  J.toast(ok || (actx && actx.state === 'running') ? '🔊 That is the Atlas alarm' : '🔇 Sound is blocked. Tap once more.');
 }
 
 /* =========================================================
@@ -549,7 +549,7 @@ function sheetHTML(o){
     else if (st.alarmReady && !alarmOK(r)) alarmBtn = `<div class="cal-note">iPhone alarms can only be set for the next 24 hours. Use the calendar alert for this one.</div>`;
     else if (isWake(r)) alarmBtn = `<button class="cal-big cal-big-ghost" data-cal-go-setup="alarm">${gi('alarm')}<span><b>Set up iPhone alarms</b><small>One time, about 2 minutes · rings even on silent</small></span></button>`;
   }
-  const fname = o.type === 'event' ? 'jarvis-event.ics' : 'jarvis-reminder.ics';
+  const fname = o.type === 'event' ? 'atlas-event.ics' : 'atlas-reminder.ics';
   const h = icsHref(ics, fname);
   const calSub = o.type === 'event' ? 'With an alert 15 minutes before' : 'Calendar alert at that time · no setup';
   const calBtn = h.share
@@ -561,7 +561,7 @@ function sheetHTML(o){
   return `<div class="cal-sh-head"><div class="cal-sh-ic">${icon}</div><div class="cal-sh-t"><h4>${title}</h4><div class="cal-sh-sub">${sub}</div></div></div>
     <div class="cal-sh-btns">${primary}</div>
     ${h.share ? '' : `<button class="cal-link" data-cal-share>Calendar didn't open? Share the file instead</button>`}
-    <p class="cal-sh-honest">iPhone asks for one tap, so Jarvis can't do this silently. Your choice goes first next time.${o.type === 'event' ? '' : ' If Jarvis is open at that time, it will ring here too.'}</p>
+    <p class="cal-sh-honest">iPhone asks for one tap, so Atlas can't do this silently. Your choice goes first next time.${o.type === 'event' ? '' : ' If Atlas is open at that time, it will ring here too.'}</p>
     <div class="cal-sh-foot"><button class="btn ghost" data-cal-close>Not now</button><button class="cal-link" data-cal-go-setup="1">How this works</button></div>`;
 }
 function openSheet(o){
@@ -575,7 +575,7 @@ function closeSheet(){ if (sheetEl){ sheetEl.classList.remove('open'); } if (!(r
 function onSheetClick(e){
   if (e.target.closest('[data-cal-close]')){ closeSheet(); return; }
   const g = e.target.closest('[data-cal-go-setup]'); if (g){ closeSheet(); st.tab = 'connect'; J.save(); J.go('calendar'); try { document.getElementById('sheet').classList.remove('open'); document.getElementById('sheetBg').classList.remove('open'); } catch(_){} setTimeout(()=>{ const x = document.getElementById(g.dataset.calGoSetup === 'alarm' ? 'cal-step-alarm' : 'cal-step-cal'); x && x.scrollIntoView({behavior:'smooth', block:'start'}); }, 120); return; }
-  if (e.target.closest('[data-cal-share]')){ const o = sheetFor; if (o){ st.pref = 'calendar'; shareICS(o.ics, o.type === 'event' ? 'jarvis-event.ics' : 'jarvis-reminder.ics').then(ok=>{ if (ok){ markDone(o, 'calendar'); setTimeout(closeSheet, 350); } }); } return; }
+  if (e.target.closest('[data-cal-share]')){ const o = sheetFor; if (o){ st.pref = 'calendar'; shareICS(o.ics, o.type === 'event' ? 'atlas-event.ics' : 'atlas-reminder.ics').then(ok=>{ if (ok){ markDone(o, 'calendar'); setTimeout(closeSheet, 350); } }); } return; }
   const p = e.target.closest('[data-cal-pick]');
   if (p){ const o = sheetFor; st.pref = p.dataset.calPick; markDone(o, p.dataset.calPick); J.save(); setTimeout(closeSheet, 350); /* the link itself opens Calendar / Shortcuts */ }
 }
@@ -695,10 +695,10 @@ function alarmIntent(said, t){
   const text = isTimer ? (label ? cap(label) : 'Timer') : wake ? (label ? `Wake up ${lead || 'for'} ${label}` : 'Wake up') : (label ? cap(label) : 'Alarm');
   const r = J.addReminder({text, at:p.at, repeat:p.repeat, kind:'alarm'});
   try { J.go('reminders'); } catch(e){}
-  if (isTimer && p.relative) return `Timer set: ${untilSay(p.at).replace(/^in /,'')}, until ${tsay(p.at)}. Keep Jarvis open and I'll ring. Tap Add to Calendar so your iPhone rings too.`;
+  if (isTimer && p.relative) return `Timer set: ${untilSay(p.at).replace(/^in /,'')}, until ${tsay(p.at)}. Keep Atlas open and I'll ring. Tap Add to Calendar so your iPhone rings too.`;
   const when = p.relative ? `${tsay(p.at)}, ${untilSay(p.at)}` : `${tsay(p.at)} ${daySay(p.at)}${p.repeat !== 'none' ? ', every ' + (p.repeat === 'daily' ? 'day' : 'week') : ''}`;
   const ready = st.alarmReady && alarmOK(r);
-  return `${isTimer ? 'Timer' : 'Alarm'} set for ${when}. ` + (ready ? 'Tap Set iPhone alarm so it rings even if Jarvis is closed.' : 'Tap Add to Calendar so your iPhone rings even when Jarvis is closed.');
+  return `${isTimer ? 'Timer' : 'Alarm'} set for ${when}. ` + (ready ? 'Tap Set iPhone alarm so it rings even if Atlas is closed.' : 'Tap Add to Calendar so your iPhone rings even when Atlas is closed.');
 }
 
 function alarmMgmt(t){
@@ -707,14 +707,14 @@ function alarmMgmt(t){
     && /\b(?:didn'?t|did not|doesn'?t|does not|don'?t|do not|won'?t|will not|never|isn'?t|wasn'?t|no)\b.*\b(?:ring|rang|go off|went off|work|worked|working|sound|beep|alert|wake|woke)\b|\bno (?:sound|alarm)\b/.test(t)
     && t.split(' ').length <= 14 && !/^(?:remind|note|take a note|make a note|set|wake|add|save|write|remember|cancel|delete|turn|stop)\b/.test(t)){
     st.tab = 'connect'; J.save(); J.go('calendar');
-    return "Sorry about that. A web app can only ring while it's open on screen. So when you set a reminder, tap Add to Calendar and your iPhone's Calendar will ring for it. For wake-up alarms, set up the Jarvis Alarm shortcut once, and I'll put a real alarm in your Clock app. The steps are on screen now.";
+    return "Sorry about that. A web app can only ring while it's open on screen. So when you set a reminder, tap Add to Calendar and your iPhone's Calendar will ring for it. For wake-up alarms, set up the Atlas Alarm shortcut once, and I'll put a real alarm in your Clock app. The steps are on screen now.";
   }
   if (/^(?:what|which) alarms? (?:do i have|are set|have i got)|^(?:what time is|when is) my (?:next )?alarm|^(?:do i have|is there|have i set) an? alarm|^(?:show|list|read)(?: me)? my alarms?$|^my alarms$/.test(t)){
     const list = (J.db.reminders||[]).filter(r=>r.kind==='alarm' && !r.done && r.at > Date.now()).sort((a,b)=>a.at-b.at);
     st.tab = 'alarms'; J.save(); J.go('calendar');
     // alarms in the iPhone Clock app, if the Action Button shortcut sends them (features/health.js)
     let clock = null; try { clock = J.health && J.health.store.alarms ? J.health.alarmAnswer() : null; } catch(e){}
-    if (!list.length) return clock ? 'You have no alarms set in Jarvis. ' + clock : 'You have no alarms set. Say: wake me up at 6:30.';
+    if (!list.length) return clock ? 'You have no alarms set in Atlas. ' + clock : 'You have no alarms set. Say: wake me up at 6:30.';
     return (list.length === 1 ? `Your alarm is set for ${tsay(list[0].at)} ${daySay(list[0].at)}: ${list[0].text}.` : `You have ${list.length} alarms. Next: ${tsay(list[0].at)} ${daySay(list[0].at)}, ${list[0].text}.`) + (clock ? ' ' + clock : '');
   }
   // "stop the timer", "cancel my timer": the one ringing, else the next timer
@@ -729,7 +729,7 @@ function alarmMgmt(t){
   if (/^(?:cancel|delete|remove|turn off|stop|clear|disable)(?: my| the| all| all my)? (?:next |last )?alarms?$/.test(t)){
     const all = /\ball\b/.test(t);
     const list = (J.db.reminders||[]).filter(r=>r.kind==='alarm' && !r.done && r.at > Date.now()).sort((a,b)=>a.at-b.at);
-    if (!list.length) return 'You have no alarms set in Jarvis.';
+    if (!list.length) return 'You have no alarms set in Atlas.';
     const gone = all ? list : [list[0]];
     J.db.reminders = J.db.reminders.filter(r=>!gone.includes(r)); st.snoozes = st.snoozes.filter(s=>!gone.some(g=>g.id===s.rid)); J.save(); J.renderAll();
     const onPhone = gone.some(g=>st.alarmed[g.id] || st.added[g.id]);
@@ -778,7 +778,7 @@ function periodOf(t){
 }
 function evSay(e){ return e.allDay ? `${e.title}, all day` : `${e.title} at ${tsay(e.start)}`; }
 function listSay(arr, max){ max = max || 5; const a = arr.slice(0, max); let s = a.length <= 1 ? a.join('') : a.slice(0,-1).join(', ') + ' and ' + a[a.length-1]; if (arr.length > max) s += `, plus ${arr.length - max} more`; return s; }
-/** a reminder's words as Jarvis says them back: "Call my mom" -> "call your mom" */
+/** a reminder's words as Atlas says them back: "Call my mom" -> "call your mom" */
 function spokenText(x){ x = String(x||''); x = /^[A-Z][a-z]/.test(x) ? x.charAt(0).toLowerCase() + x.slice(1) : x; return J.youify ? J.youify(x) : x; }
 function scheduleAnswer(p){
   const now = Date.now(), from = Math.max(p.from, p.week ? now : p.from);
@@ -807,7 +807,7 @@ function calendarQuestions(t){
   let m;
   if (/^(?:open|show|show me|go to|take me to|see)(?: my| the)? (?:iphone )?calendar(?: app| page| screen)?$|^(?:my )?calendar$|^(?:open|show)(?: my)? agenda$/.test(t)){ st.tab = 'agenda'; J.save(); J.go('calendar'); return st.syncedAt ? 'Here is your calendar.' : "Here's your calendar. It's not connected to your iPhone yet. The Connect tab shows how."; }
   if (/^(?:sync|refresh|update|reload)(?: my| the)? (?:iphone )?calendar(?: now)?$/.test(t)){ st.tab = 'agenda'; J.save(); J.go('calendar'); return 'Tap Sync now to bring in your iPhone calendar.'; }
-  if (/^(?:connect|link|set up|setup)(?: my| the)? (?:iphone|calendar|alarms?|clock|shortcuts?)\b|^(?:how do i |how can i )?(?:make|get)(?: my)? reminders? (?:to )?(?:ring|make (?:a )?sound|alarm)/.test(t)){ st.tab = 'connect'; J.save(); J.go('calendar'); return 'Here is how to connect Jarvis to your iPhone calendar and alarms. Each step has a copy button.'; }
+  if (/^(?:connect|link|set up|setup)(?: my| the)? (?:iphone|calendar|alarms?|clock|shortcuts?)\b|^(?:how do i |how can i )?(?:make|get)(?: my)? reminders? (?:to )?(?:ring|make (?:a )?sound|alarm)/.test(t)){ st.tab = 'connect'; J.save(); J.go('calendar'); return 'Here is how to connect Atlas to your iPhone calendar and alarms. Each step has a copy button.'; }
   // next event
   if (/^(?:when(?:'s| is)|what(?:'s| is)) (?:my )?next (?:meeting|event|appointment|thing on my calendar|calendar event)\b|^(?:what(?:'s| is) next on my calendar|do i have a meeting (?:soon|coming up|next))$/.test(t)){
     if (!st.syncedAt && !st.local.length) { st.tab = 'connect'; J.save(); J.go('calendar'); return "Your iPhone calendar isn't connected yet. The Connect tab shows how to link it in about two minutes."; }
@@ -999,7 +999,7 @@ function agendaHTML(){
   // not connected yet: one clear call to action (the big card), not a status bar and a card saying the same thing
   let h = !st.syncedAt && !st.local.length ? '' : syncBar();
   if (!st.syncedAt && !st.local.length){
-    h += `<div class="card cal-hero-empty"><div class="big">${gi('cal')}</div><h3>See your iPhone calendar here</h3><p>Updates each time you open Jarvis with the Action Button. Then ask “What's on my schedule?”</p><button class="cal-btn" data-cal-tab="connect">Show me how</button></div>`;
+    h += `<div class="card cal-hero-empty"><div class="big">${gi('cal')}</div><h3>See your iPhone calendar here</h3><p>Updates each time you open Atlas with the Action Button. Then ask “What's on my schedule?”</p><button class="cal-btn" data-cal-tab="connect">Show me how</button></div>`;
   } else {
     const nx = nextTimed();
     if (nx){
@@ -1030,7 +1030,7 @@ function alarmsHTML(){
   h += `</div>`;
   h += list.map(r=>{
     const ok = onPhone(r);
-    return `<div class="cal-ev rem"><div class="tm">${esc(tfmt(r.at))}<small>${esc(dayLabel(r.at).split(',')[0].replace(/^(\w{3})\w*day$/,'$1'))}</small></div><div class="bar"></div><div class="bd"><b>${esc(r.text)}</b><small>${ok ? (st.alarmed[r.id] ? '✓ iPhone alarm set' : '✓ Added to iPhone calendar') : 'Only rings while Jarvis is open'}${r.repeat && r.repeat!=='none' ? ' · repeats ' + esc(r.repeat) : ''}</small>
+    return `<div class="cal-ev rem"><div class="tm">${esc(tfmt(r.at))}<small>${esc(dayLabel(r.at).split(',')[0].replace(/^(\w{3})\w*day$/,'$1'))}</small></div><div class="bar"></div><div class="bd"><b>${esc(r.text)}</b><small>${ok ? (st.alarmed[r.id] ? '✓ iPhone alarm set' : '✓ Added to iPhone calendar') : 'Only rings while Atlas is open'}${r.repeat && r.repeat!=='none' ? ' · repeats ' + esc(r.repeat) : ''}</small>
       <div class="cal-acts"><button class="cal-btn sm${ok?' ghost':''}" data-cal-ring="${esc(r.id)}">${ok ? 'Add again' : gi('bell') + 'Make it ring'}</button></div></div></div>`;
   }).join('');
   // alarms in the iPhone Clock app, from the Action Button shortcut (features/health.js)
@@ -1038,12 +1038,12 @@ function alarmsHTML(){
     h += `<div class="section-h"><h3>In your iPhone Clock</h3><span style="color:var(--muted);font-size:var(--fs-xs)">synced ${esc(sinceText(ca.at))}</span></div>` + (cl.length ? cl.map(a=>{ const d = new Date(); d.setHours(a.h, a.m, 0, 0);
       return `<div class="cal-ev rem"><div class="tm">${esc(tfmt(d.getTime()))}<small>${a.on == null ? 'Clock' : a.on ? 'On' : 'Off'}</small></div><div class="bar"></div><div class="bd"><b>${esc(a.label || 'Alarm')}</b><small>${a.on === false ? 'Switched off in the Clock app' : 'Rings from your iPhone Clock app'}</small></div></div>`; }).join('') : `<div class="empty" style="padding:16px">No alarms in your Clock app at the last sync.</div>`); } } catch(e){}
   const perm = ('Notification' in window) ? Notification.permission : 'unsupported';
-  h += `<div class="section-h"><h3>While Jarvis is open</h3></div>
+  h += `<div class="section-h"><h3>While Atlas is open</h3></div>
   <div class="set-group">
-    <div class="set-row"><div class="set-ic" style="background:#ff3b30">${gi('alarm')}</div><div class="lbl"><b>Ring inside Jarvis</b><small>Full-screen alarm with sound when it's open</small></div><label class="switch"><input type="checkbox" data-cal-set="ringInApp" ${st.ringInApp?'checked':''}><span></span></label></div>
+    <div class="set-row"><div class="set-ic" style="background:#ff3b30">${gi('alarm')}</div><div class="lbl"><b>Ring inside Atlas</b><small>Full-screen alarm with sound when it's open</small></div><label class="switch"><input type="checkbox" data-cal-set="ringInApp" ${st.ringInApp?'checked':''}><span></span></label></div>
     <div class="set-row"><div class="set-ic" style="background:#5e5ce6">${gi('play')}</div><div class="lbl"><b>Test the alarm sound</b><small>Turn your volume up</small></div><button class="cal-btn sm ghost" data-cal-test="sound">Play</button></div>
-    <div class="set-row"><div class="set-ic" style="background:#3a3a8c">${gi('moon')}</div><div class="lbl"><b>Nightstand mode</b><small>Keeps the screen on so Jarvis can wake you</small></div><button class="cal-btn sm ghost" data-cal-night>Start</button></div>
-    ${perm === 'default' ? `<div class="set-row"><div class="set-ic" style="background:#ff9500">${gi('bell')}</div><div class="lbl"><b>Pop-up alerts</b><small>${isIOS && !standalone ? 'Works after you add Jarvis to your Home Screen' : 'Shows a banner while Jarvis is open'}</small></div><button class="cal-btn sm ghost" data-cal-notif>Allow</button></div>` : ''}
+    <div class="set-row"><div class="set-ic" style="background:#3a3a8c">${gi('moon')}</div><div class="lbl"><b>Nightstand mode</b><small>Keeps the screen on so Atlas can wake you</small></div><button class="cal-btn sm ghost" data-cal-night>Start</button></div>
+    ${perm === 'default' ? `<div class="set-row"><div class="set-ic" style="background:#ff9500">${gi('bell')}</div><div class="lbl"><b>Pop-up alerts</b><small>${isIOS && !standalone ? 'Works after you add Atlas to your Home Screen' : 'Shows a banner while Atlas is open'}</small></div><button class="cal-btn sm ghost" data-cal-notif>Allow</button></div>` : ''}
   </div>`;
   return h;
 }
@@ -1074,12 +1074,12 @@ J.css(`
 function syncRecipeHTML(){
   const syncPrefix = appURL() + '#sync=';
   const H = J.health, last = H && H.lastSync, got = (last && last.got) || {};
-  const names = ['Jarvis', 'Open Jarvis', 'Jarvis 2.0'];
+  const names = ['Atlas', 'Open Atlas'];
   if (!names.includes(st.syncName)) names.push(st.syncName);
   const bi = (name, color) => { const svg = (H && H.icons && H.icons[name]) || (J.icons && J.icons[name]) || ''; return `<span class="e" style="background:${color}">${svg}</span>`; };
   const tag = k => got[k] && got[k].ok ? '<span class="tg ok">✓ Arrived</span>' : '';
   const hdr = (k, extra) => copyRow(`[${k}]\n`, `[${k}] ↵`) + (extra || '');
-  const addVar = n => stepHTML(n, 'Search and add <b>Add to Variable</b>. Tap <b>Variable Name</b>, type <code>Jarvis</code>, and tap <b>Done</b>. It should read <b>Add Text to Jarvis</b>.' + copyRow('Jarvis'));
+  const addVar = n => stepHTML(n, 'Search and add <b>Add to Variable</b>. Tap <b>Variable Name</b>, type <code>Atlas</code>, and tap <b>Done</b>. It should read <b>Add Text to Atlas</b>.' + copyRow('Atlas'));
   const textHdr = (n, k, bubble) => stepHTML(n, `Search and add <b>Text</b> under it. In the box, paste this (it ends with a new line), then tap <b>${bubble}</b> in the bar above the keyboard:` + hdr(k));
   const iso = n => stepHTML(n, 'Tap the <b>Start Date</b> bubble: set <b>Date Format</b> to <b>ISO 8601</b> and turn on <b>Include ISO 8601 Time</b>. Do the same for <b>End Date</b>.');
   const healthBlock = (id, emoji, title, k, type, filter, extra, optional) => `<details class="cal-blk" id="${id}"><summary>${bi(...emoji)}${title}${tag(k) || `<span class="tg${optional ? ' opt' : ''}">${optional ? 'Optional' : '3 actions'}</span>`}</summary><div class="in">
@@ -1088,11 +1088,11 @@ function syncRecipeHTML(){
       ${textHdr(extra ? 3 : 2, k, 'Health Samples')}
       ${addVar(extra ? 4 : 3)}</div></details>`;
   let h = `<div class="card cal-part" id="cal-step-cal"><div class="cal-part-h"><div class="ic" style="background:rgba(244,63,94,.15);color:#f43f5e">${hi('sync')}</div><div><b>3 · Connect your iPhone</b><small>Calendar, Health and alarms · one time · 5 to 10 minutes</small></div></div>
-    <p>You add a few small blocks to the shortcut your <b>Action Button</b> runs. Each block collects one thing (your calendar, steps, sleep…) and adds it to a list called <b>Jarvis</b>. The last block opens Jarvis with that list. Do the blocks you want and skip the others.</p>
-    <p><b>Did the calendar steps before?</b> They keep working as they are. To add Health, do the blocks below and swap your last two actions for the <b>Send to Jarvis</b> block.</p>
+    <p>You add a few small blocks to the shortcut your <b>Action Button</b> runs. Each block collects one thing (your calendar, steps, sleep…) and adds it to a list called <b>Atlas</b>. The last block opens Atlas with that list. Do the blocks you want and skip the others.</p>
+    <p><b>Did the calendar steps before?</b> They keep working as they are. To add Health, do the blocks below and swap your last two actions for the <b>Send to Atlas</b> block.</p>
     <details class="cal-blk" open><summary>${bi('gear','#8e8e93')}Start: open your shortcut</summary><div class="in">
       ${stepHTML(1, 'Open the <b>Shortcuts</b> app. Find the shortcut your Action Button runs (iPhone <b>Settings → Action Button</b> shows its name) and tap its tile to open it for editing (on older iPhones, tap <b>•••</b> on the tile). Don\'t tap the small ▶ play button: that runs it.')}
-      ${stepHTML(2, 'No shortcut yet? On the <b>Shortcuts</b> tab tap <b>+</b>, tap the name at the top, choose <b>Rename</b>, paste <code>Jarvis</code>. Then in <b>Settings → Action Button</b>, swipe to <b>Shortcut</b> and pick it.' + copyRow('Jarvis'))}
+      ${stepHTML(2, 'No shortcut yet? On the <b>Shortcuts</b> tab tap <b>+</b>, tap the name at the top, choose <b>Rename</b>, paste <code>Atlas</code>. Then in <b>Settings → Action Button</b>, swipe to <b>Shortcut</b> and pick it.' + copyRow('Atlas'))}
       ${stepHTML(3, 'Add every block below <b>in order, from top to bottom</b>. New actions go to the bottom on their own: tap <b>Search Actions</b> (the bar at the bottom), paste the name, tap the action.')}
       <div class="set-row" style="padding:12px 0 6px;border:0;flex-wrap:wrap"><div class="lbl" style="min-width:100%"><b>Your shortcut's name</b><small>So the “Sync now” and “Test it” buttons can run it. Tap the one that matches, or type it.</small>
         <div class="cal-chips">${names.map(n=>`<button class="${n===st.syncName?'on':''}" data-cal-name="${esc(n)}">${esc(n)}</button>`).join('')}</div>
@@ -1131,12 +1131,12 @@ function syncRecipeHTML(){
       ${stepHTML(3, 'If tapping the <b>Time</b> bubble shows <b>Date Format</b>, set it to <b>None</b> and <b>Time Format</b> to <b>Short</b>.')}
       ${stepHTML(4, 'Under <b>End Repeat</b>: <b>Combine Text</b> with <b>New Lines</b>, then <b>Text</b> with this and the <b>Combined Text</b> bubble:' + hdr('alarms'))}
       ${addVar(5)}</div></details>
-    <details class="cal-blk" id="cal-blk-send" open><summary>${bi('sync','#0a84ff')}Send to Jarvis · last block<span class="tg">Required</span></summary><div class="in">
-      ${stepHTML(1, 'At the very bottom, add <b>Combine Text</b>. It should say <b>Combine Jarvis with New Lines</b>. If the first blue word is not <b>Jarvis</b>, tap it and pick <b>Jarvis</b>; tap <b>Spaces</b> and choose <b>New Lines</b>.' + copyRow('Combine Text'))}
+    <details class="cal-blk" id="cal-blk-send" open><summary>${bi('sync','#0a84ff')}Send to Atlas · last block<span class="tg">Required</span></summary><div class="in">
+      ${stepHTML(1, 'At the very bottom, add <b>Combine Text</b>. It should say <b>Combine Atlas with New Lines</b>. If the first blue word is not <b>Atlas</b>, tap it and pick <b>Atlas</b>; tap <b>Spaces</b> and choose <b>New Lines</b>.' + copyRow('Combine Text'))}
       ${stepHTML(2, 'Add <b>URL Encode</b>. It should say <b>Encode Combined Text</b>.' + copyRow('URL Encode'))}
       ${stepHTML(3, 'Add <b>Open URLs</b> (or use the one you have, dragged to the very bottom). Tap its link, delete it, paste this, then tap <b>URL Encoded Text</b> in the bar above the keyboard:' + copyRow(syncPrefix))}
       ${stepHTML(4, 'If an older <b>URL Encode</b> or <b>Open URLs</b> with <code>#cal=</code> is still there, delete it: touch and hold it, then <b>Delete</b>.')}
-      ${stepHTML(5, 'Tap <b>Done</b>, then press your Action Button. The first time, iPhone asks to read your Calendar, Health and Clock: tap <b>Allow</b>, and in the Health screen tap <b>Turn On All</b>. Jarvis opens and tells you what arrived.')}
+      ${stepHTML(5, 'Tap <b>Done</b>, then press your Action Button. The first time, iPhone asks to read your Calendar, Health and Clock: tap <b>Allow</b>, and in the Health screen tap <b>Turn On All</b>. Atlas opens and tells you what arrived.')}
     </div></details>
     <div class="cal-acts"><a class="cal-btn" href="${esc(syncLink())}">Test it: run my shortcut</a><span style="color:var(--muted);font-size:var(--fs-xs);align-self:center">${st.syncedAt || (H && H.syncedAt) ? 'Last synced ' + esc(sinceText(Math.max(st.syncedAt || 0, (H && H.syncedAt) || 0))) : 'Not synced yet'}</span></div>`;
   // what arrived last time
@@ -1146,51 +1146,51 @@ function syncRecipeHTML(){
     h += `<div class="section-h" style="margin-top:16px"><h3>What arrived last time</h3><span style="color:var(--muted);font-size:var(--fs-xs)">${esc(sinceText(last.at))}${last.size ? ` · ${(last.size/1024).toFixed(1)} KB` : ''}</span></div><div class="cal-diag">` +
       rows.map(([k, e, l, f]) => { const g = got[k]; return `<div><i class="${g ? (g.ok ? 'ok' : 'bad') : ''}">${g ? (g.ok ? gi('check') : gi('info')) : '·'}</i><b><span class="cal-di">${hi(e)}</span>${l}</b><span>${g ? (g.ok ? esc(f(g)) : esc(why(g))) : 'not sent'}</span></div>`; }).join('') + `</div>`;
     if (last.size > 8000) h += `<p style="margin-top:8px">That link is long. If syncing gets slow, change the calendar filter from 7 days to 3.</p>`;
-    if (last.empty) h += `<p style="margin-top:8px">Jarvis opened, but nothing came with it. Check that <b>Open URLs</b> ends with the <b>URL Encoded Text</b> bubble.</p>`;
+    if (last.empty) h += `<p style="margin-top:8px">Atlas opened, but nothing came with it. Check that <b>Open URLs</b> ends with the <b>URL Encoded Text</b> bubble.</p>`;
   }
   h += `</div>`;
   // automatic: when the shortcut runs by itself
   h += `<div class="card cal-part" id="cal-step-auto"><div class="cal-part-h"><div class="ic" style="background:rgba(34,197,94,.15);color:#16a34a">${gi('bolt')}</div><div><b>4 · Make it automatic</b><small>Optional · one minute</small></div></div>
-    <p>iPhone can run your shortcut for you, so Jarvis is up to date without pressing anything.</p>
+    <p>iPhone can run your shortcut for you, so Atlas is up to date without pressing anything.</p>
     ${stepHTML(1, 'In <b>Shortcuts</b>, open the <b>Automation</b> tab and tap <b>+</b> (or <b>New Automation</b>).')}
-    ${stepHTML(2, 'Pick <b>Alarm</b> → <b>Is Stopped</b> → your wake-up alarm (or <b>Any</b>). Choose <b>Run Immediately</b>, tap <b>Next</b>, and pick your shortcut. Now stopping your morning alarm opens Jarvis with last night\'s sleep and today\'s calendar.')}
+    ${stepHTML(2, 'Pick <b>Alarm</b> → <b>Is Stopped</b> → your wake-up alarm (or <b>Any</b>). Choose <b>Run Immediately</b>, tap <b>Next</b>, and pick your shortcut. Now stopping your morning alarm opens Atlas with last night\'s sleep and today\'s calendar.')}
     ${stepHTML(3, 'Want more? Add another automation with <b>Time of Day</b> (for example 1:00 PM and 7:00 PM, <b>Daily</b>, <b>Run Immediately</b>).')}
     <div class="cal-truth" style="margin-top:10px">
       <i class="ok">${gi('check')}</i><span><b>Automatic:</b> every time the shortcut runs, from the Action Button or an automation.</span>
-      <i>${gi('info')}</i><span><b>Not automatic:</b> Jarvis can't read Health, Clock or Calendar in the background. Between runs it shows the last numbers, with the time they came in.</span>
-      <i>${gi('lock')}</i><span>If your iPhone is locked, it may ask you to unlock first. Don't use <b>App → Safari</b> as the trigger: it would open Jarvis again and again.</span>
+      <i>${gi('info')}</i><span><b>Not automatic:</b> Atlas can't read Health, Clock or Calendar in the background. Between runs it shows the last numbers, with the time they came in.</span>
+      <i>${gi('lock')}</i><span>If your iPhone is locked, it may ask you to unlock first. Don't use <b>App → Safari</b> as the trigger: it would open Atlas again and again.</span>
     </div></div>`;
   return h;
 }
 function connectHTML(){
   let h = '';
-  if (isIOS && standalone) h += `<div class="card cal-part cal-where warn"><div class="cal-part-h"><div class="ic" style="color:#d97706">${gi('info')}</div><div><b>You opened Jarvis from its Home Screen icon</b><small>Read this first</small></div></div>
-    <p>On iPhone, the Home Screen icon and Safari keep <b>separate</b> copies of Jarvis. Your Action Button opens Jarvis in <b>Safari</b>, so calendar sync (step 3) arrives there, not here.</p>
-    <p><b>Simplest:</b> open Jarvis with the <b>Action Button</b> every time and don't use this icon. Reminders you set here stay here.</p></div>`;
-  else if (isIOS) h += `<div class="card cal-part cal-where"><div class="cal-part-h"><div class="ic" style="color:#16a34a">${gi('check')}</div><div><b>You're in the right place</b><small>Jarvis in Safari, opened by your Action Button</small></div></div>
-    <p>Keep opening Jarvis with the <b>Action Button</b>. A Jarvis icon on the Home Screen would keep a separate copy of your data.</p></div>`;
-  h += `<div class="card cal-part"><div class="cal-part-h"><div class="ic" style="background:rgba(34,197,94,.15);color:#16a34a">${gi('check')}</div><div><b>What rings when Jarvis is closed</b><small>Honest answers</small></div></div>
+  if (isIOS && standalone) h += `<div class="card cal-part cal-where warn"><div class="cal-part-h"><div class="ic" style="color:#d97706">${gi('info')}</div><div><b>You opened Atlas from its Home Screen icon</b><small>Read this first</small></div></div>
+    <p>On iPhone, the Home Screen icon and Safari keep <b>separate</b> copies of Atlas. Your Action Button opens Atlas in <b>Safari</b>, so calendar sync (step 3) arrives there, not here.</p>
+    <p><b>Simplest:</b> open Atlas with the <b>Action Button</b> every time and don't use this icon. Reminders you set here stay here.</p></div>`;
+  else if (isIOS) h += `<div class="card cal-part cal-where"><div class="cal-part-h"><div class="ic" style="color:#16a34a">${gi('check')}</div><div><b>You're in the right place</b><small>Atlas in Safari, opened by your Action Button</small></div></div>
+    <p>Keep opening Atlas with the <b>Action Button</b>. A Atlas icon on the Home Screen would keep a separate copy of your data.</p></div>`;
+  h += `<div class="card cal-part"><div class="cal-part-h"><div class="ic" style="background:rgba(34,197,94,.15);color:#16a34a">${gi('check')}</div><div><b>What rings when Atlas is closed</b><small>Honest answers</small></div></div>
     <div class="cal-truth" style="margin-top:10px">
       <i>${gi('cal')}</i><span><b>Calendar alert: yes.</b> Your iPhone shows it and plays the alert sound. It stays quiet if the side switch is on silent or a Focus is on.</span>
       <i>${gi('alarm')}</i><span><b>iPhone alarm: yes, even on silent.</b> A real Clock alarm. Best for waking up. Needs the shortcut below, once.</span>
-      <i>${gi('bell')}</i><span><b>Jarvis's own alarm: only while Jarvis is open</b> on screen. Use Nightstand mode at night.</span>
+      <i>${gi('bell')}</i><span><b>Atlas's own alarm: only while Atlas is open</b> on screen. Use Nightstand mode at night.</span>
     </div></div>`;
   // Part 1
   h += `<div class="card cal-part" id="cal-step-ics"><div class="cal-part-h"><div class="ic" style="background:var(--accent-soft);color:var(--accent-ink)">${gi('cal')}</div><div><b>1 · Calendar alerts</b><small>No setup needed</small></div></div>
-    <p>After every reminder, Jarvis offers <b>Add to Calendar</b>. ${isIOS && !icsRoute.ok && navigator.canShare ? 'Tap it. In the menu that opens, tap <b>Calendar</b> if you see it. If not, tap <b>Save to Files</b>, open the <b>Files</b> app, tap the file, then tap <b>Add</b>.' : 'Tap it, then tap <b>Add</b> (or <b>Add All</b>) on the iPhone screen that appears.'}</p>
+    <p>After every reminder, Atlas offers <b>Add to Calendar</b>. ${isIOS && !icsRoute.ok && navigator.canShare ? 'Tap it. In the menu that opens, tap <b>Calendar</b> if you see it. If not, tap <b>Save to Files</b>, open the <b>Files</b> app, tap the file, then tap <b>Add</b>.' : 'Tap it, then tap <b>Add</b> (or <b>Add All</b>) on the iPhone screen that appears.'}</p>
     <div class="cal-acts"><a class="cal-btn" data-cal-test="ics" href="#">Test it: alert in 2 minutes</a></div>
     <p style="margin-top:10px">No alert sound? On your iPhone open <b>Settings → Sounds & Haptics → Calendar Alerts</b> and pick a sound.</p></div>`;
   // Part 2
   h += `<div class="card cal-part" id="cal-step-alarm"><div class="cal-part-h"><div class="ic" style="background:rgba(249,115,22,.15);color:#ea580c">${gi('alarm')}</div><div><b>2 · Real iPhone alarms</b><small>Optional · one time · about 2 minutes · iOS 17 or newer</small></div></div>
-    <p>This makes a shortcut that Jarvis can ask to set a Clock alarm.</p>
+    <p>This makes a shortcut that Atlas can ask to set a Clock alarm.</p>
     ${stepHTML(1, 'Open the <b>Shortcuts</b> app. On the <b>Shortcuts</b> tab, tap <b>+</b> at the top right.')}
     ${stepHTML(2, 'Tap <b>New Shortcut</b> at the top, tap <b>Rename</b>, paste this name, and tap <b>Done</b> on the keyboard:' + copyRow(st.alarmName))}
     ${stepHTML(3, 'Tap <b>Search Actions</b> at the bottom, paste this, and tap <b>Get Dates from Input</b>:' + copyRow('Get Dates from Input'))}
     ${stepHTML(4, 'It now says <b>Get dates from Input</b>. Tap the blue word <b>Input</b> and choose <b>Shortcut Input</b>. If a line saying <b>Receive Any input from Nowhere</b> appears at the top, leave it as it is.')}
     ${stepHTML(5, 'Tap <b>Search Actions</b> again, paste this, and tap <b>Create Alarm</b> (the one with the orange Clock icon):' + copyRow('Create Alarm'))}
     ${stepHTML(6, 'In Create Alarm, tap the time (it shows something like <b>8:00 AM</b>). In the bar above the keyboard or picker, tap <b>Dates</b>. Don\'t see it? Tap <b>Select Variable</b>, then tap the blue <b>Dates</b> bubble.')}
-    ${stepHTML(7, 'Optional: change the alarm\'s name (it says <b>Alarm</b>) to <code>Jarvis</code>. Then tap <b>Done</b> at the top right.')}
-    ${stepHTML(8, 'Come back to Jarvis and tap <b>Test it</b> below. The Shortcuts app opens for a second. If iPhone asks for permission, tap <b>Allow</b> (or <b>Always Allow</b>). Then open the <b>Clock</b> app: a new alarm 2 minutes from now should be there.' + (standalone ? ' To come back, tap <b>◀ Jarvis</b> at the top left, or open Jarvis again.' : ''))}
+    ${stepHTML(7, 'Optional: change the alarm\'s name (it says <b>Alarm</b>) to <code>Atlas</code>. Then tap <b>Done</b> at the top right.')}
+    ${stepHTML(8, 'Come back to Atlas and tap <b>Test it</b> below. The Shortcuts app opens for a second. If iPhone asks for permission, tap <b>Allow</b> (or <b>Always Allow</b>). Then open the <b>Clock</b> app: a new alarm 2 minutes from now should be there.' + (standalone ? ' To come back, tap <b>◀ Atlas</b> at the top left, or open Atlas again.' : ''))}
     <div class="cal-acts"><a class="cal-btn" data-cal-test="alarm" href="${esc(alarmLink({id:'test', at:Math.ceil((Date.now()+2*MIN)/MIN)*MIN}))}">Test it: alarm in 2 minutes</a></div>
     <div class="set-row" style="padding:14px 0 2px;border:0"><div class="lbl"><b>The test alarm worked</b><small>Turn on to show “Set iPhone alarm”. Delete the test alarm in Clock.</small></div><label class="switch"><input type="checkbox" data-cal-set="alarmReady" ${st.alarmReady?'checked':''}><span></span></label></div></div>`;
   // Part 3 + 4: one shortcut brings calendar, Health and Clock alarms (see syncRecipeHTML)
@@ -1230,9 +1230,9 @@ function bind(root){
       const k = ts.dataset.calTest;
       if (k === 'sound'){ testSound(); return; }
       if (k === 'ics'){ // build a fresh 2-minute test right at tap time
-        const at = Math.ceil((Date.now() + 2*MIN)/MIN)*MIN; const ics = buildICS([{uid:'test-'+at, title:'🔔 Jarvis test alert', start:at, end:at+5*MIN, alert:0, desc:'Delete me after the test'}]);
-        const h = icsHref(ics, 'jarvis-test.ics');
-        if (h.share){ e.preventDefault(); shareICS(ics, 'jarvis-test.ics'); return; }
+        const at = Math.ceil((Date.now() + 2*MIN)/MIN)*MIN; const ics = buildICS([{uid:'test-'+at, title:'🔔 Atlas test alert', start:at, end:at+5*MIN, alert:0, desc:'Delete me after the test'}]);
+        const h = icsHref(ics, 'atlas-test.ics');
+        if (h.share){ e.preventDefault(); shareICS(ics, 'atlas-test.ics'); return; }
         ts.setAttribute('href', h.href); if (h.dl) ts.setAttribute('download', h.dl); else ts.removeAttribute('download'); return; // the link opens it
       }
       if (k === 'alarm'){ ts.setAttribute('href', alarmLink({id:'test', at:Math.ceil((Date.now()+2*MIN)/MIN)*MIN})); return; }

@@ -1,7 +1,7 @@
 /* =========================================================
-   Jarvis 2.0 · iPhone Health (and Clock alarms) through the Action Button Shortcut
+   Atlas · iPhone Health (and Clock alarms) through the Action Button Shortcut
    - A web app can't read Apple Health, Clock alarms or Calendar by itself. The free route:
-     the Shortcut that opens Jarvis gathers them first and opens
+     the Shortcut that opens Atlas gathers them first and opens
        https://…/jarvis-2/#sync=<URL-encoded text>
      Text, one block per part (every part optional; "[name]" on its own line, then its lines):
        [calendar]  Title|Start|End|Location        (same lines as the old #cal= link)
@@ -356,7 +356,7 @@ function applyPayload(raw){
 }
 function syncMessage(last){
   if (!last) return '';
-  if (last.empty) return "Jarvis opened from your Shortcut, but nothing came with it. Check the setup steps.";
+  if (last.empty) return "Atlas opened from your Shortcut, but nothing came with it. Check the setup steps.";
   const g = last.got, bits = [];
   if (g.calendar && g.calendar.ok) bits.push(`${plural(g.calendar.n, 'event')}`);
   if (g.steps && g.steps.ok) bits.push(`${N0.format(g.steps.v)} steps`);
@@ -416,7 +416,7 @@ function iphoneAlarms(){ return st.alarms && Array.isArray(st.alarms.list) ? st.
    ========================================================= */
 function notConnected(){
   openConnect();
-  return "Your iPhone Health isn't connected yet. I opened the steps: you add a few actions to your Action Button shortcut, once, and then every press brings your steps, sleep and heart rate into Jarvis.";
+  return "Your iPhone Health isn't connected yet. I opened the steps: you add a few actions to your Action Button shortcut, once, and then every press brings your steps, sleep and heart rate into Atlas.";
 }
 const syncHint = () => ' Press your Action Button to sync again.';
 function stepsAnswer(){
@@ -538,7 +538,7 @@ J.addIntent((said, t)=>{
     if (/\b(?:burn|burned|burnt|burning)\b/.test(s) && /\b(?:calories|energy|kcal|how much|how many)\b/.test(s) || /^(?:what'?s |what is |how much is |how many )?(?:my )?active (?:calories|energy)(?: today)?$/.test(s) || /^(?:what'?s |what is )?my move(?: ring)?(?: today)?$/.test(s)) return energyAnswer();
     // workouts
     if (/^(?:did i (?:work ?out|exercise|train|go to the gym|hit the gym)(?: today)?|have i (?:worked out|exercised|trained)(?: today)?|(?:what (?:are|were) )?my workouts?(?: today| this week)?|how many workouts(?: today| this week)?|what workouts? did i do(?: today)?|any workouts? today)$/.test(s)) return workoutAnswer();
-    // iPhone Clock alarms (Jarvis's own alarms are answered by the calendar feature)
+    // iPhone Clock alarms (Atlas's own alarms are answered by the calendar feature)
     if (/\b(?:iphone|phone|clock app|clock)\b/.test(s) && /\balarms?\b/.test(s) && /^(?:what|which|when|do i|is there|are there|show|list|read|my)/.test(s)){ const a = iphoneAlarmAnswer(); if (a) return a; if (!st.syncedAt) return notConnected(); openConnect('alarms'); return "Your shortcut doesn't send your Clock alarms yet. I opened the optional Alarms block of the shortcut steps."; }
     // summary
     if (/^(?:how'?s|how is|what'?s|what is|show|show me|open|give me|check|go to)?(?: me)? ?(?:my |the )?(?:health|activity|fitness|apple health|health app)(?: summary| stats| data| numbers| today| page| screen| app)?$/.test(s) && /\b(?:health|activity|fitness)\b/.test(s)) return summaryAnswer();
@@ -731,7 +731,7 @@ function viewHTML(){
     <div class="set-row"><div class="lbl"><b>Health tile on Home</b><small>Auto: last night’s sleep in the morning, steps when there’s room. Steps or Sleep: always.</small></div><select data-hl-tile aria-label="Health tile on Home">${[['auto','Auto'],['steps','Steps'],['sleep','Sleep'],['off','Off']].map(([k,l])=>`<option value="${k}" ${st.tile===k?'selected':''}>${l}</option>`).join('')}</select></div>
     <div class="set-row"><div class="lbl"><b>Shortcut steps</b><small>Add or check parts of the iPhone shortcut</small></div><button class="hl-btn ghost" data-hl-connect>Open</button></div>
   </div>`;
-  h += `<p class="hl-note">Jarvis can't read Health in the background. These numbers come from your shortcut each time it runs: your Action Button, or an automation. Everything stays on this phone.</p>`;
+  h += `<p class="hl-note">Atlas can't read Health in the background. These numbers come from your shortcut each time it runs: your Action Button, or an automation. Everything stays on this phone.</p>`;
   return h;
 }
 /* steps, sleep and weight over the last 7 or 30 days (read-only: st.history is never changed here) */
