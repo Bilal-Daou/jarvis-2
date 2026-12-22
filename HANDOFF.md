@@ -194,7 +194,7 @@ All of this is live and passed automated tests plus separate reviewer checks. It
 - The quick-action row (Type / Expense / Food / Remind) was removed.
 - The More page (`apps`) still exists for voice ("open more") but has no icon.
 
-**DONE 22 Dec 2026 (built, not published yet): the HUD look, in `features/hud.js`.** It covers items 1–8 below. Test screenshots were taken with Playwright at 390×844, because the in-app preview pane crops after you navigate. All 112 checks pass. It is waiting for Bilal's yes to publish as v45 together with the launcher.
+**DONE + PUBLISHED as v45 (22 Dec 2026): the HUD look, in `features/hud.js`.** It covers items 1–8 below. Test screenshots were taken with Playwright at 390×844, because the in-app preview pane crops after you navigate. All 112 checks pass. It is waiting for Bilal's yes to publish as v45 together with the launcher.
 **Original brief (22 Dec 2026): the "wow" Jarvis look (HUD / futuristic). Bilal saw the v45 launcher and said it's "so basic". He wants high-tech AI visuals and elegant, cinematic movement between screens.**
 Plan agreed in the old session (visual only; don't touch voice/mic/speech/convo code):
 1. **New file `features/hud.js`**, loaded before `brain.js`. Add it to `sw.js` `FILES`. Inject CSS with `Jarvis.css()`.
