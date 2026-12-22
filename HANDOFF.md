@@ -182,7 +182,7 @@ All of this is live and passed automated tests plus separate reviewer checks. It
 
 ---
 
-## 6. WHAT'S IN PROGRESS (updated 22 Dec 2026, live = v48)
+## 6. WHAT'S IN PROGRESS (updated 22 Dec 2026, live = v49)
 
 **Nothing is half-built.** v44 (6 Dec 2026) merged meeting notes (`features/meetings.js`, its own HANDOFF section below) and the reliable test suite (all 112 checks green in ~3 min on the first full run). Meeting notes still needs Bilal's real-iPhone test; it has never been tried with a real Gemini key.
 
@@ -217,7 +217,12 @@ All of this is live and passed automated tests plus separate reviewer checks. It
 - The chat sheet title is a HUD header "J A R V I S" with a small core (`.sheet-head b::before`) that pulses on `body.is-speaking` / `body.is-listening` (read only). The sheet's voice wave is cyan.
 - **Jarvis blue `#0a84ff` is the new default accent** (`DEFAULT_SETTINGS`, CSS `--accent`, first in `ACCENTS`, `ACCENT2` = `#5ee7ff`). One-time switch next to the v46 one: if `S.hudBlue` isn't set and the accent is the old default purple `#6d5dfc`, it becomes blue; picking any colour later is kept. Tests seed `hudBlue: 1`; new check in `home.spec.js`. 116 checks.
 - Each app keeps its own colour (e.g. Money's trend bars use `--c-money`, purple). That's on purpose.
-- **Ideas Bilal was offered next:** a live HUD readout around the Home core (weather, budget left, next reminder); optional soft sci-fi UI sounds (off by default, switch in Settings); setting up the online backup (section 12b).
+- **Ideas Bilal was offered next:** ~~a live HUD readout around the Home core~~ (done in v49); optional soft sci-fi UI sounds (off by default, switch in Settings); setting up the online backup (section 12b).
+
+**v49 (22 Dec 2026, published): live readouts around the Home core.** In `features/hud.js` ("live readouts around the Home core"), both themes.
+- Four `.hud-ro` buttons in a `.hud-ros` box inside `#v-home .hm-stage` (made `position:relative`): top-left Weather (`J.weather.now()`, °C/°F from `db.brief.unit`), top-right Budget left (or Spent if no budget; red when over), bottom-left Next reminder, bottom-right Energy (kcal left, `J.food.today()`). Each opens its app (`data-ro-go`).
+- Repaints: at load, on `jarvis:brief-state` (weather), when `#hmApps` is redrawn (MutationObserver: Home re-renders its icons after every change), on return to the app, and every 30 s at Home. Changed numbers flicker (`.pop`); the readouts glide in with the icons (`playIcons`). Hidden under 350 px width.
+- New check in `home.spec.js` (adds the reminder straight into `db`, because `addReminder` opens the "make it ring" sheet that covers Home). 118 checks.
 
 **DONE + PUBLISHED as v45 (22 Dec 2026): the HUD look, in `features/hud.js`.** It covers items 1–8 below. Test screenshots were taken with Playwright at 390×844, because the in-app preview pane crops after you navigate. All 112 checks pass.
 **Original brief (22 Dec 2026): the "wow" Jarvis look (HUD / futuristic). Bilal saw the v45 launcher and said it's "so basic". He wants high-tech AI visuals and elegant, cinematic movement between screens.**
@@ -249,13 +254,13 @@ Plan agreed in the old session (visual only; don't touch voice/mic/speech/convo 
    - Preview with `.claude/launch.json` "jarvis" at iPhone size, dark and light.
    - Send screenshots with SendUserFile.
    - Motion can't be judged from screenshots. Offer to publish so he can feel it on his iPhone (it's easy to revert).
-**State of git (22 Dec 2026):** everything is committed and published on `main` + `gh-pages`. Live = v48. Next release = v49.
+**State of git (22 Dec 2026):** everything is committed and published on `main` + `gh-pages`. Live = v49. Next release = v50.
 
 **Waiting on Bilal:** he tested v43 conversation mode on his iPhone and it works. He hasn't decided on the native app (App Store), the rebrand/new name, or accounts and payments.
 
 **Working style (Bilal):** ONE session at a time. Don't start side sessions unless he asks. At ~30% context: update HANDOFF, hand off to a new session, and the new session archives the old one.
 
-**NEXT UP:** ask Bilal how v48 (hologram answers, Jarvis blue) feels on his iPhone, then offer the ideas listed under v48.
+**NEXT UP:** ask Bilal how v49 (live readouts around the Home core) feels on his iPhone. Remaining offered ideas: soft sci-fi sounds (off by default), online backup setup (12b).
 
 ---
 

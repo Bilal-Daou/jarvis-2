@@ -200,7 +200,38 @@ html[data-theme="dark"] .orb.fab{color:#d2f8ff;background:radial-gradient(circle
 html[data-theme="dark"] .orb.fab svg{filter:drop-shadow(0 0 6px ${HUD})}
 html[data-theme="dark"] body:not(.is-listening) .orb.fab::before{border:1.5px dashed rgba(94,231,255,.5);animation:hudSpin 14s linear infinite}
 
+/* ---------- live readouts around the Home core (v49) ----------
+   Four small glowing read-outs in the corners around the mic: weather, money, next reminder, food.
+   Each has a thin line pointing at the core and opens its app when tapped. */
+#v-home .hm-stage{position:relative}
+.hud-ro{position:absolute;z-index:2;width:clamp(84px,calc(50% - 82px),118px);display:flex;flex-direction:column;gap:2px;padding:4px 2px 6px;border:0;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hud-ro.r{text-align:right;align-items:flex-end}
+.hud-ro.tl{left:0;top:10px}.hud-ro.tr{right:0;top:10px}.hud-ro.bl{left:0;bottom:46px}.hud-ro.br{right:0;bottom:46px}
+.hud-ro .k{font-size:9px;font-weight:var(--fw-bold);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.hud-ro .v{max-width:100%;font-size:15px;font-weight:var(--fw-bold);letter-spacing:-.01em;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-ro .s{max-width:100%;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-ro .ln{position:relative;align-self:stretch;height:1px;margin:3px 0 1px;background:linear-gradient(90deg,var(--accent-ink),transparent);opacity:.7;transform-origin:left}
+.hud-ro.r .ln{background:linear-gradient(270deg,var(--accent-ink),transparent);transform-origin:right}
+.hud-ro .ln::after{content:"";position:absolute;top:-2px;right:-6px;width:5px;height:5px;border-radius:50%;background:var(--accent-ink)}
+.hud-ro.r .ln::after{right:auto;left:-6px}
+.hud-ro:active{opacity:.6}
+html[data-theme="dark"] .hud-ro .k{color:#7fe9ff;text-shadow:0 0 8px rgba(94,231,255,.5)}
+html[data-theme="dark"] .hud-ro .v{color:#effcff;text-shadow:0 0 14px rgba(94,231,255,.4)}
+html[data-theme="dark"] .hud-ro .s{color:#9cc9d6}
+html[data-theme="dark"] .hud-ro .ln{background:linear-gradient(90deg,${HUD},rgba(94,231,255,.05));box-shadow:0 0 6px rgba(94,231,255,.6)}
+html[data-theme="dark"] .hud-ro.r .ln{background:linear-gradient(270deg,${HUD},rgba(94,231,255,.05))}
+html[data-theme="dark"] .hud-ro .ln::after{background:${HUD};box-shadow:0 0 8px ${HUD}}
+.hud-ro .v.warn{color:var(--bad-ink)!important}
+.hud-ros.hx-in .hud-ro{animation:roIn .7s var(--ease) both;animation-delay:calc(var(--i)*90ms + 120ms)}
+.hud-ros.hx-in .hud-ro .ln{animation:roLine .6s ease-out both;animation-delay:calc(var(--i)*90ms + 300ms)}
+.hud-ro .v.pop{animation:roPop .5s ease-out}
+@keyframes roIn{0%{opacity:0;transform:translateY(8px);filter:blur(5px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes roLine{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes roPop{0%{opacity:.2;filter:brightness(2.5) blur(2px)}100%{opacity:1;filter:none}}
+@media (max-width:349px){.hud-ros{display:none}}
+
 @media (prefers-reduced-motion:reduce){
+  .hud-ros.hx-in .hud-ro,.hud-ros.hx-in .hud-ro .ln,.hud-ro .v.pop{animation:none!important}
   .hud-rings *,.hud-rings,.lx-grid::after,.msg.ai,.msg.ai::after,.msg.ai .who::before,.sheet-head b::before,.view>h2::after,.fd-top h2::after,.rcpt-head h2::after,.fin-head h2::after,.orb.fab::before,.lx-grid.hx-in .lx-app,.lx-grid.hx-in .lx-ic,.view.active.hx-open,.view.active.hx-open>*,#v-home.active.hx-home,.hud-status i{animation:none!important}
   .hx-flash,.hx-beam,#hudBoot{display:none!important}
 }
@@ -265,12 +296,73 @@ if (greet && !document.querySelector('.hud-status')){
 function tick(){ if (clockEl) clockEl.textContent = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}); }
 tick(); setInterval(tick, 15000);
 
+/* ---------- live readouts around the Home core ---------- */
+const stage = mic && mic.closest('.hm-stage');
+let ros = null;
+if (stage && !stage.querySelector('.hud-ros')){
+  ros = document.createElement('div'); ros.className = 'hud-ros';
+  ros.innerHTML = [['tl','today'],['tr','budget','r'],['bl','reminders'],['br','food','r']].map(([p, go, r], i)=>
+    `<button type="button" class="hud-ro ${p} ${r||''}" data-ro-go="${go}" style="--i:${i}"><span class="k"></span><span class="v"></span><span class="ln"></span><span class="s"></span></button>`).join('');
+  stage.appendChild(ros);
+  ros.addEventListener('click', e=>{ const b = e.target.closest('[data-ro-go]'); if (b && J.go) J.go(b.dataset.roGo); });
+}
+const nf = n => Math.round(n).toLocaleString();
+function readouts(){
+  const out = [];
+  // 1. weather
+  try {
+    const w = J.weather, v = w && w.now ? w.now() : null, F = ((J.db.brief||{}).unit === 'F');
+    if (v){ const d = (w.describe && w.describe(v.code, v.day)) || ''; out.push(['Weather', Math.round(F ? v.t*9/5+32 : v.t)+'°'+(F?'F':'C'), d]); }
+    else out.push(['Weather', '—', w && w.location ? 'Updating…' : 'Tap to set city']);
+  } catch(e){ out.push(['Weather', '—', '']); }
+  // 2. money this month
+  try {
+    const S = J.settings, spent = J.sum(J.inMonth(J.monthKey(Date.now())));
+    if (S.budget > 0){ const left = S.budget - spent; out.push(['Budget', (left < 0 ? '−' : '')+J.fmt(Math.abs(Math.round(left))), left < 0 ? 'over this month' : 'left this month', left < 0]); }
+    else out.push(['Spent', J.fmt(Math.round(spent)), 'this month']);
+  } catch(e){ out.push(['Spent', '—', '']); }
+  // 3. next reminder
+  try {
+    const r = J.db.reminders.filter(x=>!x.done && x.at >= Date.now()-6e4).sort((a,b)=>a.at-b.at)[0];
+    if (r){ const d = new Date(r.at), today = d.toDateString() === new Date().toDateString();
+      out.push(['Next', r.text, (today ? '' : d.toLocaleDateString([], {weekday:'short'})+' ')+d.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'})]); }
+    else out.push(['Next', 'All clear', 'no reminders']);
+  } catch(e){ out.push(['Next', '—', '']); }
+  // 4. food
+  try {
+    const f = J.food && J.food.today ? J.food.today() : null;
+    if (f && f.goal > 0){ const l = Math.round(f.goal - (f.kcal||0)); out.push(['Energy', nf(Math.abs(l)), l >= 0 ? 'kcal left today' : 'kcal over today', l < 0]); }
+    else out.push(['Energy', nf((f && f.kcal) || 0), 'kcal today']);
+  } catch(e){ out.push(['Energy', '—', '']); }
+  return out;
+}
+function paintRo(){
+  if (!ros) return;
+  const data = readouts();
+  ros.querySelectorAll('.hud-ro').forEach((b, i)=>{
+    const [k, v, s, warn] = data[i] || ['', '', ''];
+    const vEl = b.querySelector('.v'), changed = vEl.textContent && vEl.textContent !== v;
+    b.querySelector('.k').textContent = k; vEl.textContent = v; b.querySelector('.s').textContent = s;
+    vEl.classList.toggle('warn', !!warn);
+    b.setAttribute('aria-label', `${k}: ${v}${s ? ', '+s : ''}. Opens ${b.dataset.roGo === 'budget' ? 'Money' : b.dataset.roGo}`);
+    if (changed && !still()){ vEl.classList.remove('pop'); void vEl.offsetWidth; vEl.classList.add('pop'); }
+  });
+}
+let roT = 0;
+const paintSoon = ()=>{ clearTimeout(roT); roT = setTimeout(paintRo, 60); };
+setTimeout(paintRo, 0); addEventListener('load', paintSoon);
+addEventListener('jarvis:brief-state', paintSoon);
+document.addEventListener('visibilitychange', ()=>{ if (!document.hidden) paintSoon(); });
+setInterval(()=>{ if (!document.hidden && document.body.classList.contains('at-home')) paintRo(); }, 30000);
+setTimeout(()=>{ const g = document.getElementById('hmApps'); try { if (g) new MutationObserver(paintSoon).observe(g, {childList:true}); } catch(e){} }, 0);   // Home redraws its icons after every change
+
 /* ---------- app icons fly in ---------- */
 let inT = 0;
 function playIcons(){
   const g = document.getElementById('hmApps'); if (!g || still()) return;
   g.classList.remove('hx-in'); void g.offsetWidth; g.classList.add('hx-in');
-  clearTimeout(inT); inT = setTimeout(()=>g.classList.remove('hx-in'), 1400);   // so later number updates don't replay it
+  if (ros){ ros.classList.remove('hx-in'); void ros.offsetWidth; ros.classList.add('hx-in'); }
+  clearTimeout(inT); inT = setTimeout(()=>{ g.classList.remove('hx-in'); if (ros) ros.classList.remove('hx-in'); }, 1400);   // so later number updates don't replay it
 }
 
 /* ---------- screen transitions ---------- */

@@ -173,3 +173,15 @@ test('v48: the old default purple becomes Jarvis blue once; a colour picked afte
   await expect.poll(accent).toBe('#6d5dfc');   // purple picked again on purpose: kept
   expect(app.errors).toEqual([]);
 });
+
+test('v49: live readouts around the Home core show money, the next reminder and food, and open their app', async ({ app }) => {
+  await app.page.evaluate(() => { const J = window.Jarvis; J.settings.budget = 1000; J.save(); J.addExpense({ amount: 40, desc: 'fuel' }); J.db.reminders.push({ id: J.uid(), text: 'Call the dentist', at: Date.now() + 2 * 36e5, done: false, repeat: 'none', created: Date.now() }); J.save(); J.renderAll(); J.go('home'); });
+  const ro = sel => app.page.locator('#v-home .hud-ro.' + sel);
+  await expect(ro('tr').locator('.k')).toHaveText(/budget/i);
+  await expect(ro('tr').locator('.v')).toContainText('960');
+  await expect(ro('bl').locator('.v')).toHaveText('Call the dentist');
+  await expect(ro('br').locator('.s')).toContainText('kcal');
+  await ro('tr').click();
+  await expect.poll(() => app.page.evaluate(() => window.Jarvis.current)).toBe('budget');
+  expect(app.errors).toEqual([]);
+});
