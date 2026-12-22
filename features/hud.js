@@ -362,10 +362,13 @@ setTimeout(()=>{ const g = document.getElementById('hmApps'); try { if (g) new M
    Safety, so they can never get in the way of the mic or Jarvis's voice:
    - they only follow a real finger tap (voice-driven screen changes stay silent)
    - never while Jarvis listens or talks, while a meeting is being recorded, or when the app is hidden
-   - the sound engine is only made after a tap with sounds on, and put to sleep again after each sound
-   - the audio session is never touched, so the iPhone's silent switch still mutes them */
+   - v51: no sound engine of its own. It borrows the one calendar.js already runs for the in-app alarm,
+     and only when that one is already running. It never wakes it and never puts it to sleep: on iPhone,
+     suspending an AudioContext made the mic stop hearing (HANDOFF, v17 and v22 reports)
+   - the audio session is never touched, so the iPhone's silent switch still mutes them
+   - each sound writes "ui sound: <name>" in the Debug report */
 const sfx = {count:0};
-let actx = null, sleepT = 0, lastTap = 0;
+let lastTap = 0;
 document.addEventListener('pointerdown', e=>{ if (!(e.target.closest && e.target.closest('#heroMic,#orb,#micBtn'))) lastTap = Date.now(); }, true);
 const soundsOn = ()=>!!(J.settings && J.settings.sounds);
 function quiet(){
@@ -375,10 +378,8 @@ function quiet(){
   return false;
 }
 function engine(){
-  if (!actx){ const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; try { actx = new AC(); } catch(e){ return null; } }
-  if (actx.state === 'suspended') actx.resume().catch(()=>{});
-  clearTimeout(sleepT); sleepT = setTimeout(()=>{ try { if (actx && actx.state === 'running') actx.suspend(); } catch(e){} }, 1500);
-  return actx;
+  const a = J.calendar && J.calendar.audio;
+  return a && a.state === 'running' ? a : null;   // borrowed, never woken or paused here
 }
 // one tone: frequency glide f1 → f2, soft attack, quick fade
 function tone(a, f1, f2, dur, type, vol, at){
@@ -399,7 +400,7 @@ function play(name, force){
   if (!soundsOn() || quiet()) return;
   if (!force && !tapped) return;
   const a = engine(); if (!a || !SOUNDS[name]) return;
-  try { SOUNDS[name](a); sfx.count++; sfx.last = name; } catch(e){}
+  try { SOUNDS[name](a); sfx.count++; sfx.last = name; if (window.jvLog) jvLog('ui sound: '+name); } catch(e){}
 }
 const sw = document.getElementById('sSounds');
 const syncSw = ()=>{ if (sw) sw.checked = soundsOn(); };

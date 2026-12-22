@@ -182,7 +182,7 @@ All of this is live and passed automated tests plus separate reviewer checks. It
 
 ---
 
-## 6. WHAT'S IN PROGRESS (updated 22 Dec 2026, live = v50)
+## 6. WHAT'S IN PROGRESS (updated 22 Dec 2026, live = v51)
 
 **Nothing is half-built.** v44 (6 Dec 2026) merged meeting notes (`features/meetings.js`, its own HANDOFF section below) and the reliable test suite (all 112 checks green in ~3 min on the first full run). Meeting notes still needs Bilal's real-iPhone test; it has never been tried with a real Gemini key.
 
@@ -230,6 +230,8 @@ All of this is live and passed automated tests plus separate reviewer checks. It
 - `Jarvis.hud.sfx.count` counts sounds played (for tests). New check in `home.spec.js`. 120 checks.
 - **Not yet heard on a real iPhone.** Ask Bilal about volume/feel; check his Debug report if the mic misbehaves after turning sounds on.
 
+**v51 (22 Dec 2026, published): sounds made mic-safe.** Bilal's v50 Debug report was healthy (mic heard every time, convo 3 rounds, X clean; first mic after opening the app took 2–5 s to start, not caused by us). But v50's sounds made their OWN AudioContext and suspended it 1.5 s after each sound, and suspending an AudioContext broke iPhone recognition before (v17/v22 lessons above). v51: no own engine; sounds borrow `Jarvis.calendar.audio` only when it is already `running`, never resume or suspend it. Each sound logs `ui sound: <name>` in the Debug report. The test checks the shared engine is still running after a sound.
+
 **DONE + PUBLISHED as v45 (22 Dec 2026): the HUD look, in `features/hud.js`.** It covers items 1–8 below. Test screenshots were taken with Playwright at 390×844, because the in-app preview pane crops after you navigate. All 112 checks pass.
 **Original brief (22 Dec 2026): the "wow" Jarvis look (HUD / futuristic). Bilal saw the v45 launcher and said it's "so basic". He wants high-tech AI visuals and elegant, cinematic movement between screens.**
 Plan agreed in the old session (visual only; don't touch voice/mic/speech/convo code):
@@ -260,13 +262,13 @@ Plan agreed in the old session (visual only; don't touch voice/mic/speech/convo 
    - Preview with `.claude/launch.json` "jarvis" at iPhone size, dark and light.
    - Send screenshots with SendUserFile.
    - Motion can't be judged from screenshots. Offer to publish so he can feel it on his iPhone (it's easy to revert).
-**State of git (22 Dec 2026):** everything is committed and published on `main` + `gh-pages`. Live = v50. Next release = v51.
+**State of git (22 Dec 2026):** everything is committed and published on `main` + `gh-pages`. Live = v51. Next release = v52.
 
 **Waiting on Bilal:** he tested v43 conversation mode on his iPhone and it works. He hasn't decided on the native app (App Store), the rebrand/new name, or accounts and payments.
 
 **Working style (Bilal):** ONE session at a time. Don't start side sessions unless he asks. At ~30% context: update HANDOFF, hand off to a new session, and the new session archives the old one.
 
-**NEXT UP:** ask Bilal how v49 (Home readouts) and v50 (interface sounds) feel on his iPhone. Remaining offered idea: online backup setup (12b, free Supabase project, guided taps).
+**NEXT UP:** ask Bilal whether he hears the interface sounds (v51) and how v49's Home readouts feel; read any Debug report for `ui sound:` lines next to mic events. Remaining offered idea: online backup setup (12b, free Supabase project, guided taps).
 
 ---
 

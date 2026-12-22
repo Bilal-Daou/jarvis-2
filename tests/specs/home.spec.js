@@ -196,6 +196,8 @@ test('v50: interface sounds are off by default, turn on by voice or switch, foll
   await expect(app.page.locator('#sSounds')).toBeChecked();
   await tapApp();
   await expect.poll(count).toBe(1);                                // a tap that opens an app: one sound
+  await app.page.waitForTimeout(1800);
+  expect(await app.page.evaluate(() => window.Jarvis.calendar.audio.state)).toBe('running');   // the shared sound engine is never paused (iPhone mic lesson)
   await app.go('home');
   expect(await count()).toBe(1);                                   // a screen change without a tap: silent
   await app.page.evaluate(() => document.body.classList.add('is-speaking'));
