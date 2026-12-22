@@ -301,7 +301,7 @@ Steps, in order, one at a time:
 5. **Not Lebanon-only:** LBP rate, Beirut, holidays, Lebanese foods/prompts become settings (list in 12a).
 6. **Legal:** privacy policy + terms (draft them).
 7. **Landing page:** what Atlas does, price, "Start free trial".
-Also on his list: Porkbun 2FA (soon), meeting-notes iPhone test, natural voice/smarter brain (paid, his go).
+Porkbun 2FA: turned on 23 Dec (iPhone Passwords app; remind him once about backup codes). Also on his list: meeting-notes iPhone test, natural voice/smarter brain (paid, his go).
 
 **Earlier NEXT UP:** Bilal tests v54 on iPhone ("Atlas, what's my budget?", name under the home-screen icon only changes if he re-adds the icon). Then remind him of his saved list: App Store app, natural voice + smarter brain, meeting notes test, Porkbun 2FA.
 
