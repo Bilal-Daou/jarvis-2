@@ -194,6 +194,16 @@ All of this is live and passed automated tests plus separate reviewer checks. It
 - The quick-action row (Type / Expense / Food / Remind) was removed.
 - The More page (`apps`) still exists for voice ("open more") but has no icon.
 
+**v46 (22 Dec 2026, published): the dark HUD look is the standard for everyone.** Bilal's phone was on Light, so he saw the plain light version. He likes the dark Home and the blue "JARVIS" startup, and dislikes the light look.
+- In `index.html` right after `const S = db.settings;`: if `S.hudDark` isn't set, the theme is set to `dark` once and `hudDark` = 1. Picking Light/Auto later in Settings is kept.
+- The tests seed `hudDark: 1` in `tests/specs/helpers.js`. A new check in `home.spec.js` covers this. 114 checks in all.
+- **Bilal's direction for the look:** more like the dark HUD and the startup screen (blue, glowing, "JARVIS" logo feel). Wait for his reaction to v46 on his phone, then keep pushing that style further. Ideas:
+  - an always-dark HUD for every inner page too (cards as glass panels with corner brackets)
+  - sound-free micro-animations
+  - a bigger reactor core
+  - maybe remove the Light theme's plain style altogether
+- **Working rule (memory):** at ~30% context, update HANDOFF, hand off to a new session, and the NEW session archives the old one. No manual steps for Bilal.
+
 **DONE + PUBLISHED as v45 (22 Dec 2026): the HUD look, in `features/hud.js`.** It covers items 1–8 below. Test screenshots were taken with Playwright at 390×844, because the in-app preview pane crops after you navigate. All 112 checks pass. It is waiting for Bilal's yes to publish as v45 together with the launcher.
 **Original brief (22 Dec 2026): the "wow" Jarvis look (HUD / futuristic). Bilal saw the v45 launcher and said it's "so basic". He wants high-tech AI visuals and elegant, cinematic movement between screens.**
 Plan agreed in the old session (visual only; don't touch voice/mic/speech/convo code):
