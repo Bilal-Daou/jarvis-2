@@ -277,7 +277,12 @@ Plan agreed in the old session (visual only; don't touch voice/mic/speech/convo 
 
 **v53 (22 Dec 2026, published):** Home's "Save a backup" card (`#heroBackup`, `backupDue()` in index.html) is hidden while signed in to the online backup (reads `jarvis2-sync` → `session` straight from localStorage, so it works before sync.js loads). Sign out → the 7-day nudge returns. New check in `home.spec.js`. 124 checks.
 
-**NEXT UP:** ask Bilal what he'd like next. Open ideas: native app (alarms that ring when closed, voice on Silent), rebrand, paid natural voice / smarter brain (only on his go), meeting notes real-iPhone test with a Gemini key.
+**NEW NAME CHOSEN (22 Dec 2026): "Atlas"** (the giant who carries the world; Bilal's pick). It replaces "Jarvis" everywhere the user sees or hears it (see 12a item 5 for the list of places; keep the storage key `jarvis2` and internal names like `window.Jarvis`). Still accept "Jarvis, ..." as a wake word for a while. His iPhone Shortcuts are named "Jarvis" / "Jarvis Alarm": the app calls "Jarvis Alarm" by name, so renaming it needs him to rename the Shortcut too (guide him).
+- Website: he wants its own address without "bilal-daou". Checked 22 Dec: GitHub org names free: `heyatlas-app`, `atlas-lb`, `atlaslb`, `myatlas-ai` (most plain "atlas…" names are taken). Paid domains free: `atlasassistant.app`, `atlas-assistant.app`, `atlaslb.app`, `atlaslb.com`, `myatlasai.app`, `atlaspa.app` (~$10–15/yr, only on his go). Moving: sign in to the online backup on the new site (data comes back), re-paste Gemini key, update the "Jarvis" Shortcut's Open URLs link, redirect page on the old address keeping `#...`.
+- "Atlas" is also used by big products (OpenAI's ChatGPT Atlas browser, MongoDB Atlas). Fine for the web app; an App Store listing would need a longer name (e.g. "Atlas Assistant").
+
+**NEXT UP:** Bilal's choice of website (free GitHub-org link or a paid domain), then the Atlas rename + move (HANDOFF 12a "Moving the owner's phone").
+**Earlier NEXT UP:** ask Bilal what he'd like next. Open ideas: native app (alarms that ring when closed, voice on Silent), rebrand, paid natural voice / smarter brain (only on his go), meeting notes real-iPhone test with a Gemini key.
 
 **(old)** Bilal tests v52 on his iPhone: tap an answer while Jarvis talks (does it stop?), and opens Jarvis with the Action Button so the toast says which part couldn't be read; read the `sync:` line in his Debug report and fix that part. Remaining offered idea: online backup setup (12b, free Supabase project, guided taps).
 
