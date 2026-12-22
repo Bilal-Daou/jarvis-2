@@ -2,7 +2,8 @@
    Jarvis 2.0 · HUD look (v45): the futuristic "AI interface" layer. LOOK ONLY.
    - Dark theme: a live background (drifting particles linked by faint lines + a faint grid),
      the Home mic becomes a reactor core with rotating HUD rings, holographic app icons,
-     HUD-tinted cards and gradient page titles.
+     and (v47) every inner page as a HUD: navy glass panels with cyan hairlines and corner brackets,
+     glowing page titles and section labels, glowing buttons/tabs, and the floating mic as a small reactor.
    - Both themes: the app icons fly in one after another, an app opens with a circular reveal
      from the icon you tapped (plus a light ring flash), going back to Home zooms it back in,
      a small "online + clock" status line sits above the greeting, and a short startup sequence
@@ -129,13 +130,54 @@ html[data-theme="dark"] #hudBoot .nm{color:#e9fbff;text-shadow:0 0 14px rgba(94,
 @keyframes bootCore{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.25)}100%{opacity:.9;transform:scale(1)}}
 @keyframes bootName{0%{opacity:0;letter-spacing:1.4em;filter:blur(6px)}100%{opacity:1;letter-spacing:.5em;filter:none}}
 
-/* ---------- inner pages (dark): HUD tint ---------- */
-html[data-theme="dark"] .view>h2{background:linear-gradient(92deg,#ffffff 10%,#b9f3ff 60%,${HUD});-webkit-background-clip:text;background-clip:text;color:transparent}
-html[data-theme="dark"] .view .card,html[data-theme="dark"] .view .jv-group,html[data-theme="dark"] .view .hm-card{outline:1px solid rgba(94,231,255,.11);outline-offset:-1px}
+/* ---------- inner pages (dark): full HUD (v47) ----------
+   Every screen uses the same theme colours (--card, --line...), so changing them here turns every
+   panel, row, chip, field and sheet into navy glass with cyan hairlines at once. On top of that:
+   corner brackets on the big panels, HUD-style section labels, a glowing line under each page title,
+   glowing numbers and buttons, and the floating mic as a small reactor. Look only; the light theme is untouched. */
+:root[data-theme="dark"]{--card:rgba(8,22,40,.6);--card-solid:#081524;--card-border:rgba(94,231,255,.17);--line:rgba(94,231,255,.13);--sep:rgba(94,231,255,.1);
+  --fill:rgba(94,231,255,.07);--fill2:rgba(94,231,255,.12);--bg2:#040b16;--glass:rgba(3,10,20,.76);--press:rgba(94,231,255,.08);
+  --card-shadow:inset 0 1px 0 rgba(170,245,255,.07),inset 0 0 26px rgba(94,231,255,.04),0 16px 36px -24px rgba(94,231,255,.5);
+  --hud-br:linear-gradient(${HUD},${HUD}) left 8px top 8px/11px 1.5px no-repeat,linear-gradient(${HUD},${HUD}) left 8px top 8px/1.5px 11px no-repeat,
+    linear-gradient(${HUD},${HUD}) right 8px top 8px/11px 1.5px no-repeat,linear-gradient(${HUD},${HUD}) right 8px top 8px/1.5px 11px no-repeat,
+    linear-gradient(${HUD},${HUD}) left 8px bottom 8px/11px 1.5px no-repeat,linear-gradient(${HUD},${HUD}) left 8px bottom 8px/1.5px 11px no-repeat,
+    linear-gradient(${HUD},${HUD}) right 8px bottom 8px/11px 1.5px no-repeat,linear-gradient(${HUD},${HUD}) right 8px bottom 8px/1.5px 11px no-repeat}
+/* corner brackets on the big panels. :where() keeps this weak, so a feature's own coloured card keeps its colours */
+:where(html[data-theme="dark"] .view) .card,:where(html[data-theme="dark"] .view) .set-group{background:var(--hud-br),linear-gradient(180deg,rgba(12,30,52,.66),rgba(5,14,28,.58))}
+/* page titles: gradient text + a glowing line with a moving glint */
+html[data-theme="dark"] .view>h2,html[data-theme="dark"] .fd-top h2,html[data-theme="dark"] .rcpt-head h2,html[data-theme="dark"] .fin-head h2{background:linear-gradient(92deg,#ffffff 10%,#b9f3ff 60%,${HUD});-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 26px rgba(94,231,255,.22)}
+html[data-theme="dark"] .view>h2::after,html[data-theme="dark"] .fd-top h2::after,html[data-theme="dark"] .rcpt-head h2::after,html[data-theme="dark"] .fin-head h2::after{content:"";display:block;width:64px;height:2px;margin:9px 0 2px;border-radius:2px;
+  background:linear-gradient(90deg,${HUD},rgba(94,231,255,.15) 70%,transparent),linear-gradient(90deg,transparent,#fff,transparent) -30px 0/30px 2px no-repeat;
+  box-shadow:0 0 10px rgba(94,231,255,.7);animation:hudGlint 4.5s ease-in-out infinite}
+@keyframes hudGlint{0%,55%{background-position:0 0,-30px 0}100%{background-position:0 0,94px 0}}
+/* section headings become HUD labels */
+html[data-theme="dark"] .view .section-h h3{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:var(--fw-bold);letter-spacing:.16em;text-transform:uppercase;color:#9befff;text-shadow:0 0 12px rgba(94,231,255,.45)}
+html[data-theme="dark"] .view .section-h h3::before{content:"";flex:none;width:3px;height:13px;border-radius:2px;background:${HUD};box-shadow:0 0 8px ${HUD}}
+/* glowing numbers */
+html[data-theme="dark"] .view .stat .val,html[data-theme="dark"] .view .t-val{text-shadow:0 0 20px rgba(94,231,255,.32);font-variant-numeric:tabular-nums}
+/* segmented controls: the chosen tab lights up */
+:root[data-theme="dark"] .seg{background:rgba(94,231,255,.05);box-shadow:inset 0 0 0 1px rgba(94,231,255,.12)}
+:root[data-theme="dark"] .seg button.active{background:linear-gradient(180deg,rgba(94,231,255,.24),rgba(94,231,255,.08));color:#e4fbff;text-shadow:0 0 10px rgba(94,231,255,.6);box-shadow:inset 0 0 0 1px rgba(94,231,255,.5),0 0 16px -3px rgba(94,231,255,.55)}
+/* buttons, fields, empty states, chat bubbles, sheets */
+html[data-theme="dark"] .btn:not(.ghost):not(.danger){box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 55%,${HUD}),0 8px 24px -8px color-mix(in srgb,var(--accent) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.18)}
+html[data-theme="dark"] .btn.ghost{box-shadow:inset 0 0 0 1px var(--line)}
+html[data-theme="dark"] input:not([type=range]):not([type=checkbox]):not([type=radio]):focus,html[data-theme="dark"] textarea:focus,html[data-theme="dark"] select:focus{border-color:rgba(94,231,255,.6)!important;box-shadow:0 0 0 3px rgba(94,231,255,.14),0 0 18px -4px rgba(94,231,255,.5)!important}
+html[data-theme="dark"] .empty{border-color:rgba(94,231,255,.2);background:rgba(94,231,255,.025)}
+html[data-theme="dark"] .empty .e-ic{background:rgba(94,231,255,.1);color:#8beeff;box-shadow:0 0 18px -4px rgba(94,231,255,.6)}
+:root[data-theme="dark"] .msg.ai{background:linear-gradient(180deg,rgba(14,34,58,.9),rgba(8,20,36,.9));border:1px solid rgba(94,231,255,.2)}
+html[data-theme="dark"] .sheet,html[data-theme="dark"] .modal .box{box-shadow:0 -1px 0 rgba(94,231,255,.45),0 -10px 40px -10px rgba(94,231,255,.25),0 -20px 60px rgba(0,0,0,.5)}
+/* top bar: cyan back link, glowing hairline when scrolled */
+html[data-theme="dark"] .jv-back{color:#8beeff;text-shadow:0 0 10px rgba(94,231,255,.45)}
 html[data-theme="dark"] .jv-bar{border-bottom-color:rgba(94,231,255,.14)}
+html[data-theme="dark"] body.scrolled .jv-bar{box-shadow:0 1px 0 rgba(94,231,255,.22),0 8px 24px -12px rgba(94,231,255,.3)}
+/* floating mic on inner pages: a small reactor core (the listening / speaking effects stay as they are) */
+html[data-theme="dark"] .orb.fab{color:#d2f8ff;background:radial-gradient(circle at 50% 46%,#10253d 0%,#08162a 55%,#0b2e47 82%,#1b6f92 100%);
+  box-shadow:0 0 0 1.5px rgba(94,231,255,.65),0 0 22px rgba(94,231,255,.4),inset 0 0 18px rgba(94,231,255,.35),0 10px 28px -8px rgba(0,0,0,.7)}
+html[data-theme="dark"] .orb.fab svg{filter:drop-shadow(0 0 6px ${HUD})}
+html[data-theme="dark"] body:not(.is-listening) .orb.fab::before{border:1.5px dashed rgba(94,231,255,.5);animation:hudSpin 14s linear infinite}
 
 @media (prefers-reduced-motion:reduce){
-  .hud-rings *,.hud-rings,.lx-grid::after,.lx-grid.hx-in .lx-app,.lx-grid.hx-in .lx-ic,.view.active.hx-open,.view.active.hx-open>*,#v-home.active.hx-home,.hud-status i{animation:none!important}
+  .hud-rings *,.hud-rings,.lx-grid::after,.view>h2::after,.fd-top h2::after,.rcpt-head h2::after,.fin-head h2::after,.orb.fab::before,.lx-grid.hx-in .lx-app,.lx-grid.hx-in .lx-ic,.view.active.hx-open,.view.active.hx-open>*,#v-home.active.hx-home,.hud-status i{animation:none!important}
   .hx-flash,.hx-beam,#hudBoot{display:none!important}
 }
 `);

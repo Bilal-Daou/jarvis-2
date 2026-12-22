@@ -182,7 +182,7 @@ All of this is live and passed automated tests plus separate reviewer checks. It
 
 ---
 
-## 6. WHAT'S IN PROGRESS (updated 22 Dec 2026, live = v46)
+## 6. WHAT'S IN PROGRESS (updated 22 Dec 2026, live = v47)
 
 **Nothing is half-built.** v44 (6 Dec 2026) merged meeting notes (`features/meetings.js`, its own HANDOFF section below) and the reliable test suite (all 112 checks green in ~3 min on the first full run). Meeting notes still needs Bilal's real-iPhone test; it has never been tried with a real Gemini key.
 
@@ -198,11 +198,19 @@ All of this is live and passed automated tests plus separate reviewer checks. It
 - In `index.html` right after `const S = db.settings;`: if `S.hudDark` isn't set, the theme is set to `dark` once and `hudDark` = 1. Picking Light/Auto later in Settings is kept.
 - The tests seed `hudDark: 1` in `tests/specs/helpers.js`. A new check in `home.spec.js` covers this. 114 checks in all.
 - **Bilal's direction for the look:** more like the dark HUD and the startup screen (blue, glowing, "JARVIS" logo feel). Wait for his reaction to v46 on his phone, then keep pushing that style further. Ideas:
-  - an always-dark HUD for every inner page too (cards as glass panels with corner brackets)
+  - ~~an always-dark HUD for every inner page too~~ → done in v47 (below)
   - sound-free micro-animations
   - a bigger reactor core
   - maybe remove the Light theme's plain style altogether
 - **Working rule (memory):** at ~30% context, update HANDOFF, hand off to a new session, and the NEW session archives the old one. No manual steps for Bilal.
+
+**v47 (22 Dec 2026, published): every inner page is a dark glowing HUD.** Bilal asked for it. All CSS, in the "inner pages (dark): full HUD (v47)" block of `features/hud.js`; dark theme only, Light untouched, no voice/mic code touched.
+- The dark theme colours (`--card`, `--card-border`, `--line`, `--sep`, `--fill`, `--bg2`, `--glass`, `--card-shadow`) are overridden to navy glass + cyan hairlines, so every panel, row, chip, field and sheet changes at once.
+- Corner brackets: `--hud-br` (8 gradient strokes) on `.view .card` and `.view .set-group`, wrapped in `:where()` so a feature's own coloured card (Snap your food, Scan a receipt) keeps its colours.
+- Page titles glow with a cyan underline + moving glint (`h2::after`); `.section-h h3` became uppercase cyan HUD labels with a marker; the selected `.seg` tab, buttons, focused fields, empty states and `.msg.ai` bubbles glow cyan; `.jv-back` is cyan.
+- Floating mic `.orb.fab` = mini reactor (dark glass core, cyan rim, slowly turning dashed ring via `::before` only when not listening; the listening/speaking aura is untouched).
+- Screenshot script for checking looks: Playwright with `channel:'chrome'` (the bundled Chromium isn't installed), 390×844, reduced motion. 114/114 tests pass.
+- **Next:** ask Bilal how v47 feels on his iPhone. Remaining ideas: bigger reactor core, micro-animations, maybe drop the plain Light style. Purple accent fills (buttons, "Snap your food") still use the user's accent colour; could tint them cyan if he wants it all blue.
 
 **DONE + PUBLISHED as v45 (22 Dec 2026): the HUD look, in `features/hud.js`.** It covers items 1–8 below. Test screenshots were taken with Playwright at 390×844, because the in-app preview pane crops after you navigate. All 112 checks pass.
 **Original brief (22 Dec 2026): the "wow" Jarvis look (HUD / futuristic). Bilal saw the v45 launcher and said it's "so basic". He wants high-tech AI visuals and elegant, cinematic movement between screens.**
@@ -234,13 +242,13 @@ Plan agreed in the old session (visual only; don't touch voice/mic/speech/convo 
    - Preview with `.claude/launch.json` "jarvis" at iPhone size, dark and light.
    - Send screenshots with SendUserFile.
    - Motion can't be judged from screenshots. Offer to publish so he can feel it on his iPhone (it's easy to revert).
-**State of git (22 Dec 2026):** everything is committed and published on `main` + `gh-pages`. Live = v46. Next release = v47.
+**State of git (22 Dec 2026):** everything is committed and published on `main` + `gh-pages`. Live = v47. Next release = v48.
 
 **Waiting on Bilal:** he tested v43 conversation mode on his iPhone and it works. He hasn't decided on the native app (App Store), the rebrand/new name, or accounts and payments.
 
 **Working style (Bilal):** ONE session at a time. Don't start side sessions unless he asks. At ~30% context: update HANDOFF, hand off to a new session, and the new session archives the old one.
 
-**NEXT UP:** ask Bilal how v46 (dark HUD standard) feels on his iPhone, then push the HUD style further (ideas under v46 above).
+**NEXT UP:** ask Bilal how v47 (HUD on every inner page) feels on his iPhone, then push the HUD style further (ideas under v47 above).
 
 ---
 
