@@ -182,7 +182,7 @@ All of this is live and passed automated tests plus separate reviewer checks. It
 
 ---
 
-## 6. WHAT'S IN PROGRESS (updated 22 Dec 2026, live = v52)
+## 6. WHAT'S IN PROGRESS (updated 22 Dec 2026, live = v53)
 
 **Nothing is half-built.** v44 (6 Dec 2026) merged meeting notes (`features/meetings.js`, its own HANDOFF section below) and the reliable test suite (all 112 checks green in ~3 min on the first full run). Meeting notes still needs Bilal's real-iPhone test; it has never been tried with a real Gemini key.
 
@@ -267,7 +267,7 @@ Plan agreed in the old session (visual only; don't touch voice/mic/speech/convo 
    - Preview with `.claude/launch.json` "jarvis" at iPhone size, dark and light.
    - Send screenshots with SendUserFile.
    - Motion can't be judged from screenshots. Offer to publish so he can feel it on his iPhone (it's easy to revert).
-**State of git (22 Dec 2026):** everything is committed and published on `main` + `gh-pages`. Live = v52. Next release = v53.
+**State of git (22 Dec 2026):** everything is committed and published on `main` + `gh-pages`. Live = v53. Next release = v54.
 
 **Waiting on Bilal:** he tested v43 conversation mode on his iPhone and it works. He hasn't decided on the native app (App Store), the rebrand/new name, or accounts and payments.
 
@@ -275,7 +275,11 @@ Plan agreed in the old session (visual only; don't touch voice/mic/speech/convo 
 
 **Online backup / sync is ON (confirmed by Bilal, 22 Dec 2026):** his Action Button (Safari) copy is signed in with his Gmail (Settings card shows "Synced as …", Sync now, Online backups, Sign out). Nothing left to set up; he may sign in on the home-screen copy too with the same email + password. The Supabase keep-alive Action runs daily (green). v52 tested by Bilal: tap-to-stop and the Color row work; "couldn't read sleep" = no sleep recorded (no Apple Watch in bed), and he wants to keep that message as is (don't change it).
 
-**NEXT UP (old):** Bilal tests v52 on his iPhone: tap an answer while Jarvis talks (does it stop?), and opens Jarvis with the Action Button so the toast says which part couldn't be read; read the `sync:` line in his Debug report and fix that part. Remaining offered idea: online backup setup (12b, free Supabase project, guided taps).
+**v53 (22 Dec 2026, published):** Home's "Save a backup" card (`#heroBackup`, `backupDue()` in index.html) is hidden while signed in to the online backup (reads `jarvis2-sync` → `session` straight from localStorage, so it works before sync.js loads). Sign out → the 7-day nudge returns. New check in `home.spec.js`. 124 checks.
+
+**NEXT UP:** ask Bilal what he'd like next. Open ideas: native app (alarms that ring when closed, voice on Silent), rebrand, paid natural voice / smarter brain (only on his go), meeting notes real-iPhone test with a Gemini key.
+
+**(old)** Bilal tests v52 on his iPhone: tap an answer while Jarvis talks (does it stop?), and opens Jarvis with the Action Button so the toast says which part couldn't be read; read the `sync:` line in his Debug report and fix that part. Remaining offered idea: online backup setup (12b, free Supabase project, guided taps).
 
 ---
 

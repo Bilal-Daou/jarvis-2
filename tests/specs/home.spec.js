@@ -210,3 +210,11 @@ test('v50: interface sounds are off by default, turn on by voice or switch, foll
   expect(await app.db()).toMatchObject({ settings: { sounds: false } });
   expect(app.errors).toEqual([]);
 });
+
+test('v53: the "Save a backup" card hides once the online backup is on (signed in to sync)', async ({ app }) => {
+  await app.page.evaluate(() => { const J = window.Jarvis; J.settings.setupDone = true; J.db.notes.push({ id: 'old1', text: 'Old note', tag: 'Personal', pinned: false, at: Date.now() - 20 * 864e5 }); J.save(); localStorage.setItem('jarvis2-lastBackup', String(Date.now() - 23 * 864e5)); J.renderAll(); J.go('home'); });
+  await expect(app.page.locator('#heroBackup')).toBeVisible();          // no online backup, last file 23 days ago: nudge shows
+  await app.page.evaluate(() => { localStorage.setItem('jarvis2-sync', JSON.stringify({ stamps: {}, session: { email: 'sam@example.com', uid: 'u1' } })); window.Jarvis.renderAll(); });
+  await expect(app.page.locator('#heroBackup')).toBeHidden();           // online backup on: no nudge
+  expect(app.errors.filter(e => !/sync/i.test(e))).toEqual([]);
+});

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
-<meta name="jv-ver" content="52">
+<meta name="jv-ver" content="53">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#07090f">
@@ -954,7 +954,7 @@ html,body{overscroll-behavior-x:none}
     </div>
     <div class="set-group"><div class="set-row wrap"><div class="lbl"><b>Debug report</b><small>What the mic and voice did, for fixing problems. No words you said.</small></div><button class="btn ghost" id="dbgShow">Show</button><button class="btn ghost" id="dbgCopy">Copy</button><button class="btn ghost" id="dbgClear">Clear</button></div>
       <pre id="dbgBox" hidden style="white-space:pre-wrap;font-size:var(--fs-2xs);max-height:60vh;overflow:auto;margin:0;padding:10px"></pre></div>
-    <p class="jv-foot">Jarvis 2.0 · version 52<br>Your data stays on this device.</p>
+    <p class="jv-foot">Jarvis 2.0 · version 53<br>Your data stays on this device.</p>
     <input type="file" id="importFile" accept="application/json" hidden>
   </section>
 </div>
@@ -2948,6 +2948,8 @@ $('notifBtn').onclick = ()=>{ try { Notification.requestPermission().then(syncSe
 var BACKUP_KEY = 'jarvis2-lastBackup';   // var: renderHome can run before this line
 function lastBackupAt(){ try { return +localStorage.getItem('jarvis2-lastBackup') || 0; } catch(e){ return 0; } }
 function backupDue(){
+  // v53: signed in to the online backup (features/sync.js keeps its session in jarvis2-sync) = no "Save a backup" nudge
+  try { const m = JSON.parse(localStorage.getItem('jarvis2-sync') || '{}'); if (m && m.session) return 0; } catch(e){}
   const items = [...db.notes, ...db.reminders, ...db.expenses]; if (!items.length) return 0;
   const lb = lastBackupAt(), now = Date.now(), day = 864e5;
   if (!lb){ const oldest = Math.min(...items.map(x=>x.created || x.at || now)); return now - oldest >= 2*day ? 'never' : 0; }
