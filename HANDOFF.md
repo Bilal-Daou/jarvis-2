@@ -194,6 +194,37 @@ All of this is live and passed automated tests plus separate reviewer checks. It
 - The quick-action row (Type / Expense / Food / Remind) was removed.
 - The More page (`apps`) still exists for voice ("open more") but has no icon.
 
+**NEXT JOB (22 Dec 2026): the "wow" Jarvis look (HUD / futuristic). Bilal saw the v45 launcher and said it's "so basic". He wants high-tech AI visuals and elegant, cinematic movement between screens.**
+Plan agreed in the old session (visual only; don't touch voice/mic/speech/convo code):
+1. **New file `features/hud.js`**, loaded before `brain.js`. Add it to `sw.js` `FILES`. Inject CSS with `Jarvis.css()`.
+2. **Live background (dark theme only):** a fixed `<canvas>` (z-index:-1, html background dark, body transparent) with ~40 drifting cyan particles linked by faint lines, plus a faint grid.
+   - ~30 fps, paused when hidden, DPR capped at 2.
+   - Static when prefers-reduced-motion is on. Off in the light theme.
+3. **Mic orb → "reactor core":**
+   - Inject an SVG of HUD rings into `#heroMic` (pointer-events none): a tick ring, dashed arc rings and inner arcs, rotating at different speeds.
+   - Faster and brighter on `body.is-listening`, pulsing on `body.is-speaking`. These are existing classes; only read them.
+   - Core: dark glass with a cyan rim glow and a glowing cyan mic glyph. A white centre would hide the white icon.
+4. **Holographic launcher (`#hmApps .lx-*`, built in `renderApps()` in index.html):**
+   - Dark translucent tiles with a glowing border in the app colour (`--c`), a tinted glyph, uppercase letter-spaced labels and HUD corner brackets on the grid.
+   - A light shimmer sweeps across the grid now and then.
+   - Staggered entrance: add `style="--i:N"` per tile in `renderApps()`, and re-trigger the entrance class each time Home is shown.
+5. **Cinematic transitions:**
+   - Add one hook line in `go()` in index.html after the views toggle: `try{ Jarvis.hud && Jarvis.hud.onGo(name, navDir, changed) }catch(e){}`.
+   - Opening an app from Home: a circular clip-path reveal expanding from the tapped icon (capture the tap point with a click listener in the capture phase), a cyan ring flash at that point, and the page's children fading up in a stagger. It must override `.view.active.v-push`.
+   - Back to Home: Home zooms and unblurs in, and the tiles stagger back.
+   - Reduced motion: no animations.
+6. **Startup sequence:** a ~1.5 s overlay with rings drawing in and "JARVIS · ONLINE".
+   - It must be pointer-events:none so it never blocks the Action Button or the mic.
+   - Show it once per launch (sessionStorage). Skip it when `location.hash` is set, `navigator.webdriver` is true, or reduced motion is on.
+7. **Home header:** a small status line ("● ONLINE" plus a live clock) above the greeting.
+8. **Inner pages (dark):** subtle cyan-tinted card borders and gradient page titles. No backdrop-filter on many cards, for iPhone speed.
+9. **Checks:**
+   - `npm test` in `tests/` (112 checks, about 2 min) must pass.
+   - Preview with `.claude/launch.json` "jarvis" at iPhone size, dark and light.
+   - Send screenshots with SendUserFile.
+   - Motion can't be judged from screenshots. Offer to publish so he can feel it on his iPhone (it's easy to revert).
+**State of git:** commit `3d3ac21` (v45 launcher Home: icon grid, no tab bar, rings moved to Today) is on local `main`, NOT pushed or published. Live site = v44. Release the HUD work together with it as **v45**: bump `jv-ver`, footer "version 45" and `CACHE` 'jarvis-v45'; then pull and `git push origin main main:gh-pages`. Publish only after Bilal says yes.
+
 **Waiting on Bilal:** he tested v43 conversation mode on his iPhone and it works. He hasn't decided on the native app (App Store), the rebrand/new name, or accounts and payments.
 
 **Working style (Bilal, 6 Dec 2026):** use ONE session from now on. Don't start side sessions unless he asks for one.
