@@ -182,7 +182,7 @@ All of this is live and passed automated tests plus separate reviewer checks. It
 
 ---
 
-## 6. WHAT'S IN PROGRESS (updated 22 Dec 2026, live = v49)
+## 6. WHAT'S IN PROGRESS (updated 22 Dec 2026, live = v50)
 
 **Nothing is half-built.** v44 (6 Dec 2026) merged meeting notes (`features/meetings.js`, its own HANDOFF section below) and the reliable test suite (all 112 checks green in ~3 min on the first full run). Meeting notes still needs Bilal's real-iPhone test; it has never been tried with a real Gemini key.
 
@@ -224,6 +224,12 @@ All of this is live and passed automated tests plus separate reviewer checks. It
 - Repaints: at load, on `jarvis:brief-state` (weather), when `#hmApps` is redrawn (MutationObserver: Home re-renders its icons after every change), on return to the app, and every 30 s at Home. Changed numbers flicker (`.pop`); the readouts glide in with the icons (`playIcons`). Hidden under 350 px width.
 - New check in `home.spec.js` (adds the reminder straight into `db`, because `addReminder` opens the "make it ring" sheet that covers Home). 118 checks.
 
+**v50 (22 Dec 2026, published): soft sci-fi interface sounds, OFF by default.** In `features/hud.js` ("soft sci-fi interface sounds"); switch `#sSounds` in Settings → Look (markup in index.html, wired in hud.js); setting `S.sounds`; voice: "turn on/off interface sounds" (also ui/app/sci-fi/click sounds; strict regex so it never catches "speak replies").
+- Synthesized Web Audio chirps (no files): `open` (Home → app), `home`, `push`, `back`, `on` (confirm chime). Played from `onGo()`.
+- **Safety (keep these, iPhone audio is fragile with the mic):** only after a real finger tap (pointerdown within 900 ms, each tap good for one sound, mic buttons excluded), never while `is-listening` / `is-speaking` / `mt-recording` / `speechSynthesis.speaking` / hidden; the AudioContext is made only after a tap with sounds on and suspended 1.5 s after each sound; `navigator.audioSession` is never touched, so the silent switch mutes them.
+- `Jarvis.hud.sfx.count` counts sounds played (for tests). New check in `home.spec.js`. 120 checks.
+- **Not yet heard on a real iPhone.** Ask Bilal about volume/feel; check his Debug report if the mic misbehaves after turning sounds on.
+
 **DONE + PUBLISHED as v45 (22 Dec 2026): the HUD look, in `features/hud.js`.** It covers items 1–8 below. Test screenshots were taken with Playwright at 390×844, because the in-app preview pane crops after you navigate. All 112 checks pass.
 **Original brief (22 Dec 2026): the "wow" Jarvis look (HUD / futuristic). Bilal saw the v45 launcher and said it's "so basic". He wants high-tech AI visuals and elegant, cinematic movement between screens.**
 Plan agreed in the old session (visual only; don't touch voice/mic/speech/convo code):
@@ -254,13 +260,13 @@ Plan agreed in the old session (visual only; don't touch voice/mic/speech/convo 
    - Preview with `.claude/launch.json` "jarvis" at iPhone size, dark and light.
    - Send screenshots with SendUserFile.
    - Motion can't be judged from screenshots. Offer to publish so he can feel it on his iPhone (it's easy to revert).
-**State of git (22 Dec 2026):** everything is committed and published on `main` + `gh-pages`. Live = v49. Next release = v50.
+**State of git (22 Dec 2026):** everything is committed and published on `main` + `gh-pages`. Live = v50. Next release = v51.
 
 **Waiting on Bilal:** he tested v43 conversation mode on his iPhone and it works. He hasn't decided on the native app (App Store), the rebrand/new name, or accounts and payments.
 
 **Working style (Bilal):** ONE session at a time. Don't start side sessions unless he asks. At ~30% context: update HANDOFF, hand off to a new session, and the new session archives the old one.
 
-**NEXT UP:** ask Bilal how v49 (live readouts around the Home core) feels on his iPhone. Remaining offered ideas: soft sci-fi sounds (off by default), online backup setup (12b).
+**NEXT UP:** ask Bilal how v49 (Home readouts) and v50 (interface sounds) feel on his iPhone. Remaining offered idea: online backup setup (12b, free Supabase project, guided taps).
 
 ---
 

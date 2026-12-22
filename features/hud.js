@@ -344,7 +344,7 @@ function paintRo(){
     const vEl = b.querySelector('.v'), changed = vEl.textContent && vEl.textContent !== v;
     b.querySelector('.k').textContent = k; vEl.textContent = v; b.querySelector('.s').textContent = s;
     vEl.classList.toggle('warn', !!warn);
-    b.setAttribute('aria-label', `${k}: ${v}${s ? ', '+s : ''}. Opens ${b.dataset.roGo === 'budget' ? 'Money' : b.dataset.roGo}`);
+    b.setAttribute('aria-label', `${k}: ${v}${s ? ', '+s : ''}. Opens ${({today:'Today', budget:'Money', reminders:'Reminders', food:'Food'})[b.dataset.roGo] || ''}`);
     if (changed && !still()){ vEl.classList.remove('pop'); void vEl.offsetWidth; vEl.classList.add('pop'); }
   });
 }
@@ -355,6 +355,64 @@ addEventListener('jarvis:brief-state', paintSoon);
 document.addEventListener('visibilitychange', ()=>{ if (!document.hidden) paintSoon(); });
 setInterval(()=>{ if (!document.hidden && document.body.classList.contains('at-home')) paintRo(); }, 30000);
 setTimeout(()=>{ const g = document.getElementById('hmApps'); try { if (g) new MutationObserver(paintSoon).observe(g, {childList:true}); } catch(e){} }, 0);   // Home redraws its icons after every change
+
+/* ---------- soft sci-fi interface sounds (v50) ----------
+   Off unless the user turns them on (Settings → Look → Interface sounds, or "turn on interface sounds").
+   Tiny synthesized chirps (Web Audio, no files): opening an app, going back to Home, moving between pages.
+   Safety, so they can never get in the way of the mic or Jarvis's voice:
+   - they only follow a real finger tap (voice-driven screen changes stay silent)
+   - never while Jarvis listens or talks, while a meeting is being recorded, or when the app is hidden
+   - the sound engine is only made after a tap with sounds on, and put to sleep again after each sound
+   - the audio session is never touched, so the iPhone's silent switch still mutes them */
+const sfx = {count:0};
+let actx = null, sleepT = 0, lastTap = 0;
+document.addEventListener('pointerdown', e=>{ if (!(e.target.closest && e.target.closest('#heroMic,#orb,#micBtn'))) lastTap = Date.now(); }, true);
+const soundsOn = ()=>!!(J.settings && J.settings.sounds);
+function quiet(){
+  const b = document.body.classList;
+  if (b.contains('is-listening') || b.contains('is-speaking') || b.contains('mt-recording') || document.hidden) return true;
+  try { if (window.speechSynthesis && speechSynthesis.speaking) return true; } catch(e){}
+  return false;
+}
+function engine(){
+  if (!actx){ const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; try { actx = new AC(); } catch(e){ return null; } }
+  if (actx.state === 'suspended') actx.resume().catch(()=>{});
+  clearTimeout(sleepT); sleepT = setTimeout(()=>{ try { if (actx && actx.state === 'running') actx.suspend(); } catch(e){} }, 1500);
+  return actx;
+}
+// one tone: frequency glide f1 → f2, soft attack, quick fade
+function tone(a, f1, f2, dur, type, vol, at){
+  const t = a.currentTime + 0.01 + (at||0), o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.02);
+}
+const SOUNDS = {
+  open: a=>{ tone(a, 520, 1040, .15, 'sine', .05); tone(a, 1560, 2350, .09, 'triangle', .018, .05); },
+  home: a=>{ tone(a, 990, 430, .17, 'sine', .045); tone(a, 1980, 1320, .07, 'triangle', .012, .02); },
+  push: a=>{ tone(a, 1250, 1650, .06, 'triangle', .028); },
+  back: a=>{ tone(a, 1500, 1050, .07, 'triangle', .026); },
+  on:   a=>{ [660, 880, 1320].forEach((f, i)=>tone(a, f, f*1.01, .09, 'sine', .045, i*.075)); }
+};
+function play(name, force){
+  const tapped = Date.now() - lastTap < 900; if (!force) lastTap = 0;   // each tap is good for one sound at most
+  if (!soundsOn() || quiet()) return;
+  if (!force && !tapped) return;
+  const a = engine(); if (!a || !SOUNDS[name]) return;
+  try { SOUNDS[name](a); sfx.count++; sfx.last = name; } catch(e){}
+}
+const sw = document.getElementById('sSounds');
+const syncSw = ()=>{ if (sw) sw.checked = soundsOn(); };
+syncSw();
+if (sw) sw.addEventListener('change', ()=>{ J.settings.sounds = sw.checked; J.save(); if (sw.checked) play('on', true); });
+J.addIntent((said, t)=>{
+  const s = String(t || said || '').toLowerCase().replace(/[.!?,]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^(?:jarvis |hey jarvis |please )+/, '').replace(/ please$/, '');
+  const m = s.match(/^(?:(turn|switch) (on|off) (?:the )?(?:interface|ui|app|sci-?fi|click) sounds?|(enable|disable|mute|unmute) (?:the )?(?:interface|ui|app|sci-?fi|click) sounds?|(?:turn|switch) (?:the )?(?:interface|ui|app|sci-?fi|click) sounds? (on|off))$/);
+  if (!m) return null;
+  const on = m[2] ? m[2] === 'on' : m[3] ? /^(enable|unmute)$/.test(m[3]) : m[4] === 'on';
+  J.settings.sounds = on; J.save(); syncSw();
+  return on ? 'Interface sounds on. You\'ll hear a soft sound when you open an app. Your iPhone\'s silent switch still mutes them.' : 'Interface sounds off.';
+});
 
 /* ---------- app icons fly in ---------- */
 let inT = 0;
@@ -380,6 +438,8 @@ function fx(cls, x, y, ms){
 function replay(el, cls, ms){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(()=>el.classList.remove(cls), ms); }
 function onGo(name, dir, changed){
   const from = last; last = name;
+  if (name === 'settings') syncSw();
+  if (changed) play(name === 'home' ? 'home' : from === 'home' ? 'open' : dir === 'back' ? 'back' : 'push');
   if (!changed || still()) return;
   const view = document.getElementById('v-'+name); if (!view) return;
   if (name === 'home'){ replay(view, 'hx-home', 600); playIcons(); return; }
@@ -409,6 +469,6 @@ function boot(){
 }
 boot();
 
-J.hud = { onGo, playIcons };
+J.hud = { onGo, playIcons, sfx };
 } catch(e){ console.error('hud', e); }
 })();

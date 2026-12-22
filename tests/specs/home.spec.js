@@ -185,3 +185,26 @@ test('v49: live readouts around the Home core show money, the next reminder and 
   await expect.poll(() => app.page.evaluate(() => window.Jarvis.current)).toBe('budget');
   expect(app.errors).toEqual([]);
 });
+
+test('v50: interface sounds are off by default, turn on by voice or switch, follow taps only and stay quiet while Jarvis talks', async ({ app }) => {
+  const count = () => app.page.evaluate(() => window.Jarvis.hud.sfx.count);
+  const tapApp = async () => { await app.go('home'); await app.page.locator('#hmApps .lx-app').first().click(); };
+  await tapApp();
+  expect(await count()).toBe(0);                                   // off by default
+  expect(await app.say('turn on interface sounds')).toMatch(/sounds on/i);
+  await app.go('settings');
+  await expect(app.page.locator('#sSounds')).toBeChecked();
+  await tapApp();
+  await expect.poll(count).toBe(1);                                // a tap that opens an app: one sound
+  await app.go('home');
+  expect(await count()).toBe(1);                                   // a screen change without a tap: silent
+  await app.page.evaluate(() => document.body.classList.add('is-speaking'));
+  await tapApp();
+  expect(await count()).toBe(1);                                   // never while Jarvis talks
+  await app.page.evaluate(() => document.body.classList.remove('is-speaking'));
+  expect(await app.say('turn off interface sounds')).toMatch(/sounds off/i);
+  await tapApp();
+  expect(await count()).toBe(1);
+  expect(await app.db()).toMatchObject({ settings: { sounds: false } });
+  expect(app.errors).toEqual([]);
+});
