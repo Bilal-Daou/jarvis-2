@@ -164,7 +164,31 @@ html[data-theme="dark"] .btn.ghost{box-shadow:inset 0 0 0 1px var(--line)}
 html[data-theme="dark"] input:not([type=range]):not([type=checkbox]):not([type=radio]):focus,html[data-theme="dark"] textarea:focus,html[data-theme="dark"] select:focus{border-color:rgba(94,231,255,.6)!important;box-shadow:0 0 0 3px rgba(94,231,255,.14),0 0 18px -4px rgba(94,231,255,.5)!important}
 html[data-theme="dark"] .empty{border-color:rgba(94,231,255,.2);background:rgba(94,231,255,.025)}
 html[data-theme="dark"] .empty .e-ic{background:rgba(94,231,255,.1);color:#8beeff;box-shadow:0 0 18px -4px rgba(94,231,255,.6)}
-:root[data-theme="dark"] .msg.ai{background:linear-gradient(180deg,rgba(14,34,58,.9),rgba(8,20,36,.9));border:1px solid rgba(94,231,255,.2)}
+/* ---------- Jarvis's answers as holograms (v48, dark only) ----------
+   A see-through cyan panel with faint scan lines and corner brackets that "prints" in from top to
+   bottom behind a bright scan line, with a short flicker. CSS only: the text is all there from the start. */
+:root[data-theme="dark"] .msg.ai{position:relative;color:#e4faff;text-shadow:0 0 12px rgba(94,231,255,.22);border:1px solid rgba(94,231,255,.3);
+  background:linear-gradient(${HUD},${HUD}) left 4px top 4px/8px 1.5px no-repeat,linear-gradient(${HUD},${HUD}) left 4px top 4px/1.5px 8px no-repeat,
+    linear-gradient(${HUD},${HUD}) right 4px bottom 4px/8px 1.5px no-repeat,linear-gradient(${HUD},${HUD}) right 4px bottom 4px/1.5px 8px no-repeat,
+    repeating-linear-gradient(180deg,rgba(94,231,255,.05) 0 1px,transparent 1px 3px),linear-gradient(165deg,rgba(16,40,68,.92),rgba(6,17,32,.9));
+  box-shadow:0 0 26px -8px rgba(94,231,255,.55),inset 0 0 24px rgba(94,231,255,.08);animation:holoIn .75s ease-out both}
+:root[data-theme="dark"] .msg.ai::after{content:"";position:absolute;left:-1px;right:-1px;top:0;height:2px;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,transparent,${HUD} 20%,#fff 50%,${HUD} 80%,transparent);box-shadow:0 0 12px 2px rgba(94,231,255,.8);animation:holoScan .75s ease-out}
+:root[data-theme="dark"] .msg.ai .who{display:flex;align-items:center;gap:6px;margin:1px 0 5px;font-size:10px;font-weight:var(--fw-bold);letter-spacing:.22em;text-transform:uppercase;color:#7fe9ff;text-shadow:0 0 8px rgba(94,231,255,.6)}
+:root[data-theme="dark"] .msg.ai .who::before{content:"";width:6px;height:6px;border-radius:50%;background:${HUD};box-shadow:0 0 8px ${HUD}}
+:root[data-theme="dark"] .msg.ai:last-child .who::before{animation:hudBlink 1.6s ease-in-out infinite}
+:root[data-theme="dark"] .msg.ai .say-btn{color:#9befff}
+@keyframes holoIn{0%{opacity:.3;clip-path:inset(0 0 100% 0)}65%{opacity:.9;clip-path:inset(0 0 0 0)}72%{opacity:.55}80%{opacity:1}86%{opacity:.8}100%{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes holoScan{0%{top:0;opacity:1}65%{top:calc(100% - 2px);opacity:1}100%{top:calc(100% - 2px);opacity:0}}
+html[data-theme="dark"] .msg.me{box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 60%,${HUD}),0 6px 20px -8px var(--accent)}
+/* the chat sheet's title becomes a HUD header with a small core that pulses while Jarvis talks or listens */
+html[data-theme="dark"] .sheet-head b{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.32em;text-transform:uppercase;color:#e4faff;text-shadow:0 0 12px rgba(94,231,255,.6)}
+html[data-theme="dark"] .sheet-head b::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#e8fdff 0 22%,${HUD} 40%,rgba(94,231,255,.15) 72%);box-shadow:0 0 0 1.5px rgba(94,231,255,.5),0 0 12px ${HUD}}
+html[data-theme="dark"] body.is-speaking .sheet-head b::before{animation:holoCore .5s ease-in-out infinite alternate}
+html[data-theme="dark"] body.is-listening .sheet-head b::before{animation:holoCore 1s ease-in-out infinite alternate}
+@keyframes holoCore{from{transform:scale(.85);box-shadow:0 0 0 1.5px rgba(94,231,255,.5),0 0 8px ${HUD}}to{transform:scale(1.25);box-shadow:0 0 0 2px rgba(94,231,255,.8),0 0 22px 4px ${HUD}}}
+html[data-theme="dark"] .voice-stage .wave i{background:${HUD};box-shadow:0 0 8px ${HUD}}
+html[data-theme="dark"] .voice-stage .live{color:#a9dcea}
 html[data-theme="dark"] .sheet,html[data-theme="dark"] .modal .box{box-shadow:0 -1px 0 rgba(94,231,255,.45),0 -10px 40px -10px rgba(94,231,255,.25),0 -20px 60px rgba(0,0,0,.5)}
 /* top bar: cyan back link, glowing hairline when scrolled */
 html[data-theme="dark"] .jv-back{color:#8beeff;text-shadow:0 0 10px rgba(94,231,255,.45)}
@@ -177,7 +201,7 @@ html[data-theme="dark"] .orb.fab svg{filter:drop-shadow(0 0 6px ${HUD})}
 html[data-theme="dark"] body:not(.is-listening) .orb.fab::before{border:1.5px dashed rgba(94,231,255,.5);animation:hudSpin 14s linear infinite}
 
 @media (prefers-reduced-motion:reduce){
-  .hud-rings *,.hud-rings,.lx-grid::after,.view>h2::after,.fd-top h2::after,.rcpt-head h2::after,.fin-head h2::after,.orb.fab::before,.lx-grid.hx-in .lx-app,.lx-grid.hx-in .lx-ic,.view.active.hx-open,.view.active.hx-open>*,#v-home.active.hx-home,.hud-status i{animation:none!important}
+  .hud-rings *,.hud-rings,.lx-grid::after,.msg.ai,.msg.ai::after,.msg.ai .who::before,.sheet-head b::before,.view>h2::after,.fd-top h2::after,.rcpt-head h2::after,.fin-head h2::after,.orb.fab::before,.lx-grid.hx-in .lx-app,.lx-grid.hx-in .lx-ic,.view.active.hx-open,.view.active.hx-open>*,#v-home.active.hx-home,.hud-status i{animation:none!important}
   .hx-flash,.hx-beam,#hudBoot{display:none!important}
 }
 `);

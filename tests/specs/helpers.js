@@ -64,7 +64,7 @@ const test = base.extend({
       sessionStorage.setItem('__seeded', '1');
       localStorage.clear();
       localStorage.setItem('jarvis2', JSON.stringify({ notes: [], reminders: [], expenses: [],
-        settings: { name: 'Sam', currency: '$', budget: 0, speak: false, rate: 1, pitch: 1, voice: '', theme, accent: '#6d5dfc', setupDone: true, hudDark: 1 } }));
+        settings: { name: 'Sam', currency: '$', budget: 0, speak: false, rate: 1, pitch: 1, voice: '', theme, accent: '#6d5dfc', setupDone: true, hudDark: 1, hudBlue: 1 } }));
       // no real speech in tests
       try { window.speechSynthesis.speak = () => {}; } catch (e) {}
     }, theme);

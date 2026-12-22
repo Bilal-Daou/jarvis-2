@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
-<meta name="jv-ver" content="47">
+<meta name="jv-ver" content="48">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#07090f">
@@ -28,7 +28,7 @@
    --------------------------------------------------------------------- */
 :root{
   /* brand + status colours */
-  --accent:#6d5dfc; --accent2:#22d3ee; --accent-soft:rgba(109,93,252,.16);
+  --accent:#0a84ff; --accent2:#5ee7ff; --accent-soft:rgba(10,132,255,.16);
   --on-accent:#fff; /* text on accent-filled buttons; applyTheme() makes it dark for the light accents (blue, green, orange) */
   --good:#22c55e; --warn:#f59e0b; --bad:#f43f5e; --info:#0a84ff;
   --good-soft:color-mix(in srgb,var(--good) 14%,transparent); --bad-soft:color-mix(in srgb,var(--bad) 13%,transparent); --warn-soft:color-mix(in srgb,var(--warn) 15%,transparent);
@@ -950,7 +950,7 @@ html,body{overscroll-behavior-x:none}
     </div>
     <div class="set-group"><div class="set-row wrap"><div class="lbl"><b>Debug report</b><small>What the mic and voice did, for fixing problems. No words you said.</small></div><button class="btn ghost" id="dbgShow">Show</button><button class="btn ghost" id="dbgCopy">Copy</button><button class="btn ghost" id="dbgClear">Clear</button></div>
       <pre id="dbgBox" hidden style="white-space:pre-wrap;font-size:var(--fs-2xs);max-height:60vh;overflow:auto;margin:0;padding:10px"></pre></div>
-    <p class="jv-foot">Jarvis 2.0 · version 47<br>Your data stays on this device.</p>
+    <p class="jv-foot">Jarvis 2.0 · version 48<br>Your data stays on this device.</p>
     <input type="file" id="importFile" accept="application/json" hidden>
   </section>
 </div>
@@ -986,7 +986,7 @@ window.jvLog = function(m){ try { const k='jarvis2-debuglog', a=JSON.parse(local
    DATA (saved only on this device)
    ========================================================= */
 const KEY = 'jarvis2';
-const DEFAULT_SETTINGS = {name:'there', currency:'$', budget:0, speak:true, rate:1, pitch:1, voice:'', theme:'dark', accent:'#6d5dfc', convo:true};
+const DEFAULT_SETTINGS = {name:'there', currency:'$', budget:0, speak:true, rate:1, pitch:1, voice:'', theme:'dark', accent:'#0a84ff', convo:true};
 let db = {notes:[], reminders:[], expenses:[], settings:{...DEFAULT_SETTINGS}};
 try {
   const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
@@ -1000,6 +1000,9 @@ const S = db.settings;
 // v46: the dark HUD look is Jarvis's standard, whatever the phone is set to. Everyone is moved to it once;
 // picking Light (or Auto) afterwards in Settings is kept.
 if (!S.hudDark){ S.theme = 'dark'; S.hudDark = 1; try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e){} }
+// v48: Jarvis blue is the standard colour. Whoever still has the old default purple is moved to it once;
+// picking another colour afterwards in Settings is kept.
+if (!S.hudBlue){ if (!S.accent || S.accent === '#6d5dfc') S.accent = '#0a84ff'; S.hudBlue = 1; try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e){} }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e){} }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
 const $ = id => document.getElementById(id);
@@ -2895,9 +2898,9 @@ function checkReminders(){
 setInterval(checkReminders, 10000);
 
 /* ---------- settings ---------- */
-const ACCENTS = ['#6d5dfc','#0ea5e9','#22c55e','#f59e0b','#f43f5e','#ec4899'];
+const ACCENTS = ['#0a84ff','#6d5dfc','#0ea5e9','#22c55e','#f59e0b','#f43f5e','#ec4899'];
 /* each accent gets a matching second color for gradients (the orb's shimmer, progress bars), so no combination looks muddy */
-const ACCENT2 = {'#6d5dfc':'#22d3ee', '#0ea5e9':'#6d5dfc', '#22c55e':'#14b8a6', '#f59e0b':'#f43f5e', '#f43f5e':'#f59e0b', '#ec4899':'#8b5cf6'};
+const ACCENT2 = {'#0a84ff':'#5ee7ff', '#6d5dfc':'#22d3ee', '#0ea5e9':'#6d5dfc', '#22c55e':'#14b8a6', '#f59e0b':'#f43f5e', '#f43f5e':'#f59e0b', '#ec4899':'#8b5cf6'};
 /* blue, green and orange are too light for white text (under 3:1), so buttons on them get a dark text color,
    and light theme's accent text (links, Back, "+") gets mixed with more black: the % kept of the accent, each reaching 4.5:1 */
 const LIGHT_ACCENT_INK = {'#0ea5e9':'62%', '#22c55e':'58%', '#f59e0b':'55%'};
@@ -2916,7 +2919,7 @@ function applyTheme(){
 }
 function syncSettings(){
   $('sSpeak').checked = S.speak; $('sConvo').checked = S.convo !== false; $('sRate').value = S.rate; $('sPitch').value = S.pitch; $('sName').value = /^there$/i.test(S.name||'') ? '' : S.name; if (![...$('sCur').options].some(o=>o.value===S.currency)) $('sCur').add(new Option(S.currency, S.currency)); $('sCur').value = S.currency; $('sBudget').value = S.budget||''; $('sTheme').value = S.theme;
-  $('swatches').innerHTML = ACCENTS.map(c=>`<button style="background:${c};color:${c}" class="${c===S.accent?'on':''}" data-accent="${c}" aria-label="Accent color ${['purple','blue','green','orange','red','pink'][ACCENTS.indexOf(c)]}"></button>`).join('');
+  $('swatches').innerHTML = ACCENTS.map(c=>`<button style="background:${c};color:${c}" class="${c===S.accent?'on':''}" data-accent="${c}" aria-label="Accent color ${['Jarvis blue','purple','sky blue','green','orange','red','pink'][ACCENTS.indexOf(c)]}"></button>`).join('');
   document.querySelectorAll('[data-accent]').forEach(b=>b.onclick=()=>{ S.accent=b.dataset.accent; save(); applyTheme(); syncSettings(); });
   const p = ('Notification' in window) ? Notification.permission : 'unsupported';
   $('notifState').textContent = p==='granted'?'On. You will get pop-up alerts.':p==='denied'?'Blocked in your browser settings.':p==='unsupported'?'Add Jarvis to your home screen to get alerts.':'Pop-up alerts on this device';

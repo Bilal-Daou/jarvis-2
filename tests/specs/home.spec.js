@@ -162,3 +162,14 @@ test('v46: everyone is moved to the dark HUD look once, and can still pick Light
   await expect.poll(() => app.page.evaluate(() => document.documentElement.dataset.theme)).toBe('light');   // their own choice is kept
   expect(app.errors).toEqual([]);
 });
+
+test('v48: the old default purple becomes Jarvis blue once; a colour picked afterwards is kept', async ({ app }) => {
+  const accent = () => app.page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim());
+  await app.page.evaluate(() => { const d = JSON.parse(localStorage.getItem('jarvis2')); d.settings.accent = '#6d5dfc'; delete d.settings.hudBlue; localStorage.setItem('jarvis2', JSON.stringify(d)); });
+  await app.reload();
+  await expect.poll(accent).toBe('#0a84ff');
+  await app.page.evaluate(() => { const d = JSON.parse(localStorage.getItem('jarvis2')); d.settings.accent = '#6d5dfc'; localStorage.setItem('jarvis2', JSON.stringify(d)); });
+  await app.reload();
+  await expect.poll(accent).toBe('#6d5dfc');   // purple picked again on purpose: kept
+  expect(app.errors).toEqual([]);
+});

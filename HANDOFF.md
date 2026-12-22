@@ -182,7 +182,7 @@ All of this is live and passed automated tests plus separate reviewer checks. It
 
 ---
 
-## 6. WHAT'S IN PROGRESS (updated 22 Dec 2026, live = v47)
+## 6. WHAT'S IN PROGRESS (updated 22 Dec 2026, live = v48)
 
 **Nothing is half-built.** v44 (6 Dec 2026) merged meeting notes (`features/meetings.js`, its own HANDOFF section below) and the reliable test suite (all 112 checks green in ~3 min on the first full run). Meeting notes still needs Bilal's real-iPhone test; it has never been tried with a real Gemini key.
 
@@ -211,6 +211,13 @@ All of this is live and passed automated tests plus separate reviewer checks. It
 - Floating mic `.orb.fab` = mini reactor (dark glass core, cyan rim, slowly turning dashed ring via `::before` only when not listening; the listening/speaking aura is untouched).
 - Screenshot script for checking looks: Playwright with `channel:'chrome'` (the bundled Chromium isn't installed), 390×844, reduced motion. 114/114 tests pass.
 - **Next:** ask Bilal how v47 feels on his iPhone. Remaining ideas: bigger reactor core, micro-animations, maybe drop the plain Light style. Purple accent fills (buttons, "Snap your food") still use the user's accent colour; could tint them cyan if he wants it all blue.
+
+**v48 (22 Dec 2026, published): hologram answers + Jarvis blue.** Bilal liked v47 and asked for more wow.
+- Jarvis's chat answers (`.msg.ai`, dark only) are hologram panels: scan lines, small corner brackets, a "JARVIS" label (`.who`, hidden in light), and they print in top→bottom behind a scan line (`holoIn`/`holoScan`), CSS only, so the text is in the DOM at once (tests read it straight away).
+- The chat sheet title is a HUD header "J A R V I S" with a small core (`.sheet-head b::before`) that pulses on `body.is-speaking` / `body.is-listening` (read only). The sheet's voice wave is cyan.
+- **Jarvis blue `#0a84ff` is the new default accent** (`DEFAULT_SETTINGS`, CSS `--accent`, first in `ACCENTS`, `ACCENT2` = `#5ee7ff`). One-time switch next to the v46 one: if `S.hudBlue` isn't set and the accent is the old default purple `#6d5dfc`, it becomes blue; picking any colour later is kept. Tests seed `hudBlue: 1`; new check in `home.spec.js`. 116 checks.
+- Each app keeps its own colour (e.g. Money's trend bars use `--c-money`, purple). That's on purpose.
+- **Ideas Bilal was offered next:** a live HUD readout around the Home core (weather, budget left, next reminder); optional soft sci-fi UI sounds (off by default, switch in Settings); setting up the online backup (section 12b).
 
 **DONE + PUBLISHED as v45 (22 Dec 2026): the HUD look, in `features/hud.js`.** It covers items 1–8 below. Test screenshots were taken with Playwright at 390×844, because the in-app preview pane crops after you navigate. All 112 checks pass.
 **Original brief (22 Dec 2026): the "wow" Jarvis look (HUD / futuristic). Bilal saw the v45 launcher and said it's "so basic". He wants high-tech AI visuals and elegant, cinematic movement between screens.**
@@ -242,13 +249,13 @@ Plan agreed in the old session (visual only; don't touch voice/mic/speech/convo 
    - Preview with `.claude/launch.json` "jarvis" at iPhone size, dark and light.
    - Send screenshots with SendUserFile.
    - Motion can't be judged from screenshots. Offer to publish so he can feel it on his iPhone (it's easy to revert).
-**State of git (22 Dec 2026):** everything is committed and published on `main` + `gh-pages`. Live = v47. Next release = v48.
+**State of git (22 Dec 2026):** everything is committed and published on `main` + `gh-pages`. Live = v48. Next release = v49.
 
 **Waiting on Bilal:** he tested v43 conversation mode on his iPhone and it works. He hasn't decided on the native app (App Store), the rebrand/new name, or accounts and payments.
 
 **Working style (Bilal):** ONE session at a time. Don't start side sessions unless he asks. At ~30% context: update HANDOFF, hand off to a new session, and the new session archives the old one.
 
-**NEXT UP:** ask Bilal how v47 (HUD on every inner page) feels on his iPhone, then push the HUD style further (ideas under v47 above).
+**NEXT UP:** ask Bilal how v48 (hologram answers, Jarvis blue) feels on his iPhone, then offer the ideas listed under v48.
 
 ---
 
