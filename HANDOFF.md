@@ -182,7 +182,7 @@ All of this is live and passed automated tests plus separate reviewer checks. It
 
 ---
 
-## 6. WHAT'S IN PROGRESS (updated 22 Dec 2026, live = v51)
+## 6. WHAT'S IN PROGRESS (updated 22 Dec 2026, live = v52)
 
 **Nothing is half-built.** v44 (6 Dec 2026) merged meeting notes (`features/meetings.js`, its own HANDOFF section below) and the reliable test suite (all 112 checks green in ~3 min on the first full run). Meeting notes still needs Bilal's real-iPhone test; it has never been tried with a real Gemini key.
 
@@ -232,6 +232,11 @@ All of this is live and passed automated tests plus separate reviewer checks. It
 
 **v51 (22 Dec 2026, published): sounds made mic-safe.** Bilal's v50 Debug report was healthy (mic heard every time, convo 3 rounds, X clean; first mic after opening the app took 2–5 s to start, not caused by us). But v50's sounds made their OWN AudioContext and suspended it 1.5 s after each sound, and suspending an AudioContext broke iPhone recognition before (v17/v22 lessons above). v51: no own engine; sounds borrow `Jarvis.calendar.audio` only when it is already `running`, never resume or suspend it. Each sound logs `ui sound: <name>` in the Debug report. The test checks the shared engine is still running after a sound.
 
+**v52 (22 Dec 2026, published): three fixes from Bilal's iPhone.** Bilal heard the sounds: "just right", keep them as they are.
+- **Tap an answer to stop Jarvis talking** (index.html click handler, the `.msg.ai` line): while `speechSynthesis.speaking`, a tap on an answer calls `stopSpeaking()` + `convoEnd('answer tapped')` (so the mic doesn't reopen), logs `answer tap: stop`. His v51 report showed 5 taps on an answer that did nothing. New check in `convo.spec.js`. **Touches voice code: needs his iPhone test.**
+- **Settings → Look → Color:** 7 colours no longer fit beside the word "Color" (it showed "Colc"). The row has class `swatch-row`: circles on their own line under the label (NOT `sw-row`: that class is the swipe-to-delete row).
+- **Sync toast "one part was unreadable"** (shows on every Action Button open): `syncMessage()` in health.js now names the part ("couldn't read sleep"), and `applySections()` logs `sync: steps=ok, heart=ok, sleep=NO (unreadable dates) n0...` in the Debug report (results and counts only, never values). Most likely sleep or alarms (shortcut step names for those were never verified). **Next:** read his next Debug report's `sync:` line, then fix that block's reader or the shortcut step.
+
 **DONE + PUBLISHED as v45 (22 Dec 2026): the HUD look, in `features/hud.js`.** It covers items 1–8 below. Test screenshots were taken with Playwright at 390×844, because the in-app preview pane crops after you navigate. All 112 checks pass.
 **Original brief (22 Dec 2026): the "wow" Jarvis look (HUD / futuristic). Bilal saw the v45 launcher and said it's "so basic". He wants high-tech AI visuals and elegant, cinematic movement between screens.**
 Plan agreed in the old session (visual only; don't touch voice/mic/speech/convo code):
@@ -262,13 +267,13 @@ Plan agreed in the old session (visual only; don't touch voice/mic/speech/convo 
    - Preview with `.claude/launch.json` "jarvis" at iPhone size, dark and light.
    - Send screenshots with SendUserFile.
    - Motion can't be judged from screenshots. Offer to publish so he can feel it on his iPhone (it's easy to revert).
-**State of git (22 Dec 2026):** everything is committed and published on `main` + `gh-pages`. Live = v51. Next release = v52.
+**State of git (22 Dec 2026):** everything is committed and published on `main` + `gh-pages`. Live = v52. Next release = v53.
 
 **Waiting on Bilal:** he tested v43 conversation mode on his iPhone and it works. He hasn't decided on the native app (App Store), the rebrand/new name, or accounts and payments.
 
 **Working style (Bilal):** ONE session at a time. Don't start side sessions unless he asks. At ~30% context: update HANDOFF, hand off to a new session, and the new session archives the old one.
 
-**NEXT UP:** ask Bilal whether he hears the interface sounds (v51) and how v49's Home readouts feel; read any Debug report for `ui sound:` lines next to mic events. Remaining offered idea: online backup setup (12b, free Supabase project, guided taps).
+**NEXT UP:** Bilal tests v52 on his iPhone: tap an answer while Jarvis talks (does it stop?), and opens Jarvis with the Action Button so the toast says which part couldn't be read; read the `sync:` line in his Debug report and fix that part. Remaining offered idea: online backup setup (12b, free Supabase project, guided taps).
 
 ---
 

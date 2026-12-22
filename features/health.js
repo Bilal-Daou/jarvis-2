@@ -342,6 +342,8 @@ function applySections(dec, size){
   const parts = Object.keys(got);
   st.syncedAt = now; st.syncCount = (st.syncCount || 0) + 1;
   st.last = {at: now, got, size: size || 0, via: dec.via, unknown: dec.unknown.slice(0, 6), empty: !parts.length};
+  // v52: the Debug report shows each part's result (ok / why and how many items, never the values themselves)
+  try { if (window.jvLog) jvLog('sync: ' + (parts.map(k => k + '=' + (got[k].ok ? 'ok' : 'NO (' + (got[k].why || 'could not read') + ')') + (got[k].n != null ? ' n' + got[k].n : '') + (got[k].bad ? ' bad' + got[k].bad : '')).join(', ') || 'nothing') + (dec.unknown.length ? ' · unknown blocks: ' + dec.unknown.length : '')); } catch(e){}
   J.save();
   return st.last;
 }
@@ -361,9 +363,11 @@ function syncMessage(last){
   if (g.sleep && g.sleep.ok && !g.sleep.none) bits.push(`${hm(g.sleep.v)} sleep`);
   if (g.heart && g.heart.ok) bits.push(`${g.heart.v} bpm resting`);
   if (g.alarms && g.alarms.ok) bits.push(`${plural(g.alarms.n, 'alarm')}`);
-  const bad = Object.keys(g).filter(k => !g[k].ok).length;
+  const badKeys = Object.keys(g).filter(k => !g[k].ok), bad = badKeys.length;
   if (!bits.length) return bad ? 'Synced, but I could not read it. Open Health → Check the last sync.' : 'Synced from your iPhone';
-  return 'Synced · ' + bits.slice(0, 3).join(' · ') + (bad ? ' · one part was unreadable' : '');
+  // v52: say WHICH part couldn't be read, instead of "one part was unreadable"
+  const LBL = {calendar:'calendar', steps:'steps', energy:'energy', heart:'heart rate', weight:'weight', sleep:'sleep', workouts:'workouts', alarms:'alarms'};
+  return 'Synced · ' + bits.slice(0, 3).join(' · ') + (bad ? ' · couldn\'t read ' + badKeys.map(k => LBL[k] || k).join(' and ') : '');
 }
 let pendingMsg = '';
 function readHash(fromEvent){

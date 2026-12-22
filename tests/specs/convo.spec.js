@@ -231,3 +231,23 @@ test('conversation mode: a "One moment…" answer waits for the real answer befo
   expect(log).toMatch(/convo: waiting for the full answer/);
   expect(app.errors).toEqual([]);
 });
+
+test('v52: tapping an answer while Jarvis talks stops the voice and ends conversation mode', async ({ app }) => {
+  const { page } = app;
+  await setup(app, { quiet: 8000 });
+  await page.evaluate(() => { __fake.speakMs = 5000; });   // a long answer
+  await page.locator('#heroMic').click();
+  await expect.poll(() => recCount(page)).toBe(1);
+  await micLive(page);
+  await lastRec(page, "what's my name");
+  await expect.poll(() => page.evaluate(() => __fake.speaking)).toBe(true);
+  await page.locator('#chat .msg.ai').last().click();          // tap the answer
+  await expect.poll(() => page.evaluate(() => __fake.speaking)).toBe(false);
+  await expect.poll(() => st(page)).toMatchObject({ on: false });
+  await page.waitForTimeout(400);
+  expect(await recCount(page)).toBe(1);                         // the mic did not open again
+  await expect(page.locator('body')).not.toHaveClass(/is-listening/);
+  await page.locator('#chat .msg.ai').last().click();          // a tap when quiet does nothing
+  expect(await page.evaluate(() => __fake.speaking)).toBe(false);
+  expect(app.errors).toEqual([]);
+});

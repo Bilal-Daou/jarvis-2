@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
-<meta name="jv-ver" content="51">
+<meta name="jv-ver" content="52">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#07090f">
@@ -462,6 +462,9 @@ input[type=range]{width:120px;accent-color:var(--accent)}
 .switch input:checked+span::after{transform:translateX(20px)}
 .switch input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
 .swatches{display:flex;gap:9px;flex:none}
+/* v52: seven colours: the circles get their own line under "Color", lined up with the label */
+.set-row.swatch-row{flex-wrap:wrap;row-gap:12px}.set-row.swatch-row .lbl{flex:1}
+.set-row.swatch-row .swatches{flex:1 0 calc(100% - 49px);margin-left:49px;justify-content:space-between;padding:2px 2px 4px}
 @media (max-width:380px){.swatches{gap:7px}.swatches button{width:24px;height:24px}.set-row input[type=number],.set-row input[type=text]{width:100px}}
 .swatches button{width:28px;height:28px;border-radius:50%;border:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:transform .2s var(--spring)}
 .swatches button.on{box-shadow:0 0 0 2px var(--bg2),0 0 0 4px currentColor;transform:scale(.9)}
@@ -939,7 +942,7 @@ html,body{overscroll-behavior-x:none}
     <div class="section-h"><h3>Look</h3></div>
     <div class="set-group">
       <div class="set-row"><div class="set-ic" style="background:#5e5ce6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></div><div class="lbl"><b>Theme</b></div><select id="sTheme" aria-label="Theme"><option value="dark">Dark</option><option value="light">Light</option><option value="auto">Match phone</option></select></div>
-      <div class="set-row"><div class="set-ic" style="background:#af52de"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.2-1-1.5-1-2.6 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.1" fill="currentColor"/><circle cx="10.5" cy="7.3" r="1.1" fill="currentColor"/><circle cx="15" cy="7.8" r="1.1" fill="currentColor"/></svg></div><div class="lbl"><b>Color</b></div><div class="swatches" id="swatches"></div></div>
+      <div class="set-row swatch-row"><div class="set-ic" style="background:#af52de"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.2-1-1.5-1-2.6 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.1" fill="currentColor"/><circle cx="10.5" cy="7.3" r="1.1" fill="currentColor"/><circle cx="15" cy="7.8" r="1.1" fill="currentColor"/></svg></div><div class="lbl"><b>Color</b></div><div class="swatches" id="swatches"></div></div>
       <div class="set-row"><div class="set-ic" style="background:#30b0c7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h2l2-5 3 10 3-13 3 11 2-3h3"/></svg></div><div class="lbl"><b>Interface sounds</b><small>Soft sci-fi sounds when you open apps</small></div><label class="switch"><input type="checkbox" id="sSounds" aria-label="Interface sounds"><span></span></label></div>
     </div>
 
@@ -951,7 +954,7 @@ html,body{overscroll-behavior-x:none}
     </div>
     <div class="set-group"><div class="set-row wrap"><div class="lbl"><b>Debug report</b><small>What the mic and voice did, for fixing problems. No words you said.</small></div><button class="btn ghost" id="dbgShow">Show</button><button class="btn ghost" id="dbgCopy">Copy</button><button class="btn ghost" id="dbgClear">Clear</button></div>
       <pre id="dbgBox" hidden style="white-space:pre-wrap;font-size:var(--fs-2xs);max-height:60vh;overflow:auto;margin:0;padding:10px"></pre></div>
-    <p class="jv-foot">Jarvis 2.0 · version 51<br>Your data stays on this device.</p>
+    <p class="jv-foot">Jarvis 2.0 · version 52<br>Your data stays on this device.</p>
     <input type="file" id="importFile" accept="application/json" hidden>
   </section>
 </div>
@@ -2220,7 +2223,9 @@ document.addEventListener('click', e=>{
   const sb = e.target.closest('.say-btn'); if (sb){ e.stopPropagation(); const t = ((sb.closest('[data-say]')||{}).dataset||{}).say || ''; let busy = false; try { busy = speechSynthesis.speaking; } catch(_){}
     if (busy && nowSayingText === t){ jvLog('speaker tap: stop'); stopSpeaking(); return; }
     jvLog('speaker tap: play (was speaking: '+busy+')'); const was = S.speak; S.speak = true; speak(t); S.speak = was; return; }
-  if (e.target.closest('.msg.ai')){ let busy = '?'; try { busy = speechSynthesis.speaking; } catch(_){} jvLog('tapped an answer (not the speaker), speaking: '+busy); }
+  // v52: tapping an answer while Jarvis talks stops the voice (and conversation mode, so the mic doesn't open again)
+  if (e.target.closest('.msg.ai')){ let busy = '?'; try { busy = speechSynthesis.speaking; } catch(_){} jvLog('tapped an answer (not the speaker), speaking: '+busy);
+    if (busy === true){ jvLog('answer tap: stop'); stopSpeaking(); convoEnd('answer tapped'); return; } }
   const dn = e.target.closest('[data-done]'); if (dn){ haptic(12); completeReminder(dn.dataset.done); return; }
   const sn = e.target.closest('[data-snooze]'); if (sn){ const r = db.reminders.find(x=>x.id===sn.dataset.snooze); r.at = Math.max(Date.now(), r.at) + 6e5; r.done=false; r.fired=false; save(); renderAll(); toast('Snoozed 10 minutes'); return; }
   const en = e.target.closest('[data-edit-note]'); if (en){ openNoteModal(db.notes.find(x=>x.id===en.dataset.editNote)); return; }
