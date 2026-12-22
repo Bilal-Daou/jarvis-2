@@ -2021,9 +2021,9 @@ function renderApps(){
   const el = $('hmApps'); if (!el) return;
   const known = new Set(['today','budget','notes','reminders','settings', ...plugins.views.map(v=>v.id)]);
   let od = 0; try { od = overdue().length; } catch(e){}
-  const html = LAUNCH.filter(a=>known.has(a.id)).map(a=>{
+  const html = LAUNCH.filter(a=>known.has(a.id)).map((a, i)=>{
     const m = MENU[a.id] || {}, c = a.c || m.c || '#8e8e93', info = appInfo(a.id), badge = a.id==='reminders' && od ? `<span class="lx-badge" aria-label="${od} overdue">${od}</span>` : '';
-    return `<button class="lx-app" role="listitem" data-go="${a.id}" style="--c:${c}" aria-label="${esc(a.t)}${info?', '+esc(info):''}"><span class="lx-ic">${IC[a.ic||m.ic]||IC.coin}${badge}</span><span class="lx-t">${esc(a.t)}</span><span class="lx-s">${esc(info)||'&nbsp;'}</span></button>`;
+    return `<button class="lx-app" role="listitem" data-go="${a.id}" style="--c:${c};--i:${i}" aria-label="${esc(a.t)}${info?', '+esc(info):''}"><span class="lx-ic">${IC[a.ic||m.ic]||IC.coin}${badge}</span><span class="lx-t">${esc(a.t)}</span><span class="lx-s">${esc(info)||'&nbsp;'}</span></button>`;
   }).join('');
   if (el.dataset.h !== html){ el.innerHTML = html; el.dataset.h = html; }
 }
@@ -2142,6 +2142,7 @@ function go(name, opts){
   document.querySelectorAll('.nav .tab').forEach(b=>{ const on = b.dataset.go===tab; b.classList.toggle('active', on); if (on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
   $('nav').classList.toggle('on-home', name==='home'); document.body.classList.toggle('at-home', name==='home');
   updateBar();
+  try { Jarvis.hud && Jarvis.hud.onGo(name, navDir, changed); } catch(e){}   // v45 HUD transitions (look only)
   if (!$('sheet').classList.contains('open')){ if (changed) window.scrollTo(0, 0); else window.scrollTo({top:0, behavior:'smooth'}); }
   onScroll(); syncTrap();
 }
@@ -2980,6 +2981,7 @@ if ('serviceWorker' in navigator && location.protocol==='https:') navigator.serv
 window.jarvisHandle = handle; window.jarvisDB = ()=>db; window.jarvisNav = ()=>({current, navStack}); // for testing
 </script>
 <!-- FEATURES (each file registers itself with window.Jarvis) -->
+<script src="features/hud.js"></script>
 <script src="features/brief.js"></script>
 <script src="features/habits.js"></script>
 <script src="features/finance.js"></script>
