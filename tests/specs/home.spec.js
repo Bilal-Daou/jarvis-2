@@ -152,3 +152,13 @@ test('swipe left also deletes food entries and reminders, each with Undo', async
   await expect.poll(reminders).toBe(1);
   expect(app.errors).toEqual([]);
 });
+
+test('v46: everyone is moved to the dark HUD look once, and can still pick Light afterwards', async ({ app }) => {
+  await app.page.evaluate(() => { const d = JSON.parse(localStorage.getItem('jarvis2')); d.settings.theme = 'light'; delete d.settings.hudDark; localStorage.setItem('jarvis2', JSON.stringify(d)); });
+  await app.page.reload();
+  await expect.poll(() => app.page.evaluate(() => document.documentElement.dataset.theme)).toBe('dark');
+  await app.page.evaluate(() => { const d = JSON.parse(localStorage.getItem('jarvis2')); d.settings.theme = 'light'; localStorage.setItem('jarvis2', JSON.stringify(d)); });
+  await app.page.reload();
+  await expect.poll(() => app.page.evaluate(() => document.documentElement.dataset.theme)).toBe('light');   // their own choice is kept
+  expect(app.errors).toEqual([]);
+});

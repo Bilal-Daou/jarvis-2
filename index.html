@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
-<meta name="jv-ver" content="45">
+<meta name="jv-ver" content="46">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#07090f">
@@ -950,7 +950,7 @@ html,body{overscroll-behavior-x:none}
     </div>
     <div class="set-group"><div class="set-row wrap"><div class="lbl"><b>Debug report</b><small>What the mic and voice did, for fixing problems. No words you said.</small></div><button class="btn ghost" id="dbgShow">Show</button><button class="btn ghost" id="dbgCopy">Copy</button><button class="btn ghost" id="dbgClear">Clear</button></div>
       <pre id="dbgBox" hidden style="white-space:pre-wrap;font-size:var(--fs-2xs);max-height:60vh;overflow:auto;margin:0;padding:10px"></pre></div>
-    <p class="jv-foot">Jarvis 2.0 · version 45<br>Your data stays on this device.</p>
+    <p class="jv-foot">Jarvis 2.0 · version 46<br>Your data stays on this device.</p>
     <input type="file" id="importFile" accept="application/json" hidden>
   </section>
 </div>
@@ -997,6 +997,9 @@ try {
   db.reminders.forEach(r=>{ if (!r.repeat) r.repeat = 'none'; });
 } catch(e){}
 const S = db.settings;
+// v46: the dark HUD look is Jarvis's standard, whatever the phone is set to. Everyone is moved to it once;
+// picking Light (or Auto) afterwards in Settings is kept.
+if (!S.hudDark){ S.theme = 'dark'; S.hudDark = 1; try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e){} }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e){} }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
 const $ = id => document.getElementById(id);
