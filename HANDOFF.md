@@ -273,7 +273,9 @@ Plan agreed in the old session (visual only; don't touch voice/mic/speech/convo 
 
 **Working style (Bilal):** ONE session at a time. Don't start side sessions unless he asks. At ~30% context: update HANDOFF, hand off to a new session, and the new session archives the old one.
 
-**NEXT UP:** Bilal tests v52 on his iPhone: tap an answer while Jarvis talks (does it stop?), and opens Jarvis with the Action Button so the toast says which part couldn't be read; read the `sync:` line in his Debug report and fix that part. Remaining offered idea: online backup setup (12b, free Supabase project, guided taps).
+**Online backup / sync is ON (confirmed by Bilal, 22 Dec 2026):** his Action Button (Safari) copy is signed in with his Gmail (Settings card shows "Synced as …", Sync now, Online backups, Sign out). Nothing left to set up; he may sign in on the home-screen copy too with the same email + password. The Supabase keep-alive Action runs daily (green). v52 tested by Bilal: tap-to-stop and the Color row work; "couldn't read sleep" = no sleep recorded (no Apple Watch in bed), and he wants to keep that message as is (don't change it).
+
+**NEXT UP (old):** Bilal tests v52 on his iPhone: tap an answer while Jarvis talks (does it stop?), and opens Jarvis with the Action Button so the toast says which part couldn't be read; read the `sync:` line in his Debug report and fix that part. Remaining offered idea: online backup setup (12b, free Supabase project, guided taps).
 
 ---
 
